@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/sleep_talks_edit_teachers_nav_graph" app:startDestination="@id/sleepTalksEditTeachersFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dialog android:label="SleepTalksEditTeachersFragment" android:name="org.wakingup.presentation.features.bottomsheet.sleeptalkseditteachers.SleepTalksEditTeachersFragment" android:id="@id/sleepTalksEditTeachersFragment">
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </dialog>
+</navigation>

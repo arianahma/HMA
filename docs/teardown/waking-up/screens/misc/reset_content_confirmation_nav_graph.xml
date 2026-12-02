@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/reset_content_confirmation_nav_graph" app:startDestination="@id/resetContentConfirmationDialog"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dialog android:label="ResetContentConfirmationDialog" android:name="org.wakingup.presentation.features.resetContentConfirmation.ResetContentConfirmationDialog" android:id="@id/resetContentConfirmationDialog">
+        <argument android:name="resetContentType" app:argType="org.wakingup.presentation.features.resetContentConfirmation.ResetContentConfirmationType" app:nullable="false" />
+        <argument android:name="isFromIcLander" android:defaultValue="false" app:argType="boolean" app:nullable="false" />
+        <argument android:name="programId" android:defaultValue="@null" app:argType="string" app:nullable="true" />
+    </dialog>
+</navigation>

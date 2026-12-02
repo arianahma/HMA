@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/daily_wisdom_settings_nav_graph" app:startDestination="@id/dailyWisdomSettingsFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dialog android:label="DailyWisdomSettingsFragment" android:name="org.wakingup.presentation.features.bottomsheet.dailywisdomsettings.DailyWisdomSettingsFragment" android:id="@id/dailyWisdomSettingsFragment">
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </dialog>
+</navigation>

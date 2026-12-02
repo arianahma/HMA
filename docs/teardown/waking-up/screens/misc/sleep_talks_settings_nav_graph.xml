@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/sleep_talks_settings_nav_graph" app:startDestination="@id/sleepTalksSettingsFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dialog android:label="SleepTalksSettingsFragment" android:name="org.wakingup.presentation.features.bottomsheet.sleeptalkssettings.SleepTalksSettingsFragment" android:id="@id/sleepTalksSettingsFragment">
+        <argument android:name="isFromPlayerSettings" android:defaultValue="false" app:argType="boolean" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+    </dialog>
+</navigation>

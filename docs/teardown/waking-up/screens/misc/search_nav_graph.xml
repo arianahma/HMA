@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/search_nav_graph" app:startDestination="@id/searchFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/nested_navigation_collection_details_nav_graph" />
+    <include app:graph="@navigation/conversation_details_nav_graph" />
+    <include app:graph="@navigation/search_filter_nav_graph" />
+    <include app:graph="@navigation/playlist_nav_graph" />
+    <fragment android:label="SearchFragment" android:name="org.wakingup.android.main.search.SearchFragment" android:id="@id/searchFragment">
+        <action android:id="@id/action_searchFragment_to_conversationIntroFragment" app:destination="@id/conversation_details_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="courseId" app:argType="string" />
+            <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+        </action>
+        <action android:id="@id/action_searchFragment_to_playlist_nav_graph" app:destination="@id/playlist_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="playlistId" app:argType="string" />
+            <argument android:name="isSharedPlaylist" app:argType="boolean" />
+        </action>
+        <action android:id="@id/action_searchFragment_to_searchFilterDialog" app:destination="@id/search_filter_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+</navigation>

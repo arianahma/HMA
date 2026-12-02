@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/daily_wisdom_edit_teachers_nav_graph" app:startDestination="@id/dailyWisdomEditTeachersFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dialog android:label="DailyWisdomEditTeachersFragment" android:name="org.wakingup.presentation.features.bottomsheet.dailywisdomsettings.editteacher.DailyWisdomEditTeachersFragment" android:id="@id/dailyWisdomEditTeachersFragment">
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </dialog>
+</navigation>

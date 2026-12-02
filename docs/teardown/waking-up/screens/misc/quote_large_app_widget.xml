@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/root" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/solidBackgroundView" android:background="@drawable/widget_background_rounded" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ImageView android:id="@id/backgroundImage" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+    <LinearLayout android:orientation="vertical" android:paddingTop="@dimen/vertical_medium" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_above="@id/quoteBottomContainer" android:layout_alignParentTop="true" android:paddingStart="@dimen/vertical_medium" android:paddingEnd="@dimen/vertical_medium">
+        <ImageView android:id="@id/quoteIcon" android:layout_width="@dimen/horizontal_large" android:layout_height="@dimen/vertical_large" android:src="@drawable/ic_quotes" android:tint="@color/color_icon_default_default" android:contentDescription="@null" />
+        <TextView android:textColor="@color/color_text_default_default" android:id="@id/quoteText" android:layout_marginTop="@dimen/vertical_medium" style="@style/Quote.Text.Widget" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/quoteBottomContainer" android:paddingBottom="@dimen/vertical_medium" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:paddingStart="@dimen/vertical_medium" android:paddingEnd="@dimen/vertical_medium">
+        <TextView android:textColor="@color/color_text_default_default" android:id="@id/author" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/vertical_medium" style="@style/Font.Inter.Headline" />
+        <TextView android:textColor="@color/color_text_default_default" android:id="@id/packReference" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="@dimen/vertical_x_small" style="@style/Font.Inter.Caption" />
+    </LinearLayout>
+</RelativeLayout>

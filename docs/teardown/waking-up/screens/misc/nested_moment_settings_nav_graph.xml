@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nested_moment_settings_nav_graph" app:startDestination="@id/nestedMomentsSettingsFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="MomentsSettingsFragment" android:name="org.wakingup.android.main.menu.momentsettings.MomentSettingsFragment" android:id="@id/nestedMomentsSettingsFragment" />
+</navigation>

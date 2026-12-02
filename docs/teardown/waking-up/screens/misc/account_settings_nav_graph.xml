@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/accountNavGraph" app:startDestination="@id/accountFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/subscription_info_nav_graph" />
+    <include app:graph="@navigation/nested_download_settings_nav_graph" />
+    <include app:graph="@navigation/fitness_settings_nav_graph" />
+    <include app:graph="@navigation/edit_profile_nav_graph" />
+    <include app:graph="@navigation/reset_content_confirmation_nav_graph" />
+    <include app:graph="@navigation/display_settings_nav_graph" />
+    <fragment android:label="AcountFragment" android:name="org.wakingup.presentation.features.account.AccountFragment" android:id="@id/accountFragment">
+        <action android:id="@id/action_accountFragment_to_downloadSettingsFragment" app:destination="@id/nested_download_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+        <action android:id="@id/action_accountFragment_to_resetContentConfirmationDialog" app:destination="@id/reset_content_confirmation_nav_graph">
+            <argument android:name="resetContentType" app:argType="org.wakingup.presentation.features.resetContentConfirmation.ResetContentConfirmationType" app:nullable="false" />
+        </action>
+        <action android:id="@id/action_accountFragment_to_fitnessSettingsFragment" app:destination="@id/fitness_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+        <action android:id="@id/action_accountFragment_to_editProfileFragment" app:destination="@id/edit_profile_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+        <action android:id="@id/action_accountFragment_to_subscriptionInfoFragment" app:destination="@id/subscription_info_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+        <action android:id="@id/action_accountFragment_to_displaySettingsFragment" app:destination="@id/display_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+</navigation>

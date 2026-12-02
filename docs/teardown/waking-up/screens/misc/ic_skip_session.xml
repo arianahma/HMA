@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dip" android:width="24.0dip" android:viewportWidth="24.0" android:viewportHeight="24.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <group>
+        <clip-path android:pathData="M0,0h24v24h-24z" />
+        <path android:fillColor="#00000000" android:pathData="M17.703,11.361L6.391,4.448C6.277,4.378 6.147,4.341 6.014,4.338C5.881,4.336 5.749,4.369 5.633,4.434C5.517,4.499 5.42,4.594 5.353,4.709C5.285,4.824 5.25,4.955 5.25,5.088V18.913C5.25,19.046 5.285,19.177 5.353,19.292C5.42,19.407 5.517,19.502 5.633,19.567C5.749,19.633 5.881,19.666 6.014,19.663C6.147,19.661 6.277,19.623 6.391,19.553L17.703,12.641C17.812,12.574 17.903,12.479 17.966,12.368C18.029,12.255 18.062,12.129 18.062,12.001C18.062,11.872 18.029,11.746 17.966,11.634C17.903,11.522 17.812,11.428 17.703,11.361V11.361Z" android:strokeColor="#ffffffff" android:strokeWidth="1.25" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:fillColor="#00000000" android:pathData="M18.75,3.75V20.25" android:strokeColor="#ffffffff" android:strokeWidth="1.25" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>

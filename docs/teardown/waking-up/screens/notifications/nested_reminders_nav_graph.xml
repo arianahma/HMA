@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nested_reminders_nav_graph" app:startDestination="@id/remindersFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="RemindersFragment" android:name="org.wakingup.android.main.menu.reminders.ReminderFragment" android:id="@id/remindersFragment">
+        <argument android:name="isSkipReminderButtonVisible" android:defaultValue="false" app:argType="boolean" />
+        <action android:id="@id/action_remindersFragment_to_remindersDaysFragment" app:destination="@id/remindersDaysFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="options" app:argType="org.wakingup.presentation.common.models.reminders.ReminderViewItem" />
+        </action>
+    </fragment>
+    <fragment android:label="RemindersDaysFragment" android:name="org.wakingup.android.main.menu.reminders.remindersDays.ReminderDaysFragment" android:id="@id/remindersDaysFragment">
+        <argument android:name="options" app:argType="org.wakingup.presentation.common.models.reminders.ReminderViewItem" />
+    </fragment>
+</navigation>

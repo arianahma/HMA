@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/background_sounds_settings_nav_graph" app:startDestination="@id/backgroundAudioSettingsFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dialog android:label="BackgroundAudioSettingsFragment" android:name="org.wakingup.presentation.features.bottomsheet.backgroundsoundssettings.BackgroundAudioSettingsFragment" android:id="@id/backgroundAudioSettingsFragment">
+        <argument android:name="selectedType" android:defaultValue="Practice" app:argType="org.wakingup.presentation.playerModeManager.BackgroundAudioSettingTypeViewItem" />
+        <argument android:name="courseId" android:defaultValue="@null" app:argType="string" app:nullable="true" />
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </dialog>
+</navigation>

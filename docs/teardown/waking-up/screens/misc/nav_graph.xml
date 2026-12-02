@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nav_graph" app:startDestination="@id/auth_nav_graph"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/become_subscriber_nav_graph" />
+    <include app:graph="@navigation/create_account_nested_nav_graph" />
+    <include app:graph="@navigation/sign_in_nav_graph" />
+    <include app:graph="@navigation/tab_bar_nav_graph" />
+    <include app:graph="@navigation/onboarding_home_nav_graph" />
+    <include app:graph="@navigation/logout_alert_nav_graph" />
+    <include app:graph="@navigation/nested_download_settings_nav_graph" />
+    <include app:graph="@navigation/deprecated_os_nav_graph" />
+    <include app:graph="@navigation/auth_nav_graph" />
+    <include app:graph="@navigation/open_access_trial_nav_graph" />
+    <argument android:name="inviteToken" android:defaultValue="null" />
+    <argument android:name="courseHash" android:defaultValue="null" />
+    <action android:id="@id/action_global_authFragment" app:destination="@id/auth_nav_graph" app:popUpTo="@id/auth_nav_graph">
+        <argument android:name="isPagingEnabled" android:defaultValue="false" />
+    </action>
+    <action android:id="@id/action_global_tabBarFragment" app:destination="@id/tab_bar_nav_graph" app:enterAnim="@anim/nav_default_enter_anim" app:exitAnim="@anim/nav_default_exit_anim" app:launchSingleTop="true" app:popEnterAnim="@anim/nav_default_pop_enter_anim" app:popExitAnim="@anim/nav_default_pop_exit_anim" app:popUpTo="@id/tab_bar_nav_graph" app:popUpToInclusive="true" />
+    <action android:id="@id/action_global_signInNavGraph" app:destination="@id/signInNavGraph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="isExistingUser" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_createAccountNavGraph" app:destination="@id/create_account_nested_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    <dialog android:label="SetCustomNameFragment" android:name="org.wakingup.android.main.home.mylibrary.newbookmark.SetCustomNameFragment" android:id="@id/setCustomNameFragment">
+        <argument android:name="courseId" app:argType="string" />
+        <argument android:name="finishBehavior" app:argType="org.wakingup.presentation.common.models.rename.RenameContentFinishBehavior" />
+    </dialog>
+    <action android:id="@id/action_global_DeprecatedOSFragment" app:destination="@id/deprecated_os_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+    <action android:id="@id/action_global_downloadSettingsFragment" app:destination="@id/nested_download_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    <action android:id="@id/action_global_openAccessTrialDialog" app:destination="@id/open_access_trial_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="viewItem" app:argType="org.wakingup.presentation.features.openAccessTrial.OpenAccessTrialViewItem" app:nullable="false" />
+    </action>
+    <action android:id="@id/action_global_homeOnboardingFragment" app:destination="@id/onboarding_home_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+</navigation>

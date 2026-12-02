@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/auth_nav_graph" app:startDestination="@id/authFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/logout_alert_nav_graph" />
+    <include app:graph="@navigation/confirmation_code_nav_graph" />
+    <fragment android:label="AuthFragment" android:name="org.wakingup.presentation.features.auth.AuthenticationFragment" android:id="@id/authFragment">
+        <action android:id="@id/action_authFragment_to_onboardingCarouselContainerFragment" app:destination="@id/onboardingCarouselContainerFragment" app:launchSingleTop="true" app:popUpTo="@id/onboardingCarouselContainerFragment" app:popUpToInclusive="true">
+            <argument android:name="isPagingEnabled" android:defaultValue="true" app:argType="boolean" />
+        </action>
+        <action android:id="@id/action_authFragment_to_logoutAlertFragment" app:destination="@id/logout_alert_nav_graph" app:launchSingleTop="true" app:popUpTo="@id/logout_alert_nav_graph" app:popUpToInclusive="true" />
+        <argument android:name="inviteToken" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="courseHash" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="isPagingEnabled" android:defaultValue="true" app:argType="boolean" />
+        <argument android:name="subscriptionOfferId" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="packHash" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="playbackState" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="courseShareHash" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="momentToken" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="authorId" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="playbackPosition" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="playbackEndTime" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="playbackBehaviour" android:defaultValue="null" app:argType="string" app:nullable="true" />
+        <argument android:name="forceDisplaySettingsSheet" android:defaultValue="false" app:argType="boolean" />
+        <deepLink app:uri="player.wakingup.com/{courseHash}" />
+        <deepLink app:uri="wakingup://app.wakingup.com/pack/{packHash}" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/subscriptions?offerId={subscriptionOfferId}" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/practice" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/theory" />
+        <deepLink app:uri="wakingup://app.wakingup.com/course/{courseHash}?playback={playbackState}&amp;time={playbackPosition}&amp;endTime={playbackEndTime}&amp;behavior={playbackBehaviour}&amp;forceDisplaySettingsSheet={forceDisplaySettingsSheet}" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/reminder" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/favorites" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/settings" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/timer" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/profile" />
+        <deepLink app:uri="wakingup://share.wakingup.com/share/{courseShareHash}" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/playNextMeditation" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/saved?tab={mySavedSessionsTab}" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/home" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/onboarding" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/notifications" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/aboutCourse" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/aboutSam" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/terms" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/privacy" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/share" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/requestReviewStore" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/faqInfo" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/faqGeneral" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/faqMeditation" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/faqTech" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/pack/{packHash}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/subscriptions" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/practice" />
+        <deepLink app:uri="wakingup://dynamic.test.wakingup.com/course/{courseHash}?playback={playbackState}&amp;time={playbackPosition}&amp;endTime={playbackEndTime}&amp;behavior={playbackBehaviour}&amp;forceDisplaySettingsSheet={forceDisplaySettingsSheet}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/reminder" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/favorites" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/settings" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/timer" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/profile" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/notifications" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/aboutCourse" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/aboutSam" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/terms" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/privacy" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/share" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/redeemMonth/{inviteToken}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/playDaily?bypass={isBypassEnable}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/momentsSettings" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/moment?audioId={courseHash}&amp;imageId={imageUri}&amp;state={playbackState}&amp;enable={isEnable}&amp;token={momentToken}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/requestReviewStore" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/moment/{momentToken}" />
+        <deepLink app:uri="https://dynamic.wakingup.com/socialshare/{courseHash}" />
+        <deepLink app:uri="https://dynamic.wakingup.com/freeMonthTrialSocialShare/{courseHash}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/readingList" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/search?term={searchTerm}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/shareOpenAccess/{inviteToken}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/shareTheApp" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/messages" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/daily/{token}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/faqInfo" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/faqGeneral" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/faqMeditation" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/faqTech" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/openview/emailNotifications" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/clip/{clipId}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/quote/{quotes_hash}" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/quotesSettings" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/quoteModal" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/becomeSubscriber" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/playlists/{playlist_id}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/collection/{hash}" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/explore/collection/{hash}" />
+        <deepLink app:uri="wakingup://app.wakingup.com/introductory-course" />
+        <deepLink app:uri="wakingup://app.wakingup.com/conversations/{courseHash}" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/life" />
+        <deepLink app:uri="wakingup://app.wakingup.com/openview/myLibrary" />
+        <deepLink app:uri="wakingup://dynamic.wakingup.com/person/{authorId}" />
+        <action android:id="@id/action_authFragment_to_createAccountNavGraph" app:destination="@id/create_account_nested_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+</navigation>

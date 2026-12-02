@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nested_about_web_view_nav_graph" app:startDestination="@id/webViewFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="WebViewFragment" android:name="org.wakingup.presentation.features.webview.WebViewFragment" android:id="@id/webViewFragment">
+        <argument android:name="title" app:argType="string" />
+        <argument android:name="body" app:argType="string" />
+    </fragment>
+</navigation>

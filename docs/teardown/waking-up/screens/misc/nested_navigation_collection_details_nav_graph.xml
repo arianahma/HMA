@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nested_navigation_collection_details_nav_graph" app:startDestination="@id/nestedCollectionContainerFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="@string/pack_container_nav_label" android:name="org.wakingup.presentation.features.collection.lander.CollectionLanderFragment" android:id="@id/nestedCollectionContainerFragment">
+        <argument android:name="collectionId" app:argType="string" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+    </fragment>
+</navigation>

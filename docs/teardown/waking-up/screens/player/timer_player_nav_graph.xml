@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/timer_player_nav_graph" app:startDestination="@id/timerPlayerFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dialog android:label="TimerPlayerFragment" android:name="org.wakingup.presentation.features.selftimer.player.TimerPlayerFragment" android:id="@id/timerPlayerFragment">
+        <action android:id="@id/action_timerPlayerFragment_to_meditationSettingsDialog" app:destination="@id/meditation_settings_nav_graph">
+            <argument android:name="meditationType" app:argType="org.wakingup.presentation.globalActionsNavigator.model.MeditationType" />
+            <argument android:name="isFromPlayerSettings" app:argType="boolean" />
+            <argument android:name="triggerSource" android:defaultValue="Other" app:argType="org.wakingup.presentation.common.models.meditationsettings.MeditationSettingsTriggerType" />
+        </action>
+    </dialog>
+</navigation>

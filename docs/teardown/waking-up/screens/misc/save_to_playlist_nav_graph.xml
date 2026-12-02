@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/save_to_playlist_nav_graph" app:startDestination="@id/saveToPlaylistDialog"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dialog android:label="SaveToPlaylistDialog" android:name="org.wakingup.android.main.savetoplaylist.SaveToPlaylistDialog" android:id="@id/saveToPlaylistDialog">
+        <argument android:name="sessionId" app:argType="string" app:nullable="false" />
+        <argument android:name="sessionType" app:argType="org.wakingup.presentation.common.models.playlist.PlaylistSessionType" app:nullable="false" />
+        <argument android:name="resumePlayingAfter" app:argType="boolean" app:nullable="false" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" app:nullable="false" />
+    </dialog>
+</navigation>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/signInNavGraph" app:startDestination="@id/signInFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/confirmation_code_nav_graph" />
+    <argument android:name="isExistingUser" android:defaultValue="false" app:argType="boolean" />
+    <fragment android:label="SignInFragment" android:name="org.wakingup.presentation.features.login.signin.SignInFragment" android:id="@id/signInFragment">
+        <action android:id="@id/action_signInFragment_to_confirmationCodeFragment" app:destination="@id/confirmation_code_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" app:popUpTo="@id/signInFragment" app:popUpToInclusive="false">
+            <argument android:name="email" app:argType="string" />
+        </action>
+        <argument android:name="isExistingUser" android:defaultValue="false" app:argType="boolean" />
+        <action android:id="@id/action_signInFragment_to_createAccountNavGraph" app:destination="@id/create_account_nested_nav_graph" app:enterAnim="@android:anim/slide_in_left" app:exitAnim="@android:anim/slide_out_right" app:popUpTo="@id/create_account_nested_nav_graph" />
+    </fragment>
+</navigation>

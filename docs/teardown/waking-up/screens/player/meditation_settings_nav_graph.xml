@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/meditation_settings_nav_graph" app:startDestination="@id/meditationSettingsFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dialog android:label="MeditationSettingsFragment" android:name="org.wakingup.presentation.features.bottomsheet.meditationsettings.MeditationSettingsFragment" android:id="@id/meditationSettingsFragment">
+        <argument android:name="isFromPlayerSettings" android:defaultValue="false" app:argType="boolean" />
+        <argument android:name="meditationType" app:argType="org.wakingup.presentation.globalActionsNavigator.model.MeditationType" />
+        <argument android:name="triggerSource" android:defaultValue="Other" app:argType="org.wakingup.presentation.common.models.meditationsettings.MeditationSettingsTriggerType" />
+    </dialog>
+</navigation>

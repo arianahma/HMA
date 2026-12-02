@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/root" android:background="@drawable/widget_background_rounded" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/headIcon" android:layout_width="18.0dip" android:layout_height="24.0dip" android:layout_marginTop="@dimen/vertical_medium" android:src="@drawable/ic_head_white" android:tint="@color/color_icon_default_default" android:layout_alignParentTop="true" android:importantForAccessibility="no" android:layout_marginEnd="@dimen/horizontal_medium" android:layout_alignParentEnd="true" />
+    <LinearLayout android:orientation="vertical" android:id="@id/agendaContainer" android:paddingTop="@dimen/vertical_large" android:paddingBottom="@dimen/vertical_x_small" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/headIcon" android:paddingStart="@dimen/horizontal_medium" android:paddingEnd="@dimen/horizontal_medium">
+        <TextView android:id="@id/titleAgenda" android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/AgendaWidget.Title" />
+        <TextView android:id="@id/textAgenda" android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/AgendaWidget.Text" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/reflectionContainer" android:paddingTop="@dimen/vertical_x_small" android:paddingBottom="@dimen/horizontal_medium" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/agendaContainer" android:paddingStart="@dimen/horizontal_medium" android:paddingEnd="@dimen/horizontal_medium">
+        <TextView android:id="@id/titleReflection" android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/AgendaWidget.Title" />
+        <TextView android:id="@id/textReflection" android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/AgendaWidget.Text" />
+    </LinearLayout>
+</RelativeLayout>

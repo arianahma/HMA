@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nested_email_notification_settings_nav_graph" app:startDestination="@id/emailNotificationsFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/nested_reminders_nav_graph" />
+    <fragment android:label="NotificationsFragment" android:name="org.wakingup.android.main.menu.account.emailpreferences.EmailPreferencesFragment" android:id="@id/emailNotificationsFragment">
+        <action android:id="@id/action_notificationsFragment_to_remindersFragment" app:destination="@id/nested_reminders_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+            <argument android:name="isSkipReminderButtonVisible" android:defaultValue="false" app:argType="boolean" />
+        </action>
+    </fragment>
+</navigation>

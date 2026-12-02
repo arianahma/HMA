@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nested_notification_settings_nav_graph" app:startDestination="@id/notificationsAndRemindersFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/nested_moment_settings_nav_graph" />
+    <include app:graph="@navigation/nested_reminders_nav_graph" />
+    <include app:graph="@navigation/nested_email_notification_settings_nav_graph" />
+    <include app:graph="@navigation/nested_quotes_settings_nav_graph" />
+    <fragment android:label="NotificationsAndRemindersFragment" android:name="org.wakingup.android.main.menu.notificationsandreminders.NotificationsAndRemindersFragment" android:id="@id/notificationsAndRemindersFragment">
+        <action android:id="@id/action_notificationsAndRemindersFragment_to_momentsSettingsFragment" app:destination="@id/nested_moment_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+        <action android:id="@id/action_notificationsAndRemindersFragment_to_emailNotificationsFragment" app:destination="@id/nested_email_notification_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+        <action android:id="@id/action_notificationsAndRemindersFragment_to_remindersFragment" app:destination="@id/nested_reminders_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="isSkipReminderButtonVisible" android:defaultValue="false" app:argType="boolean" />
+        </action>
+        <action android:id="@id/action_notificationsAndRemindersFragment_to_doNotDisturbFragment" app:destination="@id/doNotDisturbFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+        <action android:id="@id/action_notificationsAndRemindersFragment_to_quotesNotificationsSettingsFragment" app:destination="@id/nested_quotes_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+    <fragment android:label="DoNotDisturbFragment" android:name="org.wakingup.android.main.menu.donotdisturb.DoNotDisturbFragment" android:id="@id/doNotDisturbFragment" />
+</navigation>

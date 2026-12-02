@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="128.0dip" android:width="128.0dip" android:viewportWidth="136.0" android:viewportHeight="136.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/$ic_my_saved_sessions__0" android:pathData="M0,0h136v136h-136z" />
+    <group>
+        <clip-path android:pathData="M29.8,29.8h76.4v76.4h-76.4z" />
+        <path android:fillColor="@drawable/$ic_my_saved_sessions__1" android:pathData="M88.81,96.45L68.75,82.13L48.7,96.45V42.02C48.7,41.26 49,40.53 49.54,39.99C50.08,39.45 50.81,39.15 51.57,39.15H85.95C86.71,39.15 87.43,39.45 87.97,39.99C88.51,40.53 88.81,41.26 88.81,42.02V96.45Z" />
+    </group>
+</vector>

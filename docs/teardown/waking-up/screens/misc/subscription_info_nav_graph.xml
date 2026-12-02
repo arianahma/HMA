@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/subscription_info_nav_graph" app:startDestination="@id/subscriptionInfoFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/subscription_details_nav_graph" />
+    <fragment android:label="SubscriptionInfoFragment" android:name="org.wakingup.presentation.features.subscriptionInfo.info.SubscriptionInfoFragment" android:id="@id/subscriptionInfoFragment">
+        <action android:id="@id/action_subscriptionInfoFragment_to_subscriptionDetailsFragment" app:destination="@id/subscription_details_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="user" app:argType="org.wakingup.presentation.common.models.user.UserViewItem" />
+        </action>
+    </fragment>
+</navigation>

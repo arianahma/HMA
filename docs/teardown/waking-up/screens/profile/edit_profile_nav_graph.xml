@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/edit_profile_nav_graph" app:startDestination="@id/editProfileFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="EditProfileFragment" android:name="org.wakingup.presentation.features.editprofile.EditProfileFragment" android:id="@id/editProfileFragment">
+        <argument android:name="profileViewItem" android:defaultValue="@null" app:argType="org.wakingup.presentation.features.editprofile.EditProfileViewItem" app:nullable="true" />
+        <action android:id="@id/action_editProfileFragment_to_userAvatarFragment" app:destination="@id/userAvatarFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <fragment android:label="UserAvatarFragment" android:name="org.wakingup.presentation.features.editprofile.avatars.UserAvatarFragment" android:id="@id/userAvatarFragment">
+        <argument android:name="profileViewItem" app:argType="org.wakingup.presentation.features.editprofile.EditProfileViewItem" />
+        <action android:id="@id/action_userAvatarFragment_to_editProfileFragment" app:destination="@id/editProfileFragment" app:enterAnim="@anim/exit_transparent" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_out_right" app:popUpTo="@id/editProfileFragment" app:popUpToInclusive="true" />
+    </fragment>
+</navigation>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/my_library_nav_graph" app:startDestination="@id/myLibraryFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/pack_details_nav_graph" />
+    <include app:graph="@navigation/conversation_details_nav_graph" />
+    <include app:graph="@navigation/nested_navigation_author_details_nav_graph" />
+    <include app:graph="@navigation/nested_download_settings_nav_graph" />
+    <include app:graph="@navigation/nested_reminders_nav_graph" />
+    <include app:graph="@navigation/nested_quotes_settings_nav_graph" />
+    <include app:graph="@navigation/nested_navigation_collection_details_nav_graph" />
+    <include app:graph="@navigation/nested_navigation_program_lander_nav_graph" />
+    <include app:graph="@navigation/nested_navigation_upnext_details_nav_graph" />
+    <include app:graph="@navigation/nested_bottom_sheet_nav_graph" />
+    <include app:graph="@navigation/history_nav_graph" />
+    <include app:graph="@navigation/my_library_saved_session_nav_graph" />
+    <include app:graph="@navigation/playlist_nav_graph" />
+    <include app:graph="@navigation/reset_content_confirmation_nav_graph" />
+    <include app:graph="@navigation/todays_settings_nav_graph" />
+    <action android:id="@id/action_global_conversationIntroFragment" app:destination="@id/conversation_details_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="courseId" app:argType="string" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+    </action>
+    <action android:id="@id/action_global_packContainerFragment" app:destination="@id/pack_details_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="packId" app:argType="string" />
+        <argument android:name="masterPackId" app:argType="string" />
+        <argument android:name="courseId" app:argType="string" app:nullable="true" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+    </action>
+    <action android:id="@id/action_global_programLanderFragment" app:destination="@id/nested_navigation_program_lander_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="programId" app:argType="string" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+        <argument android:name="partId" android:defaultValue="@null" app:argType="string" app:nullable="true" />
+    </action>
+    <action android:id="@id/action_global_collectionLanderFragment" app:destination="@id/nested_navigation_collection_details_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="collectionId" app:argType="string" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+    </action>
+    <action android:id="@id/action_global_authorDetailsFragment" app:destination="@id/nested_navigation_author_details_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="authorDetails" app:argType="org.wakingup.presentation.common.models.author.AuthorDetailsViewItem" app:nullable="false" />
+    </action>
+    <action android:id="@id/action_global_remindersFragment" app:destination="@id/nested_reminders_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="isSkipReminderButtonVisible" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_playbackHistoryFragment" app:destination="@id/history_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    <action android:id="@id/action_global_quotesSettingsFragment" app:destination="@id/nested_quotes_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    <action android:id="@id/action_global_playlistLander" app:destination="@id/playlist_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="playlistId" app:argType="string" />
+        <argument android:name="isSharedPlaylist" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_contentOptionsDialog" app:destination="@id/nested_bottom_sheet_nav_graph">
+        <argument android:name="bottomSheetNavigationParams" app:argType="org.wakingup.presentation.globalActionsNavigator.BottomSheetNavigationParams" />
+    </action>
+    <fragment android:label="@string/my_library_nav_label" android:name="org.wakingup.android.main.home.mylibrary.root.MyLibraryRootFragment" android:id="@id/myLibraryFragment">
+        <action android:id="@id/action_myLibraryFragment_to_savedSessionsFragment" app:destination="@id/saved_session_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+        <action android:id="@id/action_myLibraryFragment_to_packContainerFragment" app:destination="@id/pack_details_nav_graph">
+            <argument android:name="packId" app:argType="string" />
+            <argument android:name="masterPackId" app:argType="string" />
+            <argument android:name="courseId" app:argType="string" app:nullable="true" />
+            <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+        </action>
+        <action android:id="@id/action_myLibraryFragment_to_authorDetailsFragment" app:destination="@id/nested_navigation_author_details_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="authorDetails" app:argType="org.wakingup.presentation.common.models.author.AuthorDetailsViewItem" app:nullable="false" />
+        </action>
+        <action android:id="@id/action_myLibraryFragment_to_playlistFragment" app:destination="@id/playlist_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="playlistId" app:argType="string" />
+            <argument android:name="isSharedPlaylist" app:argType="boolean" />
+        </action>
+        <argument android:name="selectedFilter" android:defaultValue="@null" app:argType="string" app:nullable="true" />
+    </fragment>
+    <dialog android:label="RenameBookmarkFragment" android:name="org.wakingup.android.main.home.mylibrary.rename.RenameContentFragment" android:id="@id/renameBookmarkFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="courseId" app:argType="string" />
+        <argument android:name="finishBehavior" app:argType="org.wakingup.presentation.common.models.rename.RenameContentFinishBehavior" />
+    </dialog>
+    <action android:id="@id/action_global_upNextDetailsFragment" app:destination="@id/nested_navigation_upnext_details_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="title" app:argType="string" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+    </action>
+    <action android:id="@id/action_global_downloadSettingsFragment" app:destination="@id/nested_download_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    <action android:id="@id/action_global_todaysSettingsFragment" app:destination="@id/todays_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    <action android:id="@id/action_global_to_resetContentConfirmationDialog" app:destination="@id/reset_content_confirmation_nav_graph">
+        <argument android:name="resetContentType" app:argType="org.wakingup.presentation.features.resetContentConfirmation.ResetContentConfirmationType" app:nullable="false" />
+        <argument android:name="programId" android:defaultValue="@null" app:argType="string" app:nullable="true" />
+    </action>
+</navigation>

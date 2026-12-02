@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/tab_bar_nav_graph" app:startDestination="@id/tabBarFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/account_settings_nav_graph" />
+    <include app:graph="@navigation/side_menu_nav_graph" />
+    <include app:graph="@navigation/search_nav_graph" />
+    <include app:graph="@navigation/save_to_playlist_nav_graph" />
+    <include app:graph="@navigation/nested_bottom_sheet_nav_graph" />
+    <include app:graph="@navigation/become_subscriber_nav_graph" />
+    <include app:graph="@navigation/guest_pass_welcome_nav_graph" />
+    <include app:graph="@navigation/share_guest_pass_nav_graph" />
+    <include app:graph="@navigation/timer_player_nav_graph" />
+    <include app:graph="@navigation/deprecated_os_nav_graph" />
+    <include app:graph="@navigation/logout_alert_nav_graph" />
+    <include app:graph="@navigation/program_completion_nav_graph" />
+    <include app:graph="@navigation/quote_modal_nav_graph" />
+    <include app:graph="@navigation/quote_nav_graph" />
+    <include app:graph="@navigation/sleep_experience_selector_nav_graph" />
+    <include app:graph="@navigation/sleep_talks_settings_nav_graph" />
+    <include app:graph="@navigation/meditation_settings_nav_graph" />
+    <include app:graph="@navigation/meditation_reminder_sheet_nav_graph" />
+    <include app:graph="@navigation/interlude_settings_nav_graph" />
+    <include app:graph="@navigation/countdown_settings_nav_graph" />
+    <include app:graph="@navigation/starting_bell_settings_nav_graph" />
+    <include app:graph="@navigation/background_sounds_settings_nav_graph" />
+    <include app:graph="@navigation/endingbell_settings_nav_graph" />
+    <include app:graph="@navigation/interval_bell_settings_nav_graph" />
+    <include app:graph="@navigation/add_time_settings_nav_graph" />
+    <include app:graph="@navigation/sleep_timer_settings_nav_graph" />
+    <include app:graph="@navigation/sleep_talks_edit_teachers_nav_graph" />
+    <include app:graph="@navigation/daily_wisdom_settings_nav_graph" />
+    <include app:graph="@navigation/daily_wisdom_edit_teachers_nav_graph" />
+    <include app:graph="@navigation/player_settings_nav_graph" />
+    <action android:id="@id/action_global_to_interludeSettingsFragment" app:destination="@id/interlude_settings_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_to_countdownSettingsFragment" app:destination="@id/countdown_settings_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="meditationType" app:argType="org.wakingup.presentation.globalActionsNavigator.model.MeditationType" />
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_to_startingBellSettingsFragment" app:destination="@id/starting_bell_settings_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="meditationType" app:argType="org.wakingup.presentation.globalActionsNavigator.model.MeditationType" />
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_to_backgroundAudioSettingsFragment" app:destination="@id/background_sounds_settings_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="selectedType" android:defaultValue="Practice" app:argType="org.wakingup.presentation.playerModeManager.BackgroundAudioSettingTypeViewItem" />
+        <argument android:name="courseId" android:defaultValue="@null" app:argType="string" app:nullable="true" />
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_to_endingBellSettingsFragment" app:destination="@id/endingbell_settings_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="meditationType" app:argType="org.wakingup.presentation.globalActionsNavigator.model.MeditationType" />
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_to_intervalBellSettingsFragment" app:destination="@id/interval_bell_settings_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="meditationType" app:argType="org.wakingup.presentation.globalActionsNavigator.model.MeditationType" />
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_to_addTimeSettingsFragment" app:destination="@id/add_time_settings_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="meditationType" app:argType="org.wakingup.presentation.globalActionsNavigator.model.MeditationType" />
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_to_sleepTimerSettingsFragment" app:destination="@id/sleep_timer_settings_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+        <argument android:name="source" android:defaultValue="MainSheet" app:argType="org.wakingup.presentation.globalActionsNavigator.destinations.SleepTimerSettingsSource" />
+    </action>
+    <action android:id="@id/action_global_to_sleepTalksEditTeachersFragment" app:destination="@id/sleep_talks_edit_teachers_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_to_dailyWisdomSettingsFragment" app:destination="@id/daily_wisdom_settings_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_to_dailyWisdomEditTeachersFragment" app:destination="@id/daily_wisdom_edit_teachers_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </action>
+    <action android:id="@id/action_global_to_playerSettingsFragment" app:destination="@id/player_settings_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+    <dialog android:label="SetCustomNameFragment" android:name="org.wakingup.android.main.home.mylibrary.newbookmark.SetCustomNameFragment" android:id="@id/setCustomNameFragment">
+        <argument android:name="courseId" app:argType="string" />
+        <argument android:name="finishBehavior" app:argType="org.wakingup.presentation.common.models.rename.RenameContentFinishBehavior" />
+    </dialog>
+    <dialog android:label="PlayerFragment" android:name="org.wakingup.presentation.features.player.core.PlayerFragment" android:id="@id/playerFragment">
+        <action android:id="@id/action_playerFragment_to_setCustomNameFragment" app:destination="@id/setCustomNameFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="courseId" app:argType="string" />
+        </action>
+        <action android:id="@id/action_playerFragment_to_sleepTalksSettingsDialog" app:destination="@id/sleep_talks_settings_nav_graph">
+            <argument android:name="isFromPlayerSettings" app:argType="boolean" />
+            <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+        </action>
+        <action android:id="@id/action_playerFragment_to_meditationSettingsDialog" app:destination="@id/meditation_settings_nav_graph">
+            <argument android:name="meditationType" app:argType="org.wakingup.presentation.globalActionsNavigator.model.MeditationType" />
+            <argument android:name="isFromPlayerSettings" app:argType="boolean" />
+            <argument android:name="triggerSource" android:defaultValue="Other" app:argType="org.wakingup.presentation.common.models.meditationsettings.MeditationSettingsTriggerType" />
+        </action>
+        <action android:id="@id/action_playerFragment_to_saveToPlaylistDialog" app:destination="@id/save_to_playlist_nav_graph">
+            <argument android:name="sessionId" app:argType="string" app:nullable="false" />
+            <argument android:name="sessionType" app:argType="org.wakingup.presentation.common.models.playlist.PlaylistSessionType" app:nullable="false" />
+            <argument android:name="resumePlayingAfter" app:argType="boolean" app:nullable="false" />
+            <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" app:nullable="false" />
+        </action>
+        <action android:id="@id/action_playerFragment_to_newPlaylistDialog" app:destination="@id/newPlaylistDialog" />
+    </dialog>
+    <dialog android:label="NewPlaylistDialog" android:name="org.wakingup.android.main.home.mylibrary.newplaylist.NewPlaylistDialog" android:id="@id/newPlaylistDialog">
+        <argument android:name="sessionId" app:argType="string" app:nullable="false" />
+        <argument android:name="sessionType" app:argType="org.wakingup.presentation.common.models.playlist.PlaylistSessionType" app:nullable="false" />
+        <argument android:name="resumePlayingAfter" app:argType="boolean" />
+        <argument android:name="isDarkTheme" android:defaultValue="false" app:argType="boolean" />
+    </dialog>
+    <fragment android:label="MomentsSettingsFragment" android:name="org.wakingup.android.main.menu.momentsettings.MomentSettingsFragment" android:id="@id/momentsSettingsFragment">
+        <action android:id="@id/action_momentSettingsFragment_to_tabBarFragment" app:destination="@id/tab_bar_nav_graph" app:enterAnim="@anim/nav_default_enter_anim" app:exitAnim="@anim/nav_default_exit_anim" app:launchSingleTop="true" app:popEnterAnim="@anim/nav_default_pop_enter_anim" app:popExitAnim="@anim/nav_default_pop_exit_anim" app:popUpTo="@id/nav_graph" app:popUpToInclusive="true" />
+    </fragment>
+    <fragment android:label="TabBarFragment" android:name="org.wakingup.android.main.tabBar.TabBarFragment" android:id="@id/tabBarFragment">
+        <action android:id="@id/action_tabBarFragment_to_newPlaylistDialog" app:destination="@id/newPlaylistDialog" />
+        <action android:id="@id/action_to_savePlaylistDialog" app:destination="@id/save_to_playlist_nav_graph">
+            <argument android:name="sessionId" app:argType="string" app:nullable="false" />
+            <argument android:name="sessionType" app:argType="org.wakingup.presentation.common.models.playlist.PlaylistSessionType" app:nullable="false" />
+            <argument android:name="resumePlayingAfter" app:argType="boolean" app:nullable="false" />
+            <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" app:nullable="false" />
+        </action>
+        <action android:id="@id/action_tabBarFragment_to_DeprecatedOSFragment" app:destination="@id/deprecated_os_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_playerFragment" app:destination="@id/playerFragment" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_timerPlayerFragment" app:destination="@id/timer_player_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_becomeSubscriberFragment" app:destination="@id/becomeSubscriberNavGraph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+            <argument android:name="source" app:argType="org.wakingup.presentation.analytics.CheckoutSource" app:nullable="false" />
+            <argument android:name="step" android:defaultValue="1" app:argType="integer" app:nullable="false" />
+            <argument android:name="isYearlySubscription" android:defaultValue="true" app:argType="boolean" />
+        </action>
+        <action android:id="@id/action_tabBarFragment_to_sleepExperienceSelectorFragment" app:destination="@id/sleepExperienceSelectorNavGraph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_purchasedSubscriptionFragment" app:destination="@id/purchasedSubscriptionFragment3" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_guestPassWelcomeFragment" app:destination="@id/guest_pass_welcome_nav_graph" />
+        <action android:id="@id/action_tabBarFragment_to_shareGuestPassDialog" app:destination="@id/share_guest_pass_nav_graph">
+            <argument android:name="source" android:defaultValue="ShareWidget" app:argType="org.wakingup.presentation.globalActionsNavigator.destinations.ShareGuestPassSource" />
+        </action>
+        <action android:id="@id/action_tabBarFragment_to_contactSupportFragment" app:destination="@id/contactSupportFragment" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_meditationReminderSheetDialog" app:destination="@id/meditation_reminder_sheet_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_ProgramCompletionDialog" app:destination="@id/program_completion_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_SetCustomNameFragment" app:destination="@id/setCustomNameFragment" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down">
+            <argument android:name="courseId" app:argType="string" />
+        </action>
+        <action android:id="@id/action_tabBarFragment_to_sleepTalksSettingsDialog" app:destination="@id/sleep_talks_settings_nav_graph">
+            <argument android:name="isFromPlayerSettings" app:argType="boolean" />
+            <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+        </action>
+        <action android:id="@id/action_tabBarFragment_to_meditationSettingsDialog" app:destination="@id/meditation_settings_nav_graph">
+            <argument android:name="isFromPlayerSettings" app:argType="boolean" />
+            <argument android:name="meditationType" app:argType="org.wakingup.presentation.globalActionsNavigator.model.MeditationType" />
+            <argument android:name="triggerSource" android:defaultValue="Other" app:argType="org.wakingup.presentation.common.models.meditationsettings.MeditationSettingsTriggerType" />
+        </action>
+        <action android:id="@id/action_tabBarFragment_to_quoteDialog" app:destination="@id/quote_nav_graph" app:enterAnim="@anim/fade_in" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_out_right">
+            <argument android:name="hash" app:argType="string" />
+            <argument android:name="quoteSource" app:argType="org.wakingup.presentation.features.quoteDialog.analytics.QuoteAnalyticsSource" />
+        </action>
+        <action android:id="@id/action_tabBarFragment_to_quoteModalDialog" app:destination="@id/quote_modal_nav_graph" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_editablePlaylistFragment" app:destination="@id/editablePlaylistFragment" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_editableSavedSessionsFragment" app:destination="@id/editableSavedSessionsFragment" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_editablePinnedItemsFragment" app:destination="@id/editablePinnedItemsFragment" app:enterAnim="@anim/slide_up" app:exitAnim="@anim/exit_transparent" app:popEnterAnim="@anim/exit_transparent" app:popExitAnim="@anim/slide_down" />
+        <action android:id="@id/action_tabBarFragment_to_logoutAlertFragment" app:destination="@id/logout_alert_nav_graph" app:launchSingleTop="true" app:popUpTo="@id/nav_graph" app:popUpToInclusive="true" />
+        <action android:id="@id/action_tabBarFragment_to_sleepTalksSettingsFragment" app:destination="@id/sleep_talks_settings_nav_graph">
+            <argument android:name="isFromPlayerSettings" android:defaultValue="false" app:argType="boolean" />
+            <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+        </action>
+    </fragment>
+    <fragment android:label="ContactSupportFragment" android:name="org.wakingup.android.main.menu.contactsupport.ContactSupportFragment" android:id="@id/contactSupportFragment" />
+    <fragment android:label="EditablePlaylistFragment" android:name="org.wakingup.android.main.home.mylibrary.editplaylist.EditablePlaylistFragment" android:id="@id/editablePlaylistFragment">
+        <argument android:name="playlistId" app:argType="string" />
+        <action android:id="@id/action_editablePlaylistFragment_to_ContentOptionsDialog" app:destination="@id/nested_bottom_sheet_nav_graph">
+            <argument android:name="bottomSheetNavigationParams" app:argType="org.wakingup.presentation.globalActionsNavigator.BottomSheetNavigationParams" />
+        </action>
+    </fragment>
+    <fragment android:label="EditableSavedSessionsFragment" android:name="org.wakingup.android.main.home.mylibrary.savedsession.editsavedsessions.EditableSavedSessionsFragment" android:id="@id/editableSavedSessionsFragment" />
+    <fragment android:label="EditablePinnedItemsFragment" android:name="org.wakingup.presentation.features.pinned.editablepinneditems.EditablePinnedItemsFragment" android:id="@id/editablePinnedItemsFragment" />
+</navigation>

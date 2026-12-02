@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nested_download_settings_nav_graph" app:startDestination="@id/downloadSettingsFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="DownloadSettingsFragment" android:name="org.wakingup.presentation.features.downloadSettings.DownloadSettingsFragment" android:id="@id/downloadSettingsFragment" />
+</navigation>

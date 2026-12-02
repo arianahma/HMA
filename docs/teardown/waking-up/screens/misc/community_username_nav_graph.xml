@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/community_username_nav_graph" app:startDestination="@id/communityUserNameFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:name="org.wakingup.presentation.features.communityUsernameFlow.CommunityUserNameFragment" android:id="@id/communityUserNameFragment">
+        <action android:id="@id/action_communityUserNameFragment_to_webViewFragment" app:destination="@id/nested_about_web_view_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="title" app:argType="string" />
+            <argument android:name="body" app:argType="string" />
+        </action>
+    </fragment>
+</navigation>

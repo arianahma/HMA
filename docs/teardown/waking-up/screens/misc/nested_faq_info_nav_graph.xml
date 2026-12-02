@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nested_faq_info_nav_graph" app:startDestination="@id/faqInfoFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/nested_about_nav_graph" />
+    <include app:graph="@navigation/nested_privacy_and_legal_nav_graph" />
+    <include app:graph="@navigation/nested_about_web_view_nav_graph" />
+    <fragment android:label="FaqFragment" android:name="org.wakingup.presentation.features.faq.FaqFragment" android:id="@id/faqInfoFragment">
+        <action android:id="@id/action_faqInfoFragment_to_webViewFragment" app:destination="@id/nested_about_web_view_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="title" app:argType="string" />
+            <argument android:name="body" app:argType="string" />
+        </action>
+        <action android:id="@id/action_faqInfoFragment_to_aboutFragment" app:destination="@id/nested_about_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+        <action android:id="@id/action_faqInfoFragment_to_privacyAndLegalFragment" app:destination="@id/nested_privacy_and_legal_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+</navigation>

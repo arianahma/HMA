@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/open_access_trial_nav_graph" app:startDestination="@id/openAccessTrialDialog"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dialog android:label="OpenAccessTrialDialog" android:name="org.wakingup.presentation.features.openAccessTrial.OpenAccessTrialDialog" android:id="@id/openAccessTrialDialog">
+        <argument android:name="viewItem" app:argType="org.wakingup.presentation.features.openAccessTrial.OpenAccessTrialViewItem" app:nullable="false" />
+    </dialog>
+</navigation>

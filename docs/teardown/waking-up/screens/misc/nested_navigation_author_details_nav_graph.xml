@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nested_navigation_author_details_nav_graph" app:startDestination="@id/nestedAuthorDetailsFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="AuthorDetailsFragment" android:name="org.wakingup.presentation.features.author.AuthorDetailsFragment" android:id="@id/nestedAuthorDetailsFragment">
+        <argument android:name="authorDetails" app:argType="org.wakingup.presentation.common.models.author.AuthorDetailsViewItem" app:nullable="false" />
+    </fragment>
+</navigation>

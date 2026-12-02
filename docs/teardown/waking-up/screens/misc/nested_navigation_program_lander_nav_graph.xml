@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nested_navigation_program_lander_nav_graph" app:startDestination="@id/programLanderFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="@string/pack_container_nav_label" android:name="org.wakingup.presentation.features.program.lander.ProgramLanderFragment" android:id="@id/programLanderFragment">
+        <argument android:name="programId" app:argType="string" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+        <argument android:name="partId" android:defaultValue="@null" app:argType="string" app:nullable="true" />
+    </fragment>
+</navigation>

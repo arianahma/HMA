@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/playlist_nav_graph" app:startDestination="@id/playlistFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="PlaylistLanderFragment" android:name="org.wakingup.android.main.home.mylibrary.playlist.PlaylistLanderFragment" android:id="@id/playlistFragment">
+        <argument android:name="playlistId" app:argType="string" />
+        <argument android:name="isSharedPlaylist" app:argType="boolean" />
+        <action android:id="@id/action_playlistLanderFragment_to_playlistLanderFragment" app:destination="@id/playlistFragment" app:popUpToInclusive="true" />
+        <action android:id="@id/action_playlistLanderFragment_to_renameBookmarkFragment" app:destination="@id/renameBookmarkFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+            <argument android:name="courseId" app:argType="string" />
+        </action>
+    </fragment>
+    <dialog android:label="RenameBookmarkFragment" android:name="org.wakingup.android.main.home.mylibrary.rename.RenameContentFragment" android:id="@id/renameBookmarkFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="courseId" app:argType="string" />
+        <argument android:name="finishBehavior" app:argType="org.wakingup.presentation.common.models.rename.RenameContentFinishBehavior" />
+    </dialog>
+</navigation>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/subscription_details_nav_graph" app:startDestination="@id/subscriptionDetailsFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="SubscriptionDetailsFragment" android:name="org.wakingup.presentation.features.subscriptionInfo.details.SubscriptionDetailsFragment" android:id="@id/subscriptionDetailsFragment">
+        <action android:id="@id/action_subscriptionDetailsFragment_to_renewSubscriptionFragment" app:destination="@id/renewSubscriptionFragment" />
+    </fragment>
+    <dialog android:label="RenewSubscriptionFragment" android:name="org.wakingup.presentation.features.subscriptionInfo.renew.RenewSubscriptionFragment" android:id="@id/renewSubscriptionFragment" />
+</navigation>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/history_nav_graph" app:startDestination="@id/playback_history_nav_graph"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <include app:graph="@navigation/playback_history_nav_graph" />
+    <include app:graph="@navigation/pack_details_nav_graph" />
+    <include app:graph="@navigation/conversation_details_nav_graph" />
+    <include app:graph="@navigation/nested_navigation_author_details_nav_graph" />
+    <include app:graph="@navigation/nested_download_settings_nav_graph" />
+    <include app:graph="@navigation/nested_navigation_collection_details_nav_graph" />
+    <action android:id="@id/action_global_conversationIntroFragment" app:destination="@id/conversation_details_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="courseId" app:argType="string" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+    </action>
+    <action android:id="@id/action_playbackHistoryFragment_to_renameBookmarkFragment" app:destination="@id/renameBookmarkFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    <action android:id="@id/action_playbackHistoryFragment_to_packContainerFragment" app:destination="@id/pack_details_nav_graph">
+        <argument android:name="packId" app:argType="string" />
+        <argument android:name="masterPackId" app:argType="string" />
+        <argument android:name="courseId" app:argType="string" app:nullable="true" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+    </action>
+    <action android:id="@id/action_playbackHistoryFragment_to_authorDetailsFragment" app:destination="@id/nested_navigation_author_details_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="authorDetails" app:argType="org.wakingup.presentation.common.models.author.AuthorDetailsViewItem" app:nullable="false" />
+    </action>
+    <action android:id="@id/action_playbackHistoryFragment_to_nested_download_settings_nav_graph" app:destination="@id/nested_download_settings_nav_graph" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right" />
+    <dialog android:label="RenameBookmarkFragment" android:name="org.wakingup.android.main.home.mylibrary.rename.RenameContentFragment" android:id="@id/renameBookmarkFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@android:anim/slide_in_left" app:popExitAnim="@android:anim/slide_out_right">
+        <argument android:name="courseId" app:argType="string" />
+        <argument android:name="finishBehavior" app:argType="org.wakingup.presentation.common.models.rename.RenameContentFinishBehavior" />
+    </dialog>
+</navigation>

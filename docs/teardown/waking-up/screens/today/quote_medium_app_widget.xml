@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/root" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/solidBackgroundView" android:background="@drawable/widget_background_rounded" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ImageView android:id="@id/backgroundImage" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+    <ImageView android:id="@id/quoteIcon" android:layout_width="@dimen/horizontal_large" android:layout_height="@dimen/vertical_large" android:layout_marginTop="@dimen/vertical_medium" android:src="@drawable/ic_quotes" android:tint="@color/color_icon_default_default" android:contentDescription="@null" android:layout_marginStart="@dimen/vertical_medium" />
+    <TextView android:textColor="@color/color_text_default_default" android:id="@id/quoteText" android:layout_marginTop="@dimen/vertical_medium" android:layout_marginBottom="@dimen/vertical_medium" android:layout_below="@id/quoteIcon" android:layout_marginStart="@dimen/vertical_medium" android:layout_marginEnd="@dimen/vertical_medium" style="@style/Quote.Text.Widget" />
+</RelativeLayout>

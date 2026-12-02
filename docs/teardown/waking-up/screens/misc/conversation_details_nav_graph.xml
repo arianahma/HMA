@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/conversation_details_nav_graph" app:startDestination="@id/conversationIntroFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="ConversationIntroFragment" android:name="org.wakingup.presentation.features.pack.conversationdetails.ConversationDetailsFragment" android:id="@id/conversationIntroFragment">
+        <argument android:name="courseId" app:argType="string" />
+        <argument android:name="source" app:argType="org.wakingup.presentation.analytics.NavigationSource" />
+    </fragment>
+</navigation>
