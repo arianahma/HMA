@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HMA — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{--gold:#C7A378;--gold-deep:#A8824E;--ivory:#FAF7F2;--espresso:#3A302C;
+        --taupe:#8A7668;--border:rgba(58,48,44,.12);--sb:#2C2420;--sb-text:#C8B5A8}
+  *{margin:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;font-size:14px;background:var(--ivory);color:var(--espresso)}
+  a{color:inherit;text-decoration:none}
+
+  /* Header */
+  .hdr{background:var(--sb);color:#fff;padding:.75rem 1.4rem;display:flex;align-items:center;
+       gap:.8rem;position:sticky;top:0;z-index:200;min-height:50px}
+  .hdr-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;letter-spacing:.1em;color:var(--gold);font-weight:600}
+  .hdr-user{font-size:.72rem;color:var(--sb-text);margin-left:.5rem}
+  .hdr-sp{flex:1}
+  .hdr-btn{background:none;border:1px solid rgba(199,163,120,.4);color:var(--gold);padding:.35rem .8rem;
+           border-radius:4px;cursor:pointer;font-size:.72rem;letter-spacing:.05em;font-family:inherit}
+  .hdr-btn:hover{background:rgba(199,163,120,.12)}
+
+  /* Layout */
+  .layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 50px)}
+
+  /* Sidebar */
+  .sb{background:var(--sb);padding:1rem 0;overflow-y:auto}
+  .sb-sec{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+          color:rgba(199,163,120,.45);padding:.7rem 1.1rem .3rem}
+  .sb a{display:block;padding:.55rem 1.1rem;color:var(--sb-text);font-size:.8rem;
+        letter-spacing:.02em;border-left:2px solid transparent;transition:all .18s;cursor:pointer}
+  .sb a:hover{color:#fff;background:rgba(199,163,120,.07)}
+  .sb a.on{color:var(--gold);border-left-color:var(--gold);background:rgba(199,163,120,.1)}
+  .sb-div{height:1px;background:rgba(255,255,255,.06);margin:.5rem 0}
+
+  /* Main */
+  .main{padding:1.6rem 2rem;overflow-y:auto;max-height:calc(100vh - 50px)}
+
+  /* Panel */
+  .panel{display:none}
+  .panel.on{display:block}
+  .p-head{margin-bottom:1.4rem;padding-bottom:.9rem;border-bottom:1px solid var(--border)}
+  .p-title{font-size:1.2rem;font-weight:600;color:var(--espresso)}
+  .p-desc{font-size:.78rem;color:var(--taupe);margin-top:.25rem}
+
+  /* Forms */
+  .fg{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
+  .fg label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:500}
+  .fg input,.fg textarea,.fg select{background:var(--ivory);border:1px solid var(--border);border-radius:4px;
+    padding:.55rem .7rem;font-size:.86rem;color:var(--espresso);font-family:inherit;outline:none;transition:border-color .2s}
+  .fg input:focus,.fg textarea:focus{border-color:var(--gold)}
+  .fg textarea{resize:vertical;min-height:70px}
+  .fg .hint{font-size:.7rem;color:var(--taupe);margin-top:.2rem}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem}
+
+  /* Cards */
+  .card{background:#fff;border:1px solid var(--border);border-radius:6px;padding:1.1rem;margin-bottom:.9rem}
+  .card-lbl{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+            color:var(--espresso);margin-bottom:.8rem}
+
+  /* Buttons */
+  .btn-save{background:var(--gold);color:#fff;border:none;padding:.65rem 1.4rem;border-radius:4px;
+            cursor:pointer;font-size:.8rem;font-weight:500;letter-spacing:.08em;font-family:inherit;
+            margin-top:1rem;transition:background .2s}
+  .btn-save:hover{background:var(--gold-deep)}
+  .btn-sec{background:#fff;color:var(--espresso);border:1px solid var(--border);padding:.55rem 1rem;
+           border-radius:4px;cursor:pointer;font-size:.78rem;font-family:inherit;transition:all .2s}
+  .btn-sec:hover{border-color:var(--gold);color:var(--gold-deep)}
+  .btn-del{background:#fdf2f2;color:#c0392b;border:1px solid #f5c6cb;padding:.45rem .9rem;
+           border-radius:4px;cursor:pointer;font-size:.75rem;font-family:inherit}
+  .btn-del:hover{background:#c0392b;color:#fff}
+  .btn-new{background:var(--gold);color:#fff;border:none;padding:.55rem 1.1rem;border-radius:4px;
+           cursor:pointer;font-size:.78rem;font-family:inherit;margin-bottom:1rem}
+
+  /* Color grid */
+  .color-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1rem}
+  .color-item{display:flex;flex-direction:column;gap:.35rem}
+  .color-item label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep)}
+  .color-item input[type=color]{width:100%;height:40px;border:1px solid var(--border);border-radius:4px;
+    padding:2px;cursor:pointer}
+
+  /* Blog */
+  .blog-row{background:#fff;border:1px solid var(--border);border-radius:4px;padding:.7rem .9rem;
+            display:flex;align-items:center;gap:.8rem;margin-bottom:.5rem}
+  .blog-row-title{flex:1;font-size:.88rem;font-weight:500}
+  .blog-row-date{font-size:.72rem;color:var(--taupe)}
+  .pill{font-size:.68rem;padding:.18rem .6rem;border-radius:999px;font-weight:500}
+  .pill-pub{background:#d4edda;color:#155724}
+  .pill-draft{background:#fff3cd;color:#856404}
+  .editor-wrap{background:#fff;border:1px solid var(--border);border-radius:6px;padding:1.2rem;margin-top:.8rem;display:none}
+  .editor-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1rem}
+  .editor-tab{background:none;border:none;border-bottom:2px solid transparent;padding:.45rem .9rem;
+              cursor:pointer;font-size:.78rem;color:var(--taupe);margin-bottom:-1px;font-family:inherit}
+  .editor-tab.on{color:var(--gold-deep);border-bottom-color:var(--gold-deep)}
+  .preview-pane{min-height:260px;padding:.8rem;border:1px solid var(--border);border-radius:4px;
+                font-size:.88rem;line-height:1.6;overflow-y:auto;max-height:400px}
+  .preview-pane h2{font-size:1.5rem;margin:.8rem 0 .4rem}
+  .preview-pane p{margin-bottom:.8rem;color:#4a3f39}
+  .preview-pane blockquote{border-left:3px solid var(--gold);padding:.4rem 0 .4rem 1rem;margin:1rem 0}
+  .editor-actions{display:flex;align-items:center;gap:.7rem;margin-top:.9rem;flex-wrap:wrap}
+  .toggle-wrap{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--espresso)}
+  input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--gold-deep)}
+
+  /* ── Mode toggle ── */
+  .mode-toggle{display:flex;padding:.7rem .9rem;border-bottom:1px solid rgba(255,255,255,.07)}
+  .mode-btn{flex:1;background:none;border:1px solid rgba(199,163,120,.25);color:var(--sb-text);
+    padding:.38rem 0;font-size:.72rem;letter-spacing:.06em;font-family:inherit;cursor:pointer;transition:all .18s}
+  .mode-btn:first-child{border-radius:4px 0 0 4px}
+  .mode-btn:last-child{border-radius:0 4px 4px 0;border-left:none}
+  .mode-btn+.mode-btn{border-left:none}
+  .mode-btn.active{background:var(--gold);color:#2C2420;border-color:var(--gold);font-weight:600}
+
+  /* ── Programme day grid ── */
+  .day-grid-admin{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:.5rem}
+  .day-cell-admin{position:relative;padding:8px 2px;border:1px solid var(--border);border-radius:5px;
+    font-size:.75rem;font-weight:500;background:#fff;color:var(--taupe);cursor:pointer;text-align:center;transition:all .18s}
+  .day-cell-admin:hover{border-color:var(--gold);color:var(--gold-deep)}
+  .day-cell-admin.sel{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .day-cell-admin.has-video::after,.day-cell-admin.has-audio::after{content:'';position:absolute;
+    top:3px;right:3px;width:5px;height:5px;border-radius:50%}
+  .day-cell-admin.has-video::after{background:#2e7d32}
+  .day-cell-admin.has-audio::after{background:#e65100}
+  .prog-phase-pill{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;padding:3px 8px;
+    border-radius:3px;background:rgba(199,163,120,.12);color:var(--gold-deep);display:inline-block;margin-bottom:.6rem}
+  .audio-preview audio{width:100%;margin-top:.4rem;border-radius:4px}
+
+  /* ── Upload block ── */
+  .upload-block{background:#f8f5f1;border:1px solid var(--border);border-radius:6px;padding:.9rem;margin-bottom:.9rem}
+  .upload-block-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+  .upload-block-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+  .upload-guidance{background:rgba(199,163,120,.12);border:1px solid rgba(199,163,120,.25);border-radius:4px;
+    padding:.5rem .7rem;margin-bottom:.7rem;font-size:.7rem;color:var(--taupe);line-height:1.6}
+  .upload-guidance strong{color:var(--gold-deep)}
+  .upload-row{display:flex;align-items:center;gap:.7rem}
+  .upload-row input[type=file]{display:none}
+  .upload-preview{margin-top:.7rem}
+  .upload-preview img{max-width:100%;max-height:160px;border-radius:4px;border:1px solid var(--border);display:block}
+  .upload-preview video{max-width:100%;max-height:160px;border-radius:4px;display:block}
+  .upload-current{font-size:.7rem;color:var(--taupe);margin-top:.35rem;word-break:break-all}
+  .upload-current a{color:var(--gold-deep);text-decoration:underline}
+  .prog-wrap{margin-top:.6rem;display:none}
+  .prog-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:.3rem}
+  .prog-fill{height:100%;background:var(--gold);border-radius:2px;width:0;transition:width .2s}
+  .prog-label{font-size:.68rem;color:var(--taupe)}
+  .upload-status{font-size:.7rem;margin-top:.3rem}
+  .upload-status.ok{color:#2e7d32}
+  .upload-status.err{color:#c0392b}
+
+  /* ── App section cards ── */
+  .pillar-row{background:#fff;border:1px solid var(--border);border-radius:5px;padding:.7rem .9rem;margin-bottom:.5rem}
+  .pillar-row-head{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--gold-deep);margin-bottom:.6rem}
+  .link-field{font-size:.78rem;color:var(--espresso);font-family:'Inter',monospace;
+    background:var(--ivory);padding:.5rem .7rem;border:1px solid var(--border);border-radius:4px;width:100%}
+
+  /* Toast */
+  .toast{position:fixed;bottom:1.4rem;right:1.4rem;background:var(--espresso);color:#fff;
+         padding:.7rem 1.3rem;border-radius:6px;font-size:.8rem;opacity:0;transform:translateY(6px);
+         transition:all .3s;pointer-events:none;z-index:1000}
+  .toast.on{opacity:1;transform:none}
+  .toast.err{background:#c0392b}
+
+  /* Auth overlay */
+  #auth-loading{position:fixed;inset:0;background:var(--ivory);display:flex;align-items:center;
+               justify-content:center;font-size:.9rem;color:var(--taupe);z-index:500}
+
+  @media(max-width:768px){
+    .layout{grid-template-columns:1fr}
+    .sb{display:none}
+    .color-grid{grid-template-columns:1fr 1fr}
+    .row2,.row3{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div id="auth-loading">Loading…</div>
+
+<div id="app" style="display:none">
+
+  <header class="hdr">
+    <span class="hdr-logo">HMA</span>
+    <span class="hdr-user" id="hdr-user"></span>
+    <div class="hdr-sp"></div>
+    <a href="../index.html" target="_blank" class="hdr-btn">View Site ↗</a>
+    <button class="hdr-btn" id="btn-logout" style="margin-left:.4rem">Log out</button>
+  </header>
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <nav class="sb" id="sidebar">
+
+      <!-- Mode toggle -->
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="mode-website" onclick="setMode('website')">Website</button>
+        <button class="mode-btn" id="mode-app" onclick="setMode('app')">App</button>
+        <button class="mode-btn" id="mode-programme" onclick="setMode('programme')">Programme</button>
+      </div>
+
+      <!-- Website nav -->
+      <div id="web-nav">
+        <div class="sb-sec">Content</div>
+        <a class="on" data-p="hero">Hero</a>
+      <a data-p="pillars">Pillars</a>
+      <a data-p="forWhom">For Whom</a>
+      <a data-p="aboutHMA">About HMA</a>
+      <a data-p="stats">Stats</a>
+      <a data-p="dimensions">Dimensions</a>
+      <a data-p="philosophy">Philosophy</a>
+      <a data-p="structure">Structure</a>
+      <a data-p="aboutAriana">About Ariana</a>
+      <a data-p="cta">CTA</a>
+      <a data-p="footer">Footer</a>
+      <div class="sb-div"></div>
+      <div class="sb-sec">Blog</div>
+      <a data-p="blog">Blog Posts</a>
+      <div class="sb-div"></div>
+      <div class="sb-sec">Design</div>
+        <a data-p="theme">Theme &amp; Style</a>
+      </div><!-- /web-nav -->
+
+      <!-- App nav -->
+      <div id="app-nav" style="display:none">
+        <div class="sb-sec">App Screens</div>
+        <a data-p="app-branding">Branding &amp; Sign-In</a>
+        <a data-p="app-welcome">Welcome Screen</a>
+        <a data-p="app-inner">Inner Architecture</a>
+        <a data-p="app-outer">Outer Architecture</a>
+        <a data-p="app-booking">Booking &amp; Calendly</a>
+        <a data-p="app-dashboard">Dashboard Screen</a>
+        <div class="sb-div"></div>
+        <div class="sb-sec">Media</div>
+        <a data-p="app-media-guide" style="font-size:.72rem;opacity:.7">Upload Guidelines</a>
+      </div><!-- /app-nav -->
+
+      <!-- Programme nav -->
+      <div id="prog-nav" style="display:none">
+        <div class="sb-sec">28-Day Programme</div>
+        <a data-p="prog-lessons" class="on">Daily Lessons</a>
+        <a data-p="prog-meditations">Meditations</a>
+      </div>
+
+    </nav>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- ── Hero ── -->
+      <div id="panel-hero" class="panel on">
+        <div class="p-head"><div class="p-title">Hero Section</div><div class="p-desc">The main banner at the top of the page.</div></div>
+        <div class="fg"><label>Eyebrow</label><input id="hero-eyebrow" type="text" /></div>
+        <div class="fg"><label>Headline (H1) <span class="hint" style="text-transform:none;letter-spacing:0">— use \n for a line break</span></label><input id="hero-h1" type="text" /></div>
+        <div class="fg"><label>Lead paragraph</label><textarea id="hero-lede" rows="3"></textarea></div>
+        <div class="row2">
+          <div class="fg"><label>Button text</label><input id="hero-btnText" type="text" /></div>
+          <div class="fg"><label>Button link</label><input id="hero-btnLink" type="text" /></div>
+        </div>
+        <div class="fg"><label>Script overlay (one phrase per line)</label><textarea id="hero-scriptText" rows="3" placeholder="More Clarity&#10;More Balance&#10;A More Intentional Life"></textarea></div>
+        <button class="btn-save" onclick="save('hero')">Save Hero</button>
+      </div>
+
+      <!-- ── Pillars ── -->
+      <div id="panel-pillars" class="panel">
+        <div class="p-head"><div class="p-title">Pillars Row</div><div class="p-desc">The 4-column advisory pillars.</div></div>
+        <div class="row2">
+          <div class="fg"><label>Eyebrow</label><input id="pillars-eyebrow" type="text" /></div>
+          <div class="fg"><label>Heading</label><input id="pillars-heading" type="text" /></div>
+        </div>
+        <div class="card"><div class="card-lbl">Pillar 1</div>
+          <div class="row2">
+            <div class="fg"><label>Title</label><input id="p1-title" type="text" /></div>
+            <div class="fg"><label>Body</label><input id="p1-body" type="text" /></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-lbl">Pillar 2</div>
+          <div class="row2">
+            <div class="fg"><label>Title</label><input id="p2-title" type="text" /></div>
+            <div class="fg"><label>Body</label><input id="p2-body" type="text" /></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-lbl">Pillar 3</div>
+          <div class="row2">
+            <div class="fg"><label>Title</label><input id="p3-title" type="text" /></div>
+            <div class="fg"><label>Body</label><input id="p3-body" type="text" /></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-lbl">Pillar 4</div>
+          <div class="row2">
+            <div class="fg"><label>Title</label><input id="p4-title" type="text" /></div>
+            <div class="fg"><label>Body</label><input id="p4-body" type="text" /></div>
+          </div>
+        </div>
+        <button class="btn-save" onclick="save('pillars')">Save Pillars</button>
+      </div>
+
+      <!-- ── For Whom ── -->
+      <div id="panel-forWhom" class="panel">
+        <div class="p-head"><div class="p-title">For Whom Section</div><div class="p-desc">Left image, right copy with tags.</div></div>
+        <div class="row2">
+          <div class="fg"><label>Eyebrow</label><input id="fw-eyebrow" type="text" /></div>
+          <div class="fg"><label>Heading</label><input id="fw-heading" type="text" /></div>
+        </div>
+        <div class="fg"><label>Body paragraph</label><textarea id="fw-body" rows="3"></textarea></div>
+        <div class="fg"><label>Tags <span class="hint" style="text-transform:none;letter-spacing:0">— comma-separated</span></label><input id="fw-tags" type="text" placeholder="Founders, CEOs, Executives, High-Performing Leaders" /></div>
+        <button class="btn-save" onclick="save('forWhom')">Save For Whom</button>
+      </div>
+
+      <!-- ── About HMA ── -->
+      <div id="panel-aboutHMA" class="panel">
+        <div class="p-head"><div class="p-title">About HMA Section</div><div class="p-desc">Not Therapy. Not Coaching. Not Consulting.</div></div>
+        <div class="row2">
+          <div class="fg"><label>Eyebrow</label><input id="ahma-eyebrow" type="text" /></div>
+          <div class="fg"><label>Heading</label><input id="ahma-heading" type="text" /></div>
+        </div>
+        <div class="fg"><label>Paragraph 1</label><textarea id="ahma-body1" rows="4"></textarea></div>
+        <div class="fg"><label>Paragraph 2</label><textarea id="ahma-body2" rows="3"></textarea></div>
+        <div class="row2">
+          <div class="fg"><label>Button text</label><input id="ahma-btnText" type="text" /></div>
+          <div class="fg"><label>Button link</label><input id="ahma-btnLink" type="text" /></div>
+        </div>
+        <button class="btn-save" onclick="save('aboutHMA')">Save About HMA</button>
+      </div>
+
+      <!-- ── Stats ── -->
+      <div id="panel-stats" class="panel">
+        <div class="p-head"><div class="p-title">Stats Strip</div><div class="p-desc">The dark banner with 4 key numbers.</div></div>
+        <div class="row2">
+          <div class="card"><div class="card-lbl">Stat 1</div>
+            <div class="fg"><label>Number</label><input id="st1-num" type="text" /></div>
+            <div class="fg"><label>Label</label><input id="st1-lbl" type="text" /></div>
+          </div>
+          <div class="card"><div class="card-lbl">Stat 2</div>
+            <div class="fg"><label>Number</label><input id="st2-num" type="text" /></div>
+            <div class="fg"><label>Label</label><input id="st2-lbl" type="text" /></div>
+          </div>
+          <div class="card"><div class="card-lbl">Stat 3</div>
+            <div class="fg"><label>Number</label><input id="st3-num" type="text" /></div>
+            <div class="fg"><label>Label</label><input id="st3-lbl" type="text" /></div>
+          </div>
+          <div class="card"><div class="card-lbl">Stat 4</div>
+            <div class="fg"><label>Number</label><input id="st4-num" type="text" /></div>
+            <div class="fg"><label>Label</label><input id="st4-lbl" type="text" /></div>
+          </div>
+        </div>
+        <button class="btn-save" onclick="save('stats')">Save Stats</button>
+      </div>
+
+      <!-- ── Dimensions ── -->
+      <div id="panel-dimensions" class="panel">
+        <div class="p-head"><div class="p-title">Six Dimensions</div><div class="p-desc">The Architecture section with 6 dimension cards.</div></div>
+        <div class="row2">
+          <div class="fg"><label>Eyebrow</label><input id="dim-eyebrow" type="text" /></div>
+          <div class="fg"><label>Heading</label><input id="dim-heading" type="text" /></div>
+        </div>
+        <div class="row3">
+          <div class="card"><div class="card-lbl">01</div>
+            <div class="fg"><label>Title</label><input id="d1-title" type="text" /></div>
+            <div class="fg"><label>Keywords</label><input id="d1-kw" type="text" /></div>
+          </div>
+          <div class="card"><div class="card-lbl">02</div>
+            <div class="fg"><label>Title</label><input id="d2-title" type="text" /></div>
+            <div class="fg"><label>Keywords</label><input id="d2-kw" type="text" /></div>
+          </div>
+          <div class="card"><div class="card-lbl">03</div>
+            <div class="fg"><label>Title</label><input id="d3-title" type="text" /></div>
+            <div class="fg"><label>Keywords</label><input id="d3-kw" type="text" /></div>
+          </div>
+          <div class="card"><div class="card-lbl">04</div>
+            <div class="fg"><label>Title</label><input id="d4-title" type="text" /></div>
+            <div class="fg"><label>Keywords</label><input id="d4-kw" type="text" /></div>
+          </div>
+          <div class="card"><div class="card-lbl">05</div>
+            <div class="fg"><label>Title</label><input id="d5-title" type="text" /></div>
+            <div class="fg"><label>Keywords</label><input id="d5-kw" type="text" /></div>
+          </div>
+          <div class="card"><div class="card-lbl">06</div>
+            <div class="fg"><label>Title</label><input id="d6-title" type="text" /></div>
+            <div class="fg"><label>Keywords</label><input id="d6-kw" type="text" /></div>
+          </div>
+        </div>
+        <div class="row2" style="margin-top:.4rem">
+          <div class="card"><div class="card-lbl">Base — Integration</div>
+            <div class="fg"><label>Label</label><input id="b1-label" type="text" /></div>
+            <div class="fg"><label>Title</label><input id="b1-title" type="text" /></div>
+            <div class="fg"><label>Body</label><textarea id="b1-body" rows="2"></textarea></div>
+          </div>
+          <div class="card"><div class="card-lbl">Base — Purpose</div>
+            <div class="fg"><label>Label</label><input id="b2-label" type="text" /></div>
+            <div class="fg"><label>Title</label><input id="b2-title" type="text" /></div>
+            <div class="fg"><label>Body</label><textarea id="b2-body" rows="2"></textarea></div>
+          </div>
+        </div>
+        <button class="btn-save" onclick="save('dimensions')">Save Dimensions</button>
+      </div>
+
+      <!-- ── Philosophy ── -->
+      <div id="panel-philosophy" class="panel">
+        <div class="p-head"><div class="p-title">Philosophy Quotes</div><div class="p-desc">Three quote cards.</div></div>
+        <div class="row2">
+          <div class="fg"><label>Eyebrow</label><input id="ph-eyebrow" type="text" /></div>
+          <div class="fg"><label>Heading</label><input id="ph-heading" type="text" /></div>
+        </div>
+        <div class="row3">
+          <div class="card"><div class="card-lbl">Quote 1</div>
+            <div class="fg"><label>Quote text</label><textarea id="q1-text" rows="3"></textarea></div>
+            <div class="fg"><label>Footer label</label><input id="q1-foot" type="text" /></div>
+          </div>
+          <div class="card"><div class="card-lbl">Quote 2</div>
+            <div class="fg"><label>Quote text</label><textarea id="q2-text" rows="3"></textarea></div>
+            <div class="fg"><label>Footer label</label><input id="q2-foot" type="text" /></div>
+          </div>
+          <div class="card"><div class="card-lbl">Quote 3</div>
+            <div class="fg"><label>Quote text</label><textarea id="q3-text" rows="3"></textarea></div>
+            <div class="fg"><label>Footer label</label><input id="q3-foot" type="text" /></div>
+          </div>
+        </div>
+        <button class="btn-save" onclick="save('philosophy')">Save Philosophy</button>
+      </div>
+
+      <!-- ── Structure ── -->
+      <div id="panel-structure" class="panel">
+        <div class="p-head"><div class="p-title">28-Day Structure</div><div class="p-desc">The Architect Experience section.</div></div>
+        <div class="row2">
+          <div class="fg"><label>Eyebrow</label><input id="str-eyebrow" type="text" /></div>
+          <div class="fg"><label>Heading</label><input id="str-heading" type="text" /></div>
+        </div>
+        <div class="row3">
+          <div class="card"><div class="card-lbl">Column 1</div>
+            <div class="fg"><label>Number / Symbol</label><input id="sr1-num" type="text" /></div>
+            <div class="fg"><label>Title</label><input id="sr1-title" type="text" /></div>
+            <div class="fg"><label>Body</label><textarea id="sr1-body" rows="2"></textarea></div>
+          </div>
+          <div class="card"><div class="card-lbl">Column 2</div>
+            <div class="fg"><label>Number / Symbol</label><input id="sr2-num" type="text" /></div>
+            <div class="fg"><label>Title</label><input id="sr2-title" type="text" /></div>
+            <div class="fg"><label>Body</label><textarea id="sr2-body" rows="2"></textarea></div>
+          </div>
+          <div class="card"><div class="card-lbl">Column 3</div>
+            <div class="fg"><label>Number / Symbol</label><input id="sr3-num" type="text" /></div>
+            <div class="fg"><label>Title</label><input id="sr3-title" type="text" /></div>
+            <div class="fg"><label>Body</label><textarea id="sr3-body" rows="2"></textarea></div>
+          </div>
+        </div>
+        <div class="fg"><label>Closing note (italic paragraph)</label><textarea id="str-note" rows="3"></textarea></div>
+        <button class="btn-save" onclick="save('structure')">Save Structure</button>
+      </div>
+
+      <!-- ── About Ariana ── -->
+      <div id="panel-aboutAriana" class="panel">
+        <div class="p-head"><div class="p-title">About Ariana</div><div class="p-desc">The Architect Behind the Work section.</div></div>
+        <div class="row2">
+          <div class="fg"><label>Eyebrow</label><input id="ar-eyebrow" type="text" /></div>
+          <div class="fg"><label>Heading</label><input id="ar-heading" type="text" /></div>
+        </div>
+        <div class="fg"><label>Paragraph 1</label><textarea id="ar-body1" rows="4"></textarea></div>
+        <div class="fg"><label>Pull quote (italic)</label><textarea id="ar-pull" rows="3"></textarea></div>
+        <div class="fg"><label>Paragraph 2</label><textarea id="ar-body2" rows="3"></textarea></div>
+        <button class="btn-save" onclick="save('aboutAriana')">Save About Ariana</button>
+      </div>
+
+      <!-- ── CTA ── -->
+      <div id="panel-cta" class="panel">
+        <div class="p-head"><div class="p-title">CTA Band</div><div class="p-desc">The final call-to-action before the footer.</div></div>
+        <div class="row2">
+          <div class="fg"><label>Eyebrow</label><input id="cta-eyebrow" type="text" /></div>
+          <div class="fg"><label>Heading</label><input id="cta-heading" type="text" /></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Button text</label><input id="cta-btnText" type="text" /></div>
+          <div class="fg"><label>Button link (mailto: or URL)</label><input id="cta-btnLink" type="text" /></div>
+        </div>
+        <button class="btn-save" onclick="save('cta')">Save CTA</button>
+      </div>
+
+      <!-- ── Footer ── -->
+      <div id="panel-footer" class="panel">
+        <div class="p-head"><div class="p-title">Footer</div><div class="p-desc">Bottom of every page.</div></div>
+        <div class="fg"><label>Brand tagline</label><textarea id="ft-tagline" rows="2"></textarea></div>
+        <div class="fg"><label>Private enquiry paragraph</label><textarea id="ft-enqtext" rows="3"></textarea></div>
+        <div class="row2">
+          <div class="fg"><label>Enquiry button text</label><input id="ft-enqbtn" type="text" /></div>
+          <div class="fg"><label>Enquiry email</label><input id="ft-email" type="email" /></div>
+        </div>
+        <div class="fg"><label>Fine print (bottom bar, left column)</label><input id="ft-fine" type="text" /></div>
+        <button class="btn-save" onclick="save('footer')">Save Footer</button>
+      </div>
+
+      <!-- ── Blog ── -->
+      <div id="panel-blog" class="panel">
+        <div class="p-head"><div class="p-title">Blog Posts</div><div class="p-desc">Write, edit and publish posts. Content supports HTML tags.</div></div>
+        <button class="btn-new" onclick="openPost(null)">+ New Post</button>
+        <div id="blog-list"></div>
+
+        <div class="editor-wrap" id="post-editor">
+          <div class="p-head">
+            <div class="p-title" id="editor-title-label">New Post</div>
+          </div>
+          <div class="fg"><label>Title</label><input id="pt-title" type="text" placeholder="Post title" /></div>
+          <div class="row2">
+            <div class="fg"><label>Date</label><input id="pt-date" type="date" /></div>
+            <div class="fg"><label>URL slug <span class="hint" style="text-transform:none;letter-spacing:0">— auto-generated</span></label><input id="pt-slug" type="text" placeholder="url-friendly-title" /></div>
+          </div>
+          <div class="fg"><label>Excerpt (shown in listings)</label><textarea id="pt-excerpt" rows="2"></textarea></div>
+          <div class="fg">
+            <label>Content <span class="hint" style="text-transform:none;letter-spacing:0">— HTML is supported (&lt;p&gt;, &lt;h2&gt;, &lt;blockquote&gt;, &lt;ul&gt;, &lt;strong&gt;, etc.)</span></label>
+            <div class="editor-tabs">
+              <button class="editor-tab on" id="tab-write" onclick="switchTab('write')">Write</button>
+              <button class="editor-tab" id="tab-preview" onclick="switchTab('preview')">Preview</button>
+            </div>
+            <div id="write-pane"><textarea id="pt-content" rows="18" style="width:100%;font-family:monospace;font-size:.82rem"></textarea></div>
+            <div id="preview-pane" class="preview-pane" style="display:none"></div>
+          </div>
+          <div class="editor-actions">
+            <label class="toggle-wrap"><input type="checkbox" id="pt-published" /> Published</label>
+            <button class="btn-save" onclick="savePost()">Save Post</button>
+            <button class="btn-sec" onclick="closePostEditor()">Cancel</button>
+            <button class="btn-del" id="btn-del-post" onclick="deletePost()" style="display:none">Delete Post</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Theme ── -->
+      <div id="panel-theme" class="panel">
+        <div class="p-head"><div class="p-title">Theme &amp; Style</div><div class="p-desc">Site colours. Changes apply immediately on save.</div></div>
+        <div class="card">
+          <div class="card-lbl">Colours</div>
+          <div class="color-grid">
+            <div class="color-item"><label>Peach (hero bg)</label><input type="color" id="tc-peach" /></div>
+            <div class="color-item"><label>Champagne (icons)</label><input type="color" id="tc-champagne" /></div>
+            <div class="color-item"><label>Ivory (page bg)</label><input type="color" id="tc-ivory" /></div>
+            <div class="color-item"><label>Espresso (text)</label><input type="color" id="tc-espresso" /></div>
+            <div class="color-item"><label>Gold (accents)</label><input type="color" id="tc-gold" /></div>
+            <div class="color-item"><label>Gold Deep (links)</label><input type="color" id="tc-goldDeep" /></div>
+            <div class="color-item"><label>Taupe (subtle)</label><input type="color" id="tc-taupe" /></div>
+            <div class="color-item"><label>Card (white bg)</label><input type="color" id="tc-card" /></div>
+          </div>
+        </div>
+        <button class="btn-save" onclick="saveTheme()">Save Theme</button>
+        <button class="btn-sec" style="margin-top:1rem;margin-left:.6rem" onclick="resetTheme()">Reset to Defaults</button>
+      </div>
+
+      <!-- ════════════════════ APP PANELS ════════════════════ -->
+
+      <!-- ── App Branding & Sign-In ── -->
+      <div id="panel-app-branding" class="panel">
+        <div class="p-head">
+          <div class="p-title">Branding &amp; Sign-In Screen</div>
+          <div class="p-desc">The first screen clients see. The HMA mark, tagline, and optional background media.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-lbl">App Mark &amp; Tagline</div>
+          <div class="fg"><label>App Mark Text</label><input id="ab-mark" type="text" placeholder="HMA" /><div class="hint">Short bold mark shown at top of every screen (default: HMA)</div></div>
+          <div class="fg"><label>Sign-In Heading</label><input id="ab-heading" type="text" placeholder="Good to meet you." /></div>
+          <div class="fg"><label>Sign-In Subtext</label><textarea id="ab-subtext" rows="2" placeholder="Your 28-day Architecture begins here."></textarea></div>
+        </div>
+
+        <div class="upload-block">
+          <div class="upload-block-head"><span class="upload-block-label">Background Image</span></div>
+          <div class="upload-guidance">
+            <strong>Recommended:</strong> 390 × 844 px (iPhone portrait) · JPG or WebP · Max <strong>2 MB</strong><br>
+            Displayed full-bleed behind the sign-in card. Dark or moody images work best — the card overlays the centre.
+          </div>
+          <div class="upload-row">
+            <input type="file" id="file-ab-bg" accept="image/jpeg,image/webp,image/png" onchange="uploadMedia(this,'app-branding','bgImageUrl','ab-bg-prev','ab-bg-prog','ab-bg-status')" />
+            <button class="btn-sec" onclick="document.getElementById('file-ab-bg').click()">Choose Image</button>
+            <button class="btn-sec" onclick="clearMedia('app-branding','bgImageUrl','ab-bg-prev','ab-bg-status')">Remove</button>
+          </div>
+          <div class="prog-wrap" id="ab-bg-prog"><div class="prog-track"><div class="prog-fill" id="ab-bg-prog-fill"></div></div><div class="prog-label" id="ab-bg-prog-pct">0%</div></div>
+          <div class="upload-status" id="ab-bg-status"></div>
+          <div class="upload-preview" id="ab-bg-prev"></div>
+        </div>
+
+        <div class="upload-block">
+          <div class="upload-block-head"><span class="upload-block-label">Background Video (optional)</span></div>
+          <div class="upload-guidance">
+            <strong>Recommended:</strong> 1080 × 1920 px (portrait 9:16) · MP4 H.264 · Max <strong>20 MB</strong> · Under 30 s<br>
+            Loops silently behind the sign-in card. If both image and video are set, the video takes priority.
+          </div>
+          <div class="upload-row">
+            <input type="file" id="file-ab-vid" accept="video/mp4,video/quicktime" onchange="uploadMedia(this,'app-branding','bgVideoUrl','ab-vid-prev','ab-vid-prog','ab-vid-status')" />
+            <button class="btn-sec" onclick="document.getElementById('file-ab-vid').click()">Choose Video</button>
+            <button class="btn-sec" onclick="clearMedia('app-branding','bgVideoUrl','ab-vid-prev','ab-vid-status')">Remove</button>
+          </div>
+          <div class="prog-wrap" id="ab-vid-prog"><div class="prog-track"><div class="prog-fill" id="ab-vid-prog-fill"></div></div><div class="prog-label" id="ab-vid-prog-pct">0%</div></div>
+          <div class="upload-status" id="ab-vid-status"></div>
+          <div class="upload-preview" id="ab-vid-prev"></div>
+        </div>
+
+        <button class="btn-save" onclick="saveAppSection('app-branding',collectAppBranding)">Save Branding &amp; Sign-In</button>
+      </div>
+
+      <!-- ── App Welcome Screen ── -->
+      <div id="panel-app-welcome" class="panel">
+        <div class="p-head">
+          <div class="p-title">Welcome Screen</div>
+          <div class="p-desc">The screen where the client enters their name before the questionnaire.</div>
+        </div>
+        <div class="fg"><label>Heading</label><input id="aw-heading" type="text" placeholder="What shall we call you?" /></div>
+        <div class="fg"><label>Subtext</label><textarea id="aw-subtext" rows="2" placeholder="This is how Ariana will address you throughout your programme."></textarea></div>
+        <div class="fg"><label>Name field placeholder</label><input id="aw-namePlaceholder" type="text" placeholder="Your name" /></div>
+        <div class="fg"><label>Button text</label><input id="aw-btnText" type="text" placeholder="Begin my Architecture →" /></div>
+        <button class="btn-save" onclick="saveAppSection('app-welcome',collectAppWelcome)">Save Welcome Screen</button>
+      </div>
+
+      <!-- ── App Inner Architecture ── -->
+      <div id="panel-app-inner" class="panel">
+        <div class="p-head">
+          <div class="p-title">Inner Architecture — Ratings &amp; Reflections</div>
+          <div class="p-desc">The 6-pillar self-assessment and reflection questions for Inner Architecture.</div>
+        </div>
+        <div class="fg"><label>Section heading</label><input id="ai-heading" type="text" placeholder="Your Inner Architecture" /></div>
+        <div class="fg"><label>Intro text</label><textarea id="ai-intro" rows="2" placeholder="Rate each area of your inner life from 1 (needs work) to 10 (thriving)."></textarea></div>
+
+        <div class="card-lbl" style="margin:.8rem 0 .4rem">Pillars</div>
+        <div id="inner-pillars-editor">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="card-lbl" style="margin:.8rem 0 .4rem">Reflection Questions</div>
+        <div class="fg"><label>Reflection 1</label><textarea id="ai-rq1" rows="2"></textarea></div>
+        <div class="fg"><label>Reflection 2</label><textarea id="ai-rq2" rows="2"></textarea></div>
+        <div class="fg"><label>Reflection 3</label><textarea id="ai-rq3" rows="2"></textarea></div>
+        <div class="fg"><label>Reflection 4</label><textarea id="ai-rq4" rows="2"></textarea></div>
+
+        <div class="upload-block">
+          <div class="upload-block-head"><span class="upload-block-label">Section Image (optional)</span></div>
+          <div class="upload-guidance">
+            <strong>Recommended:</strong> 780 × 440 px (2:1 landscape) · JPG or WebP · Max <strong>1 MB</strong><br>
+            Shown as a decorative header above the section. Keep it abstract or atmospheric — no text.
+          </div>
+          <div class="upload-row">
+            <input type="file" id="file-ai-img" accept="image/jpeg,image/webp,image/png" onchange="uploadMedia(this,'app-inner','imageUrl','ai-img-prev','ai-img-prog','ai-img-status')" />
+            <button class="btn-sec" onclick="document.getElementById('file-ai-img').click()">Choose Image</button>
+            <button class="btn-sec" onclick="clearMedia('app-inner','imageUrl','ai-img-prev','ai-img-status')">Remove</button>
+          </div>
+          <div class="prog-wrap" id="ai-img-prog"><div class="prog-track"><div class="prog-fill" id="ai-img-prog-fill"></div></div><div class="prog-label" id="ai-img-prog-pct">0%</div></div>
+          <div class="upload-status" id="ai-img-status"></div>
+          <div class="upload-preview" id="ai-img-prev"></div>
+        </div>
+
+        <button class="btn-save" onclick="saveAppSection('app-inner',collectAppInner)">Save Inner Architecture</button>
+      </div>
+
+      <!-- ── App Outer Architecture ── -->
+      <div id="panel-app-outer" class="panel">
+        <div class="p-head">
+          <div class="p-title">Outer Architecture — Ratings &amp; Reflections</div>
+          <div class="p-desc">The 6-pillar self-assessment and reflection questions for Outer Architecture.</div>
+        </div>
+        <div class="fg"><label>Section heading</label><input id="ao-heading" type="text" placeholder="Your Outer Architecture" /></div>
+        <div class="fg"><label>Intro text</label><textarea id="ao-intro" rows="2" placeholder="Now rate each area of your outer world."></textarea></div>
+
+        <div class="card-lbl" style="margin:.8rem 0 .4rem">Pillars</div>
+        <div id="outer-pillars-editor">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="card-lbl" style="margin:.8rem 0 .4rem">Reflection Questions</div>
+        <div class="fg"><label>Reflection 1</label><textarea id="ao-rq1" rows="2"></textarea></div>
+        <div class="fg"><label>Reflection 2</label><textarea id="ao-rq2" rows="2"></textarea></div>
+        <div class="fg"><label>Reflection 3</label><textarea id="ao-rq3" rows="2"></textarea></div>
+
+        <div class="upload-block">
+          <div class="upload-block-head"><span class="upload-block-label">Section Image (optional)</span></div>
+          <div class="upload-guidance">
+            <strong>Recommended:</strong> 780 × 440 px (2:1 landscape) · JPG or WebP · Max <strong>1 MB</strong><br>
+            Shown as a decorative header above the section.
+          </div>
+          <div class="upload-row">
+            <input type="file" id="file-ao-img" accept="image/jpeg,image/webp,image/png" onchange="uploadMedia(this,'app-outer','imageUrl','ao-img-prev','ao-img-prog','ao-img-status')" />
+            <button class="btn-sec" onclick="document.getElementById('file-ao-img').click()">Choose Image</button>
+            <button class="btn-sec" onclick="clearMedia('app-outer','imageUrl','ao-img-prev','ao-img-status')">Remove</button>
+          </div>
+          <div class="prog-wrap" id="ao-img-prog"><div class="prog-track"><div class="prog-fill" id="ao-img-prog-fill"></div></div><div class="prog-label" id="ao-img-prog-pct">0%</div></div>
+          <div class="upload-status" id="ao-img-status"></div>
+          <div class="upload-preview" id="ao-img-prev"></div>
+        </div>
+
+        <button class="btn-save" onclick="saveAppSection('app-outer',collectAppOuter)">Save Outer Architecture</button>
+      </div>
+
+      <!-- ── App Booking & Calendly ── -->
+      <div id="panel-app-booking" class="panel">
+        <div class="p-head">
+          <div class="p-title">Booking &amp; Calendly</div>
+          <div class="p-desc">The final step — clients book their Architecture Review call here. <strong>The Calendly link is required.</strong></div>
+        </div>
+
+        <div class="card" style="border-left:3px solid var(--gold)">
+          <div class="card-lbl" style="color:var(--gold-deep)">Calendly Event Link <span style="color:#c0392b">*</span></div>
+          <div class="fg">
+            <label>Full Calendly URL</label>
+            <input id="book-calendlyUrl" type="url" placeholder="https://calendly.com/ariana/hma-review" class="link-field" />
+            <div class="hint">Paste the full Calendly event URL. Example: https://calendly.com/yourname/event-name<br>
+            Clients will be sent here with their name and email pre-filled.</div>
+          </div>
+        </div>
+
+        <div class="fg"><label>Section heading</label><input id="book-heading" type="text" placeholder="Book your Architecture Review." /></div>
+        <div class="fg"><label>Section subtext</label><textarea id="book-subtext" rows="2" placeholder="Choose a time for Ariana to review your personal blueprint with you."></textarea></div>
+        <div class="fg"><label>Button label (shows above Calendly)</label><input id="book-btnLabel" type="text" placeholder="One Final Step" /></div>
+
+        <div class="upload-block">
+          <div class="upload-block-head"><span class="upload-block-label">Background Image (optional)</span></div>
+          <div class="upload-guidance">
+            <strong>Recommended:</strong> 390 × 844 px (iPhone portrait) · JPG or WebP · Max <strong>2 MB</strong><br>
+            Soft atmospheric image shown behind the booking screen. Keep it calm and unhurried.
+          </div>
+          <div class="upload-row">
+            <input type="file" id="file-book-bg" accept="image/jpeg,image/webp,image/png" onchange="uploadMedia(this,'app-booking','bgImageUrl','book-bg-prev','book-bg-prog','book-bg-status')" />
+            <button class="btn-sec" onclick="document.getElementById('file-book-bg').click()">Choose Image</button>
+            <button class="btn-sec" onclick="clearMedia('app-booking','bgImageUrl','book-bg-prev','book-bg-status')">Remove</button>
+          </div>
+          <div class="prog-wrap" id="book-bg-prog"><div class="prog-track"><div class="prog-fill" id="book-bg-prog-fill"></div></div><div class="prog-label" id="book-bg-prog-pct">0%</div></div>
+          <div class="upload-status" id="book-bg-status"></div>
+          <div class="upload-preview" id="book-bg-prev"></div>
+        </div>
+
+        <button class="btn-save" onclick="saveAppSection('app-booking',collectAppBooking)">Save Booking &amp; Calendly</button>
+      </div>
+
+      <!-- ── App Dashboard Screen ── -->
+      <div id="panel-app-dashboard" class="panel">
+        <div class="p-head">
+          <div class="p-title">Dashboard Screen</div>
+          <div class="p-desc">What returning clients see when they sign in again — their scores, booking status, and sessions.</div>
+        </div>
+        <div class="fg"><label>Greeting (after client's name)</label><input id="adash-greeting" type="text" placeholder=", your Architecture is mapped." /><div class="hint">Client's name is prepended automatically. E.g. "Sarah, your Architecture is mapped."</div></div>
+        <div class="fg"><label>Pending booking subtext</label><input id="adash-pendingSub" type="text" placeholder="Your review call with Ariana is being arranged." /></div>
+        <div class="fg"><label>Confirmed booking subtext</label><input id="adash-confirmedSub" type="text" placeholder="Your review call with Ariana is booked." /></div>
+        <div class="fg"><label>Sessions label (e.g. "Advisory Sessions")</label><input id="adash-sessionLabel" type="text" placeholder="Advisory Sessions" /></div>
+        <div class="fg"><label>Total sessions in programme</label><input id="adash-totalSessions" type="number" min="1" max="20" value="8" /></div>
+        <button class="btn-save" onclick="saveAppSection('app-dashboard',collectAppDashboard)">Save Dashboard Screen</button>
+      </div>
+
+      <!-- ── Upload Guidelines ── -->
+      <div id="panel-app-media-guide" class="panel">
+        <div class="p-head">
+          <div class="p-title">Media Upload Guidelines</div>
+          <div class="p-desc">Reference guide for all images and videos used in the app.</div>
+        </div>
+        <div class="card">
+          <div class="card-lbl">Images</div>
+          <table style="width:100%;border-collapse:collapse;font-size:.82rem;line-height:1.8">
+            <thead><tr style="border-bottom:1px solid var(--border)">
+              <th style="text-align:left;padding:.3rem .5rem;color:var(--taupe);font-weight:500">Use</th>
+              <th style="text-align:left;padding:.3rem .5rem;color:var(--taupe);font-weight:500">Size</th>
+              <th style="text-align:left;padding:.3rem .5rem;color:var(--taupe);font-weight:500">Format</th>
+              <th style="text-align:left;padding:.3rem .5rem;color:var(--taupe);font-weight:500">Max</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="padding:.3rem .5rem">Sign-in / Booking background</td><td>390 × 844 px</td><td>JPG, WebP</td><td>2 MB</td></tr>
+              <tr style="background:#f9f6f2"><td style="padding:.3rem .5rem">Section header image</td><td>780 × 440 px</td><td>JPG, WebP</td><td>1 MB</td></tr>
+              <tr><td style="padding:.3rem .5rem">App icon (if needed)</td><td>1024 × 1024 px</td><td>PNG (no alpha)</td><td>512 KB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-lbl">Videos</div>
+          <table style="width:100%;border-collapse:collapse;font-size:.82rem;line-height:1.8">
+            <thead><tr style="border-bottom:1px solid var(--border)">
+              <th style="text-align:left;padding:.3rem .5rem;color:var(--taupe);font-weight:500">Use</th>
+              <th style="text-align:left;padding:.3rem .5rem;color:var(--taupe);font-weight:500">Resolution</th>
+              <th style="text-align:left;padding:.3rem .5rem;color:var(--taupe);font-weight:500">Codec</th>
+              <th style="text-align:left;padding:.3rem .5rem;color:var(--taupe);font-weight:500">Max</th>
+              <th style="text-align:left;padding:.3rem .5rem;color:var(--taupe);font-weight:500">Duration</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="padding:.3rem .5rem">Background loop (sign-in)</td><td>1080 × 1920</td><td>MP4 H.264</td><td>20 MB</td><td>≤ 30 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-lbl">Tips</div>
+          <ul style="font-size:.82rem;line-height:2;padding-left:1.2rem;color:var(--espresso)">
+            <li>Compress images at <strong>tinypng.com</strong> before uploading to stay under size limits</li>
+            <li>Convert to WebP (better quality at smaller size) using <strong>squoosh.app</strong></li>
+            <li>Keep background videos under 15 MB for fast loading on mobile data</li>
+            <li>Always preview on a real phone before publishing — colours differ on OLED vs LCD</li>
+            <li>Avoid text in images — it cannot be translated or resized by the OS</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ════════════════════ PROGRAMME PANELS ════════════════════ -->
+
+      <!-- ── Daily Lessons ── -->
+      <div id="panel-prog-lessons" class="panel">
+        <div class="p-head">
+          <div class="p-title">Daily Lessons</div>
+          <div class="p-desc">Upload a video lesson (and optional audio + cover image) for each of the 28 days. Click a day to open its upload panel. <span style="color:#2e7d32">●</span> = video uploaded &nbsp; <span style="color:#e65100">●</span> = audio only.</div>
+        </div>
+
+        <!-- Phase filter tabs -->
+        <div style="display:flex;gap:5px;margin-bottom:.9rem;flex-wrap:wrap" id="prog-phase-tabs">
+          <button class="btn-sec" id="ptab-0" onclick="setProgPhase(0)" style="font-size:.72rem;padding:5px 10px">A · Days 1–7</button>
+          <button class="btn-sec" id="ptab-1" onclick="setProgPhase(1)" style="font-size:.72rem;padding:5px 10px">R · Days 8–14</button>
+          <button class="btn-sec" id="ptab-2" onclick="setProgPhase(2)" style="font-size:.72rem;padding:5px 10px">C · Days 15–21</button>
+          <button class="btn-sec" id="ptab-3" onclick="setProgPhase(3)" style="font-size:.72rem;padding:5px 10px">H · Days 22–28</button>
+        </div>
+
+        <!-- Day grid (7 cells per row) -->
+        <div class="day-grid-admin" id="prog-day-grid"></div>
+
+        <!-- Dynamic day editor -->
+        <div id="prog-day-editor" style="margin-top:1.2rem"></div>
+      </div>
+
+      <!-- ── Meditations ── -->
+      <div id="panel-prog-meditations" class="panel">
+        <div class="p-head">
+          <div class="p-title">Guided Meditations</div>
+          <div class="p-desc">Upload an audio recording and optional cover image for each of the 9 meditation categories. Clients access these from the Meditations section of the programme.</div>
+        </div>
+        <div id="prog-med-editor"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-storage-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyBoHcMQgNVr36tlVOufsR7_EoXEfrvM1ig",
+  authDomain: "hmasystem-47c7b.firebaseapp.com",
+  projectId: "hmasystem-47c7b",
+  storageBucket: "hmasystem-47c7b.firebasestorage.app",
+  messagingSenderId: "54790202950",
+  appId: "1:54790202950:web:e6639b0420628ec2870c47"
+});
+const auth = firebase.auth();
+const db = firebase.firestore();
+const storage = firebase.storage();
+
+/* ── Default content ── */
+const DEFAULTS = {
+  hero:{eyebrow:'Private Advisory · 28 Days',h1:'Architect What\nMatters Most',
+    lede:'A private, highly personalised advisory for founders, CEOs, executives and high-performing leaders who choose to intentionally architect the areas of life and leadership that matter most.',
+    btnText:'Understand the Advisory  →',btnLink:'#advisory',
+    scriptText:'More Clarity\nMore Balance\nA More Intentional Life'},
+  pillars:{eyebrow:'A Private Space for the Work That Matters Most',heading:'Architect From the Inside Out',
+    items:[{title:'Clarity & Perspective',body:'A trusted space for clear thinking on what truly matters now.'},
+           {title:'Stronger Decisions',body:'Thoughtful challenge and structure that turn decisions into action.'},
+           {title:'Balance & Wellbeing',body:'Intention for the areas that shape life beyond professional success.'},
+           {title:'Intentional Momentum',body:'Your intentional actions create momentum toward the life you envision.'}]},
+  forWhom:{eyebrow:'For Whom',heading:'For the Leader Who Is\nAlready Intentional',
+    body:'For the leader who is already intentional about how they lead, grow and shape their life — and wants a private space to continue that journey with greater clarity, perspective and purpose.',
+    tags:['Founders','CEOs','Executives','High-Performing Leaders']},
+  aboutHMA:{eyebrow:'About HMA',heading:'Not Therapy. Not Coaching.\nNot Consulting.',
+    body1:'HMA is a private environment for meaningful conversations, thoughtful challenge, deeper understanding, stronger decisions and intentional action. The Architect already possesses experience, intelligence and capacity — and retains complete ownership of their decisions and direction.',
+    body2:'Over 28 days, we bring intention to the areas that shape life beyond professional success — your decisions, relationships, wellbeing, leadership and future direction.',
+    btnText:'The Architecture  →',btnLink:'#dimensions'},
+  stats:{items:[{number:'13+',label:'Years of study & practice'},{number:'15,000+',label:'Hours of research & application'},
+                {number:'2,000+',label:'Pages of written research'},{number:'4',label:'Regions · Europe · UK · USA · UAE'}]},
+  dimensions:{eyebrow:'The Architecture',heading:'Six Dimensions. One Centre.',
+    items:[{num:'01',title:'Mind',keywords:'Clarity · Focus · Resilience · Awareness · Expansion'},
+           {num:'02',title:'Body',keywords:'Energy · Health · Vitality · Longevity · Harmony'},
+           {num:'03',title:'Behaviour',keywords:'Discipline · Decisions · Execution · Adaptability · Sustainability'},
+           {num:'04',title:'Relationships',keywords:'Connection · Influence · Communication · Belonging · Contribution'},
+           {num:'05',title:'Impact',keywords:'Freedom · Influence · Legacy · Service · Abundance'},
+           {num:'06',title:'Spirituality',keywords:'Presence · Inner Alignment · Faith · Guidance · Higher Expression'}],
+    base:[{label:'The Foundation',title:'Integration',body:'Every dimension in interaction — the living layers that enclose the whole.'},
+          {label:'The Summit',title:'Purpose',body:'Light passes through the layers — the centre ignites. A life of purpose and meaning.'}]},
+  philosophy:{eyebrow:'Real Depth. Real Work.',heading:'The Work, In Its Own Words',
+    quotes:[{text:'There is nothing to "fix." You already hold the experience, intelligence and capacity.',footer:'The Philosophy'},
+            {text:'The Architect retains complete ownership of their decisions and direction.',footer:'The Principle'},
+            {text:'Private. Personal. Intelligent. Human. Premium.',footer:'The Experience'}]},
+  structure:{eyebrow:'The Architect Experience',heading:'The 28-Day Advisory',
+    items:[{number:'8',title:'Private advisory sessions',body:'90 minutes each, shaped entirely around the Architect.'},
+           {number:'2',title:'Conversations each week',body:'A deliberate rhythm of reflection, challenge and progress.'},
+           {number:'∞',title:'Direct access between sessions',body:'Via WhatsApp, text and email throughout the engagement.'}],
+    note:'We focus on what has real consequence — the decisions ahead, the pressures you are carrying, where your time and energy are going, and what needs your attention now.'},
+  aboutAriana:{eyebrow:'About Ariana',heading:'The Architect Behind the Work',
+    body1:'For more than 13 years, I have studied this work, written about it, tested it in real life and brought it into conversations with over 200 people — from founders and CEOs to senior leaders and individuals navigating important moments in their lives. Across different countries, cultures and levels of success, one thing has remained constant: the human being behind it all.',
+    pullQuote:'HMA is where years of study, research and real-world human experience come together — and are applied to the person sitting in front of me.',
+    body2:'I look forward to exploring the world of new beginnings and opportunities that you are aiming to create for yourself and your dearest ones.'},
+  cta:{eyebrow:'Your Next Chapter Starts Here',heading:'Ready to Architect What Matters Most?',
+    btnText:'Begin a Private Conversation  →',
+    btnLink:'mailto:hello@humanmasteryarchitecture.com?subject=Private%20conversation%20—%20The%20Human%20Mastery%20Architecture'},
+  footer:{tagline:'A private, highly personalised 28-day advisory for founders, CEOs and high-performing leaders.',
+    enquiryText:'Share what is bringing you here. What feels most important for you to create right now? Begin from that place — I am right here. Conversations are private and confidential.',
+    enquiryEmail:'hello@humanmasteryarchitecture.com',enquiryBtnText:'Write to HMA',
+    fine:'Private advisory for founders & leaders · Europe · UK · USA · UAE'},
+  theme:{colors:{peach:'#F3D6C6',champagne:'#EAD8C0',ivory:'#FAF7F2',espresso:'#3A302C',
+                 gold:'#C7A378',goldDeep:'#A8824E',taupe:'#8A7668',card:'#FFFFFF'}}
+};
+
+/* ── Helpers ── */
+const $=id=>document.getElementById(id);
+const v=id=>$(id)?$(id).value:'';
+const sv=(id,val)=>{if($(id)&&val!==undefined&&val!==null)$(id).value=val;};
+
+/* ── Auth ── */
+auth.onAuthStateChanged(user=>{
+  $('auth-loading').style.display='none';
+  if(!user){window.location.href='/ariana/admin/';return;}
+  $('app').style.display='block';
+  $('hdr-user').textContent=user.email;
+  loadAll();
+});
+$('btn-logout').onclick=()=>auth.signOut().then(()=>window.location.href='/ariana/admin/');
+
+/* ── Sidebar nav ── */
+document.querySelectorAll('[data-p]').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.querySelectorAll('[data-p]').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+    a.classList.add('on');
+    const panel = $('panel-'+a.dataset.p);
+    if (panel) panel.classList.add('on');
+    if(a.dataset.p==='blog') loadBlog();
+    // Load app content on first use of any app panel
+    if(a.dataset.p.startsWith('app-') && !appContentLoaded) loadAppContent();
+  });
+});
+
+/* ── Load all ── */
+async function loadAll(){
+  const keys=['hero','pillars','forWhom','aboutHMA','stats','dimensions','philosophy','structure','aboutAriana','cta','footer'];
+  const promises=keys.map(k=>db.doc('sections/'+k).get());
+  promises.push(db.doc('settings/theme').get());
+  const results=await Promise.all(promises);
+  results.forEach((doc,i)=>{
+    const data=doc.exists?doc.data():(i<keys.length?DEFAULTS[keys[i]]:DEFAULTS.theme);
+    if(i<keys.length) fillSection(keys[i],data);
+    else fillTheme(data);
+  });
+}
+
+/* ── Fill form helpers ── */
+function fillSection(key,d){
+  if(!d) return;
+  if(key==='hero'){sv('hero-eyebrow',d.eyebrow);sv('hero-h1',d.h1);sv('hero-lede',d.lede);sv('hero-btnText',d.btnText);sv('hero-btnLink',d.btnLink);sv('hero-scriptText',d.scriptText);}
+  if(key==='pillars'){sv('pillars-eyebrow',d.eyebrow);sv('pillars-heading',d.heading);(d.items||[]).forEach((it,i)=>{sv(`p${i+1}-title`,it.title);sv(`p${i+1}-body`,it.body);});}
+  if(key==='forWhom'){sv('fw-eyebrow',d.eyebrow);sv('fw-heading',d.heading);sv('fw-body',d.body);sv('fw-tags',(d.tags||[]).join(', '));}
+  if(key==='aboutHMA'){sv('ahma-eyebrow',d.eyebrow);sv('ahma-heading',d.heading);sv('ahma-body1',d.body1);sv('ahma-body2',d.body2);sv('ahma-btnText',d.btnText);sv('ahma-btnLink',d.btnLink);}
+  if(key==='stats'){(d.items||[]).forEach((it,i)=>{sv(`st${i+1}-num`,it.number);sv(`st${i+1}-lbl`,it.label);});}
+  if(key==='dimensions'){sv('dim-eyebrow',d.eyebrow);sv('dim-heading',d.heading);(d.items||[]).forEach((it,i)=>{sv(`d${i+1}-title`,it.title);sv(`d${i+1}-kw`,it.keywords);});(d.base||[]).forEach((it,i)=>{sv(`b${i+1}-label`,it.label);sv(`b${i+1}-title`,it.title);sv(`b${i+1}-body`,it.body);});}
+  if(key==='philosophy'){sv('ph-eyebrow',d.eyebrow);sv('ph-heading',d.heading);(d.quotes||[]).forEach((q,i)=>{sv(`q${i+1}-text`,q.text);sv(`q${i+1}-foot`,q.footer);});}
+  if(key==='structure'){sv('str-eyebrow',d.eyebrow);sv('str-heading',d.heading);sv('str-note',d.note);(d.items||[]).forEach((it,i)=>{sv(`sr${i+1}-num`,it.number);sv(`sr${i+1}-title`,it.title);sv(`sr${i+1}-body`,it.body);});}
+  if(key==='aboutAriana'){sv('ar-eyebrow',d.eyebrow);sv('ar-heading',d.heading);sv('ar-body1',d.body1);sv('ar-pull',d.pullQuote);sv('ar-body2',d.body2);}
+  if(key==='cta'){sv('cta-eyebrow',d.eyebrow);sv('cta-heading',d.heading);sv('cta-btnText',d.btnText);sv('cta-btnLink',d.btnLink);}
+  if(key==='footer'){sv('ft-tagline',d.tagline);sv('ft-enqtext',d.enquiryText);sv('ft-enqbtn',d.enquiryBtnText||'Write to HMA');sv('ft-email',d.enquiryEmail);sv('ft-fine',d.fine);}
+}
+function fillTheme(d){
+  if(!d||!d.colors) d=DEFAULTS.theme;
+  const c=d.colors||{};
+  sv('tc-peach',c.peach||'#F3D6C6');sv('tc-champagne',c.champagne||'#EAD8C0');
+  sv('tc-ivory',c.ivory||'#FAF7F2');sv('tc-espresso',c.espresso||'#3A302C');
+  sv('tc-gold',c.gold||'#C7A378');sv('tc-goldDeep',c.goldDeep||'#A8824E');
+  sv('tc-taupe',c.taupe||'#8A7668');sv('tc-card',c.card||'#FFFFFF');
+}
+
+/* ── Collect & save ── */
+function collect(key){
+  if(key==='hero') return{eyebrow:v('hero-eyebrow'),h1:v('hero-h1'),lede:v('hero-lede'),btnText:v('hero-btnText'),btnLink:v('hero-btnLink'),scriptText:v('hero-scriptText')};
+  if(key==='pillars') return{eyebrow:v('pillars-eyebrow'),heading:v('pillars-heading'),items:[1,2,3,4].map(i=>({title:v(`p${i}-title`),body:v(`p${i}-body`)}))};
+  if(key==='forWhom') return{eyebrow:v('fw-eyebrow'),heading:v('fw-heading'),body:v('fw-body'),tags:v('fw-tags').split(',').map(s=>s.trim()).filter(Boolean)};
+  if(key==='aboutHMA') return{eyebrow:v('ahma-eyebrow'),heading:v('ahma-heading'),body1:v('ahma-body1'),body2:v('ahma-body2'),btnText:v('ahma-btnText'),btnLink:v('ahma-btnLink')};
+  if(key==='stats') return{items:[1,2,3,4].map(i=>({number:v(`st${i}-num`),label:v(`st${i}-lbl`)}))};
+  if(key==='dimensions') return{eyebrow:v('dim-eyebrow'),heading:v('dim-heading'),items:[1,2,3,4,5,6].map(i=>({num:`0${i}`,title:v(`d${i}-title`),keywords:v(`d${i}-kw`)})),base:[1,2].map(i=>({label:v(`b${i}-label`),title:v(`b${i}-title`),body:v(`b${i}-body`)}))};
+  if(key==='philosophy') return{eyebrow:v('ph-eyebrow'),heading:v('ph-heading'),quotes:[1,2,3].map(i=>({text:v(`q${i}-text`),footer:v(`q${i}-foot`)}))};
+  if(key==='structure') return{eyebrow:v('str-eyebrow'),heading:v('str-heading'),note:v('str-note'),items:[1,2,3].map(i=>({number:v(`sr${i}-num`),title:v(`sr${i}-title`),body:v(`sr${i}-body`)}))};
+  if(key==='aboutAriana') return{eyebrow:v('ar-eyebrow'),heading:v('ar-heading'),body1:v('ar-body1'),pullQuote:v('ar-pull'),body2:v('ar-body2')};
+  if(key==='cta') return{eyebrow:v('cta-eyebrow'),heading:v('cta-heading'),btnText:v('cta-btnText'),btnLink:v('cta-btnLink')};
+  if(key==='footer') return{tagline:v('ft-tagline'),enquiryText:v('ft-enqtext'),enquiryBtnText:v('ft-enqbtn'),enquiryEmail:v('ft-email'),fine:v('ft-fine')};
+  return {};
+}
+async function save(key){
+  try{await db.doc('sections/'+key).set(collect(key));toast('Saved ✓');}
+  catch(e){toast('Error: '+e.message,true);}
+}
+
+/* ── Theme ── */
+async function saveTheme(){
+  const colors={peach:v('tc-peach'),champagne:v('tc-champagne'),ivory:v('tc-ivory'),
+                espresso:v('tc-espresso'),gold:v('tc-gold'),goldDeep:v('tc-goldDeep'),
+                taupe:v('tc-taupe'),card:v('tc-card')};
+  try{await db.doc('settings/theme').set({colors});toast('Theme saved ✓');}
+  catch(e){toast('Error: '+e.message,true);}
+}
+function resetTheme(){fillTheme(DEFAULTS.theme);toast('Reset to defaults — click Save to apply.');}
+
+/* ── Blog ── */
+let currentPostId=null;
+async function loadBlog(){
+  const snap=await db.collection('blog').orderBy('date','desc').get();
+  $('blog-list').innerHTML=snap.empty?'<p style="color:var(--taupe);font-size:.84rem;margin:.5rem 0">No posts yet. Create your first one above.</p>':
+    snap.docs.map(d=>{
+      const p=d.data();
+      return`<div class="blog-row"><div class="blog-row-title">${esc(p.title||'Untitled')}</div>
+        <div class="blog-row-date">${p.date||''}</div>
+        <span class="pill ${p.published?'pill-pub':'pill-draft'}">${p.published?'Published':'Draft'}</span>
+        <button class="btn-sec" onclick="openPost('${d.id}')">Edit</button></div>`;
+    }).join('');
+}
+function openPost(id){
+  currentPostId=id;
+  $('editor-title-label').textContent=id?'Edit Post':'New Post';
+  $('btn-del-post').style.display=id?'':'none';
+  $('post-editor').style.display='block';
+  if(!id){sv('pt-title','');sv('pt-date',new Date().toISOString().slice(0,10));sv('pt-slug','');sv('pt-excerpt','');sv('pt-content','');$('pt-published').checked=false;return;}
+  db.collection('blog').doc(id).get().then(doc=>{
+    if(!doc.exists) return;
+    const p=doc.data();
+    sv('pt-title',p.title);sv('pt-date',p.date);sv('pt-slug',p.slug);sv('pt-excerpt',p.excerpt);sv('pt-content',p.content);
+    $('pt-published').checked=!!p.published;
+  });
+}
+function closePostEditor(){$('post-editor').style.display='none';currentPostId=null;}
+async function savePost(){
+  const title=v('pt-title').trim();
+  if(!title){toast('Title is required',true);return;}
+  const slug=v('pt-slug').trim()||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  sv('pt-slug',slug);
+  const data={title,slug,date:v('pt-date'),excerpt:v('pt-excerpt'),content:v('pt-content'),published:$('pt-published').checked,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  try{
+    if(currentPostId) await db.collection('blog').doc(currentPostId).update(data);
+    else{data.createdAt=firebase.firestore.FieldValue.serverTimestamp();await db.collection('blog').add(data);}
+    toast('Post saved ✓');closePostEditor();loadBlog();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+async function deletePost(){
+  if(!currentPostId||!confirm('Delete this post? This cannot be undone.')) return;
+  try{await db.collection('blog').doc(currentPostId).delete();toast('Post deleted');closePostEditor();loadBlog();}
+  catch(e){toast('Error: '+e.message,true);}
+}
+
+/* ── Blog editor tabs ── */
+function switchTab(tab){
+  if(tab==='preview'){
+    $('write-pane').style.display='none';$('preview-pane').style.display='';
+    $('preview-pane').innerHTML=v('pt-content')||'<em style="color:#8A7668">Nothing to preview yet.</em>';
+    $('tab-write').classList.remove('on');$('tab-preview').classList.add('on');
+  }else{
+    $('preview-pane').style.display='none';$('write-pane').style.display='';
+    $('tab-preview').classList.remove('on');$('tab-write').classList.add('on');
+  }
+}
+
+/* ── Auto-slug on title blur ── */
+$('pt-title').addEventListener('blur',()=>{
+  if(!v('pt-slug'))sv('pt-slug',v('pt-title').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+});
+
+/* ── Toast ── */
+let toastTimer;
+function toast(msg,err=false){
+  const el=$('toast');el.textContent=msg;el.classList.toggle('err',err);el.classList.add('on');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('on'),3000);
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ═══════════════════════════════════════════════════════════
+   APP CONTENT — Mode toggle, pillar editors, load/save, uploads
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Mode switch ── */
+let currentMode = 'website';
+function setMode(mode) {
+  currentMode = mode;
+  $('mode-website').classList.toggle('active', mode === 'website');
+  $('mode-app').classList.toggle('active', mode === 'app');
+  $('mode-programme').classList.toggle('active', mode === 'programme');
+  $('web-nav').style.display   = mode === 'website'   ? '' : 'none';
+  $('app-nav').style.display   = mode === 'app'        ? '' : 'none';
+  $('prog-nav').style.display  = mode === 'programme'  ? '' : 'none';
+  // Reset active panel
+  document.querySelectorAll('[data-p]').forEach(x => x.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('on'));
+  if (mode === 'website') {
+    $('sidebar').querySelector('[data-p="hero"]').classList.add('on');
+    $('panel-hero').classList.add('on');
+  } else if (mode === 'app') {
+    $('sidebar').querySelector('[data-p="app-branding"]').classList.add('on');
+    $('panel-app-branding').classList.add('on');
+    if (!appContentLoaded) loadAppContent();
+  } else {
+    $('sidebar').querySelector('[data-p="prog-lessons"]').classList.add('on');
+    $('panel-prog-lessons').classList.add('on');
+    if (!progLoaded) loadProgrammeContent();
+  }
+}
+
+/* ── Pillar editor defaults ── */
+const APP_INNER_DEFAULTS = [
+  { key:'spirituality', label:'Spirituality, Faith &amp; Meaning', desc:'Connection to God, faith, or your chosen source of meaning',
+    q:'How connected do you feel to God, your faith, or your own source of spiritual meaning and purpose?' },
+  { key:'mind',         label:'Mind &amp; Beliefs', desc:'Thought patterns, self-worth, mindset',
+    q:'How clear and focused is your mind throughout the day?' },
+  { key:'emotional',    label:'Emotional Mastery', desc:'Fear, stress, responses under pressure',
+    q:'How effectively do you respond to pressure and difficult emotions?' },
+  { key:'physical',     label:'Physical Vitality', desc:'Sleep, nourishment, movement, energy',
+    q:'How satisfied are you with your physical energy, sleep and wellbeing?' },
+  { key:'identity',     label:'Identity &amp; Values', desc:'Authenticity, purpose, personal standards',
+    q:'How closely do your daily choices reflect your personal values?' },
+  { key:'cognitive',    label:'Cognitive Capacity &amp; Presence', desc:'Focus, resilience, decisions, present-moment awareness',
+    q:'How confidently and presently do you make important decisions?' },
+];
+const APP_OUTER_DEFAULTS = [
+  { key:'relationships', label:'Relationships &amp; Family', desc:'Love, communication, connection',
+    q:'How fulfilled are you by your relationships and family life?' },
+  { key:'career',        label:'Career &amp; Leadership', desc:'Professional purpose, influence, performance',
+    q:'How aligned is your professional life with your ambitions?' },
+  { key:'wealth',        label:'Wealth &amp; Freedom', desc:'Financial direction, choices, resources',
+    q:'How satisfied are you with your financial direction and freedom?' },
+  { key:'lifestyle',     label:'Lifestyle &amp; Environment', desc:'Home, routines, surroundings',
+    q:'How well does your lifestyle support the person you wish to become?' },
+  { key:'experiences',   label:'Experiences &amp; Joy', desc:'Adventure, learning, enjoyment',
+    q:'How much joy and meaningful experience do you create in your life?' },
+  { key:'contribution',  label:'Contribution &amp; Legacy', desc:'Service, impact, long-term vision',
+    q:'How clear is the impact and legacy you wish to build?' },
+];
+
+function buildPillarEditor(containerId, pillars, prefix) {
+  const el = $(containerId);
+  if (!el) return;
+  el.innerHTML = pillars.map((p, i) => `
+    <div class="pillar-row">
+      <div class="pillar-row-head">${i+1}. ${p.label}</div>
+      <div class="row2">
+        <div class="fg" style="margin:0">
+          <label>Pillar Name</label>
+          <input id="${prefix}-p${i}-label" type="text" value="${p.label}" />
+        </div>
+        <div class="fg" style="margin:0">
+          <label>Short Description</label>
+          <input id="${prefix}-p${i}-desc" type="text" value="${p.desc}" />
+        </div>
+      </div>
+      <div class="fg" style="margin:.5rem 0 0">
+        <label>Rating Question</label>
+        <textarea id="${prefix}-p${i}-q" rows="2">${p.q}</textarea>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── App content load ── */
+let appContentLoaded = false;
+async function loadAppContent() {
+  appContentLoaded = true;
+  buildPillarEditor('inner-pillars-editor', APP_INNER_DEFAULTS, 'ai');
+  buildPillarEditor('outer-pillars-editor', APP_OUTER_DEFAULTS, 'ao');
+  try {
+    const keys = ['app-branding','app-welcome','app-inner','app-outer','app-booking','app-dashboard'];
+    const docs = await Promise.all(keys.map(k => db.doc('appContent/'+k).get()));
+    docs.forEach((doc, i) => {
+      if (doc.exists) fillAppSection(keys[i], doc.data());
+    });
+    // Load media previews
+    const mediaKeys = ['app-branding','app-inner','app-outer','app-booking'];
+    const mediaDocs = await Promise.all(mediaKeys.map(k => db.doc('appContent/'+k).get()));
+    mediaDocs.forEach((doc, i) => {
+      if (!doc.exists) return;
+      const d = doc.data();
+      const k = mediaKeys[i];
+      if (k === 'app-branding') {
+        if (d.bgImageUrl) showMediaPreview('ab-bg-prev', d.bgImageUrl, 'image', 'ab-bg-status');
+        if (d.bgVideoUrl) showMediaPreview('ab-vid-prev', d.bgVideoUrl, 'video', 'ab-vid-status');
+      }
+      if (k === 'app-inner' && d.imageUrl) showMediaPreview('ai-img-prev', d.imageUrl, 'image', 'ai-img-status');
+      if (k === 'app-outer' && d.imageUrl) showMediaPreview('ao-img-prev', d.imageUrl, 'image', 'ao-img-status');
+      if (k === 'app-booking' && d.bgImageUrl) showMediaPreview('book-bg-prev', d.bgImageUrl, 'image', 'book-bg-status');
+    });
+  } catch(e) { toast('Could not load app content: '+e.message, true); }
+}
+
+function fillAppSection(key, d) {
+  if (!d) return;
+  if (key === 'app-branding') {
+    sv('ab-mark', d.mark); sv('ab-heading', d.heading); sv('ab-subtext', d.subtext);
+  }
+  if (key === 'app-welcome') {
+    sv('aw-heading', d.heading); sv('aw-subtext', d.subtext);
+    sv('aw-namePlaceholder', d.namePlaceholder); sv('aw-btnText', d.btnText);
+  }
+  if (key === 'app-inner') {
+    sv('ai-heading', d.heading); sv('ai-intro', d.intro);
+    if (d.pillars) d.pillars.forEach((p,i) => {
+      sv(`ai-p${i}-label`, p.label); sv(`ai-p${i}-desc`, p.desc); sv(`ai-p${i}-q`, p.q);
+    });
+    sv('ai-rq1', d.rq1); sv('ai-rq2', d.rq2); sv('ai-rq3', d.rq3); sv('ai-rq4', d.rq4);
+  }
+  if (key === 'app-outer') {
+    sv('ao-heading', d.heading); sv('ao-intro', d.intro);
+    if (d.pillars) d.pillars.forEach((p,i) => {
+      sv(`ao-p${i}-label`, p.label); sv(`ao-p${i}-desc`, p.desc); sv(`ao-p${i}-q`, p.q);
+    });
+    sv('ao-rq1', d.rq1); sv('ao-rq2', d.rq2); sv('ao-rq3', d.rq3);
+  }
+  if (key === 'app-booking') {
+    sv('book-calendlyUrl', d.calendlyUrl); sv('book-heading', d.heading);
+    sv('book-subtext', d.subtext); sv('book-btnLabel', d.btnLabel);
+  }
+  if (key === 'app-dashboard') {
+    sv('adash-greeting', d.greeting); sv('adash-pendingSub', d.pendingSub);
+    sv('adash-confirmedSub', d.confirmedSub); sv('adash-sessionLabel', d.sessionLabel);
+    sv('adash-totalSessions', d.totalSessions);
+  }
+}
+
+/* ── Collect helpers ── */
+function collectAppBranding() {
+  return { mark:v('ab-mark'), heading:v('ab-heading'), subtext:v('ab-subtext') };
+}
+function collectAppWelcome() {
+  return { heading:v('aw-heading'), subtext:v('aw-subtext'),
+           namePlaceholder:v('aw-namePlaceholder'), btnText:v('aw-btnText') };
+}
+function collectAppInner() {
+  return {
+    heading:v('ai-heading'), intro:v('ai-intro'),
+    pillars: APP_INNER_DEFAULTS.map((_,i) => ({
+      key: APP_INNER_DEFAULTS[i].key,
+      label:v(`ai-p${i}-label`), desc:v(`ai-p${i}-desc`), q:v(`ai-p${i}-q`)
+    })),
+    rq1:v('ai-rq1'), rq2:v('ai-rq2'), rq3:v('ai-rq3'), rq4:v('ai-rq4')
+  };
+}
+function collectAppOuter() {
+  return {
+    heading:v('ao-heading'), intro:v('ao-intro'),
+    pillars: APP_OUTER_DEFAULTS.map((_,i) => ({
+      key: APP_OUTER_DEFAULTS[i].key,
+      label:v(`ao-p${i}-label`), desc:v(`ao-p${i}-desc`), q:v(`ao-p${i}-q`)
+    })),
+    rq1:v('ao-rq1'), rq2:v('ao-rq2'), rq3:v('ao-rq3')
+  };
+}
+function collectAppBooking() {
+  const url = v('book-calendlyUrl').trim();
+  if (!url) { toast('Calendly URL is required', true); return null; }
+  return { calendlyUrl:url, heading:v('book-heading'),
+           subtext:v('book-subtext'), btnLabel:v('book-btnLabel') };
+}
+function collectAppDashboard() {
+  return { greeting:v('adash-greeting'), pendingSub:v('adash-pendingSub'),
+           confirmedSub:v('adash-confirmedSub'), sessionLabel:v('adash-sessionLabel'),
+           totalSessions:parseInt(v('adash-totalSessions'))||8 };
+}
+
+async function saveAppSection(key, collector) {
+  const data = collector();
+  if (!data) return;
+  try {
+    await db.doc('appContent/'+key).set(data, { merge: true });
+    toast('Saved ✓');
+  } catch(e) { toast('Error: '+e.message, true); }
+}
+
+/* ── File upload to Firebase Storage ── */
+async function uploadMedia(input, section, field, prevId, progId, statusId) {
+  const file = input.files[0];
+  if (!file) return;
+
+  // Client-side size check (20 MB hard limit)
+  if (file.size > 20 * 1024 * 1024) {
+    setUploadStatus(statusId, 'File is too large (max 20 MB). Please compress it first.', true);
+    input.value = '';
+    return;
+  }
+
+  const ext  = file.name.split('.').pop().toLowerCase();
+  const path = `app-media/${section}/${field}-${Date.now()}.${ext}`;
+  const ref  = storage.ref(path);
+  const task = ref.put(file);
+
+  // Show progress bar
+  const progWrap = $(progId);
+  if (progWrap) progWrap.style.display = '';
+  setUploadStatus(statusId, 'Uploading…');
+
+  task.on('state_changed',
+    snap => {
+      const pct = Math.round(snap.bytesTransferred / snap.totalBytes * 100);
+      const fill = $(progId + '-fill');
+      const pctEl = $(progId + '-pct');
+      if (fill) fill.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+    },
+    err => {
+      if (progWrap) progWrap.style.display = 'none';
+      setUploadStatus(statusId, 'Upload failed: ' + err.message, true);
+      input.value = '';
+    },
+    async () => {
+      if (progWrap) progWrap.style.display = 'none';
+      const url = await task.snapshot.ref.getDownloadURL();
+      // Save URL to Firestore
+      try {
+        await db.doc('appContent/' + section).set({ [field]: url }, { merge: true });
+        const type = file.type.startsWith('video') ? 'video' : 'image';
+        showMediaPreview(prevId, url, type, statusId);
+        setUploadStatus(statusId, 'Uploaded ✓', false);
+      } catch(e) {
+        setUploadStatus(statusId, 'Saved to Storage but Firestore update failed: '+e.message, true);
+      }
+      input.value = '';
+    }
+  );
+}
+
+function showMediaPreview(prevId, url, type, statusId) {
+  const el = $(prevId);
+  if (!el) return;
+  if (type === 'video') {
+    el.innerHTML = `<video src="${url}" controls muted playsinline></video>
+      <div class="upload-current"><a href="${url}" target="_blank">View full video ↗</a></div>`;
+  } else if (type === 'audio') {
+    el.innerHTML = `<div class="audio-preview"><audio src="${url}" controls></audio></div>
+      <div class="upload-current"><a href="${url}" target="_blank">Download audio ↗</a></div>`;
+  } else {
+    el.innerHTML = `<img src="${url}" alt="Preview" />
+      <div class="upload-current"><a href="${url}" target="_blank">View full image ↗</a></div>`;
+  }
+}
+
+async function clearMedia(section, field, prevId, statusId) {
+  if (!confirm('Remove this media? The file will stay in Storage but will no longer be used in the app.')) return;
+  try {
+    await db.doc('appContent/'+section).set({ [field]: '' }, { merge: true });
+    $(prevId).innerHTML = '';
+    setUploadStatus(statusId, 'Removed ✓');
+  } catch(e) { toast('Error: '+e.message, true); }
+}
+
+function setUploadStatus(id, msg, isError=false) {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'upload-status ' + (isError ? 'err' : (msg.includes('✓') ? 'ok' : ''));
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PROGRAMME — 28-day lessons + meditations
+   ═══════════════════════════════════════════════════════════ */
+
+const PROG_DAY_TITLES = [
+  'Reality & Life Audit','Values & Life Vision','Energy & Wellbeing','Relationships & Connection',
+  'Leadership & Work','Patterns & Beliefs','Personal Architecture™','Conscious Priorities',
+  'Stress & Emotional Regulation','Sleep, Nutrition & Movement','Environment & Daily Influences',
+  'Boundaries & Relationships','Identity & Values Alignment','Personal Realignment Review',
+  'Focus & Cognitive Capacity','Conscious Decision-Making','Resilience','Presence & Awareness',
+  'Responding Under Pressure','Leadership Capacity','Capacity Integration','Morning Architecture',
+  'Evening Architecture','Intentional Habit Systems','Accountability & Consistency',
+  'Personal Metrics','Sustainable Life Integration','90-Day Architecture'
+];
+const PROG_PHASES = ['A — AWARENESS','R — REALIGN','C — CAPACITY','H — HABITS'];
+const PROG_MED_NAMES = [
+  {icon:'☀️',title:'Presence & Joy',intent:'Return to what is already here'},
+  {icon:'💫',title:'Confidence & Performance',intent:'Step into your strength'},
+  {icon:'🌿',title:'Abundance & Vision',intent:'Open to possibility'},
+  {icon:'💛',title:'Love & Connection',intent:'Soften and open the heart'},
+  {icon:'🌊',title:'Fear & Grounding',intent:'Meet fear with steadiness'},
+  {icon:'✨',title:'Spiritual Connection',intent:'Reach toward meaning and peace'},
+  {icon:'🌙',title:'Sleep & Recovery',intent:'Release the day with ease'},
+  {icon:'🌬️',title:'Body Awareness',intent:'Come fully into the body'},
+  {icon:'🌸',title:'Emotional Balance',intent:'Hold all feelings with care'}
+];
+
+let progLoaded = false;
+let progData   = {};   // key: 'programme-day-1' … 'programme-med-8'
+let selectedProgDay  = 1;
+let activeProgPhase  = 0;
+
+/* ── Load all programme content from Firestore ── */
+async function loadProgrammeContent() {
+  if (progLoaded) return;
+  progLoaded = true;
+  try {
+    const dayKeys = Array.from({length:28}, (_,i) => `programme-day-${i+1}`);
+    const medKeys = Array.from({length:9},  (_,i) => `programme-med-${i}`);
+    const all     = [...dayKeys, ...medKeys];
+    const docs    = await Promise.all(all.map(k => db.doc('appContent/'+k).get()));
+    docs.forEach((doc, i) => { progData[all[i]] = doc.exists ? doc.data() : {}; });
+  } catch(e) { toast('Could not load programme content: '+e.message, true); }
+  renderProgDayGrid();
+  selectProgDay(1);
+  renderProgMeditations();
+}
+
+/* ── Phase filter ── */
+function setProgPhase(ph) {
+  activeProgPhase = ph;
+  [0,1,2,3].forEach(i => {
+    const btn = $('ptab-'+i);
+    if (btn) btn.style.background = i===ph ? 'var(--gold)' : '';
+    if (btn) btn.style.color = i===ph ? '#2C2420' : '';
+    if (btn) btn.style.borderColor = i===ph ? 'var(--gold)' : '';
+  });
+  renderProgDayGrid();
+  const start = ph*7+1;
+  if (selectedProgDay < start || selectedProgDay > start+6) selectProgDay(start);
+}
+
+/* ── Day grid ── */
+function renderProgDayGrid() {
+  const el = $('prog-day-grid');
+  if (!el) return;
+  const start = activeProgPhase*7+1;
+  const end   = start+6;
+  el.innerHTML = '';
+  for (let d=start; d<=end; d++) {
+    const data = progData[`programme-day-${d}`] || {};
+    const cls  = ['day-cell-admin',
+      d===selectedProgDay ? 'sel' : '',
+      data.videoUrl ? 'has-video' : (data.audioUrl ? 'has-audio' : '')
+    ].join(' ').trim();
+    const btn = document.createElement('button');
+    btn.className = cls;
+    btn.dataset.d = d;
+    btn.title = `Day ${d}: ${PROG_DAY_TITLES[d-1]}`;
+    btn.innerHTML = `<div style="font-size:.8rem;font-weight:600">${d}</div><div style="font-size:.58rem;color:inherit;opacity:.7;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${PROG_DAY_TITLES[d-1].split(' ').slice(0,2).join(' ')}</div>`;
+    btn.addEventListener('click', () => selectProgDay(Number(btn.dataset.d)));
+    el.appendChild(btn);
+  }
+}
+
+/* ── Select a day and render its editor ── */
+function selectProgDay(d) {
+  selectedProgDay = d;
+  renderProgDayGrid();
+  const ph   = Math.floor((d-1)/7);
+  const data = progData[`programme-day-${d}`] || {};
+
+  const editor = $('prog-day-editor');
+  if (!editor) return;
+  editor.innerHTML = `
+    <div class="card" style="border-left:3px solid var(--gold);margin-bottom:0">
+      <div class="prog-phase-pill">${PROG_PHASES[ph]} · Day ${d} of 28</div>
+      <div style="font-size:.95rem;font-weight:600;color:var(--espresso);margin-bottom:1.2rem">${PROG_DAY_TITLES[d-1]}</div>
+
+      <!-- Video -->
+      <div class="upload-block">
+        <div class="upload-block-head"><span class="upload-block-label">Lesson Video</span></div>
+        <div class="upload-guidance">
+          <strong>Recommended:</strong> MP4 H.264, 1080p landscape or portrait · Max <strong>500 MB</strong><br>
+          Ariana's recorded lesson for Day ${d}. If both video and audio are uploaded, the video takes priority.
+        </div>
+        <div class="upload-row">
+          <input type="file" id="pf-vid" accept="video/mp4,video/quicktime,video/webm"
+            onchange="uploadProgVideo(this,'programme-day-${d}','pd-vid-prev','pd-vid-prog','pd-vid-status',${d})" />
+          <button class="btn-sec" onclick="document.getElementById('pf-vid').click()">Choose Video</button>
+          <button class="btn-sec" onclick="clearProgMedia('programme-day-${d}','videoUrl','pd-vid-prev','pd-vid-status',${d})">Remove</button>
+        </div>
+        <div class="prog-wrap" id="pd-vid-prog"><div class="prog-track"><div class="prog-fill" id="pd-vid-prog-fill"></div></div><div class="prog-label" id="pd-vid-prog-pct">0%</div></div>
+        <div class="upload-status" id="pd-vid-status"></div>
+        <div class="upload-preview" id="pd-vid-prev"></div>
+      </div>
+
+      <!-- Audio -->
+      <div class="upload-block">
+        <div class="upload-block-head"><span class="upload-block-label">Lesson Audio (alternative)</span></div>
+        <div class="upload-guidance">
+          <strong>Recommended:</strong> MP3, 128–192 kbps · Max <strong>50 MB</strong><br>
+          Audio-only version. Used when no video is uploaded, or if the client prefers audio.
+        </div>
+        <div class="upload-row">
+          <input type="file" id="pf-aud" accept="audio/mpeg,audio/mp4,audio/wav,audio/aac"
+            onchange="uploadProgAudio(this,'programme-day-${d}','pd-aud-prev','pd-aud-prog','pd-aud-status',${d})" />
+          <button class="btn-sec" onclick="document.getElementById('pf-aud').click()">Choose Audio</button>
+          <button class="btn-sec" onclick="clearProgMedia('programme-day-${d}','audioUrl','pd-aud-prev','pd-aud-status',${d})">Remove</button>
+        </div>
+        <div class="prog-wrap" id="pd-aud-prog"><div class="prog-track"><div class="prog-fill" id="pd-aud-prog-fill"></div></div><div class="prog-label" id="pd-aud-prog-pct">0%</div></div>
+        <div class="upload-status" id="pd-aud-status"></div>
+        <div class="upload-preview" id="pd-aud-prev"></div>
+      </div>
+
+      <!-- Cover image -->
+      <div class="upload-block">
+        <div class="upload-block-head"><span class="upload-block-label">Cover Image (thumbnail)</span></div>
+        <div class="upload-guidance">
+          <strong>Recommended:</strong> 1280 × 720 px (16:9) · JPG or WebP · Max <strong>2 MB</strong><br>
+          Shown as the lesson thumbnail before the client starts the video.
+        </div>
+        <div class="upload-row">
+          <input type="file" id="pf-img" accept="image/jpeg,image/webp,image/png"
+            onchange="uploadMedia(this,'programme-day-${d}','imageUrl','pd-img-prev','pd-img-prog','pd-img-status')" />
+          <button class="btn-sec" onclick="document.getElementById('pf-img').click()">Choose Image</button>
+          <button class="btn-sec" onclick="clearProgMedia('programme-day-${d}','imageUrl','pd-img-prev','pd-img-status',${d})">Remove</button>
+        </div>
+        <div class="prog-wrap" id="pd-img-prog"><div class="prog-track"><div class="prog-fill" id="pd-img-prog-fill"></div></div><div class="prog-label" id="pd-img-prog-pct">0%</div></div>
+        <div class="upload-status" id="pd-img-status"></div>
+        <div class="upload-preview" id="pd-img-prev"></div>
+      </div>
+
+      <!-- Notes -->
+      <div class="fg">
+        <label>Lesson Introduction / Notes <span class="hint" style="text-transform:none;letter-spacing:0">— shown to the client above the lesson</span></label>
+        <textarea id="pd-notes" rows="3" placeholder="A short intro for Day ${d}…"></textarea>
+      </div>
+      <button class="btn-save" onclick="saveProgDayNotes(${d})">Save Day ${d}</button>
+    </div>`;
+
+  // Restore saved values
+  if (data.videoUrl) showMediaPreview('pd-vid-prev', data.videoUrl, 'video', 'pd-vid-status');
+  if (data.audioUrl) showMediaPreview('pd-aud-prev', data.audioUrl, 'audio', 'pd-aud-status');
+  if (data.imageUrl) showMediaPreview('pd-img-prev', data.imageUrl, 'image', 'pd-img-status');
+  sv('pd-notes', data.notes || '');
+}
+
+/* ── Upload programme video (500 MB limit) ── */
+async function uploadProgVideo(input, section, prevId, progId, statusId, day) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 500 * 1024 * 1024) {
+    setUploadStatus(statusId, 'File too large (max 500 MB)', true);
+    input.value = ''; return;
+  }
+  const ext  = file.name.split('.').pop().toLowerCase();
+  const path = `programme/${section}/video-${Date.now()}.${ext}`;
+  const ref  = storage.ref(path);
+  const task = ref.put(file);
+  const progWrap = $(progId);
+  if (progWrap) progWrap.style.display = '';
+  setUploadStatus(statusId, 'Uploading…');
+  task.on('state_changed',
+    snap => {
+      const pct = Math.round(snap.bytesTransferred / snap.totalBytes * 100);
+      const fill = $(progId + '-fill'), pctEl = $(progId + '-pct');
+      if (fill) fill.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+    },
+    err => {
+      if (progWrap) progWrap.style.display = 'none';
+      setUploadStatus(statusId, 'Upload failed: '+err.message, true);
+      input.value = '';
+    },
+    async () => {
+      if (progWrap) progWrap.style.display = 'none';
+      const url = await task.snapshot.ref.getDownloadURL();
+      try {
+        await db.doc('appContent/'+section).set({ videoUrl: url }, { merge: true });
+        if (!progData[section]) progData[section] = {};
+        progData[section].videoUrl = url;
+        showMediaPreview(prevId, url, 'video', statusId);
+        setUploadStatus(statusId, 'Uploaded ✓');
+        renderProgDayGrid();
+      } catch(e) { setUploadStatus(statusId, 'Storage OK but Firestore failed: '+e.message, true); }
+      input.value = '';
+    }
+  );
+}
+
+/* ── Upload programme audio (50 MB limit) ── */
+async function uploadProgAudio(input, section, prevId, progId, statusId, day) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 50 * 1024 * 1024) {
+    setUploadStatus(statusId, 'File too large (max 50 MB)', true);
+    input.value = ''; return;
+  }
+  const ext  = file.name.split('.').pop().toLowerCase();
+  const path = `programme/${section}/audio-${Date.now()}.${ext}`;
+  const ref  = storage.ref(path);
+  const task = ref.put(file);
+  const progWrap = $(progId);
+  if (progWrap) progWrap.style.display = '';
+  setUploadStatus(statusId, 'Uploading…');
+  task.on('state_changed',
+    snap => {
+      const pct = Math.round(snap.bytesTransferred / snap.totalBytes * 100);
+      const fill = $(progId + '-fill'), pctEl = $(progId + '-pct');
+      if (fill) fill.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+    },
+    err => {
+      if (progWrap) progWrap.style.display = 'none';
+      setUploadStatus(statusId, 'Upload failed: '+err.message, true);
+      input.value = '';
+    },
+    async () => {
+      if (progWrap) progWrap.style.display = 'none';
+      const url = await task.snapshot.ref.getDownloadURL();
+      try {
+        await db.doc('appContent/'+section).set({ audioUrl: url }, { merge: true });
+        if (!progData[section]) progData[section] = {};
+        progData[section].audioUrl = url;
+        showMediaPreview(prevId, url, 'audio', statusId);
+        setUploadStatus(statusId, 'Uploaded ✓');
+        renderProgDayGrid();
+      } catch(e) { setUploadStatus(statusId, 'Storage OK but Firestore failed: '+e.message, true); }
+      input.value = '';
+    }
+  );
+}
+
+/* ── Save notes for a day ── */
+async function saveProgDayNotes(d) {
+  const notes = v('pd-notes');
+  try {
+    await db.doc('appContent/programme-day-'+d).set({ notes }, { merge: true });
+    if (!progData['programme-day-'+d]) progData['programme-day-'+d] = {};
+    progData['programme-day-'+d].notes = notes;
+    toast('Day '+d+' notes saved ✓');
+  } catch(e) { toast('Error: '+e.message, true); }
+}
+
+/* ── Clear programme media ── */
+async function clearProgMedia(section, field, prevId, statusId, day) {
+  if (!confirm('Remove this media? The file will stay in Storage but will no longer be shown.')) return;
+  try {
+    await db.doc('appContent/'+section).set({ [field]: '' }, { merge: true });
+    if (progData[section]) progData[section][field] = '';
+    $(prevId).innerHTML = '';
+    setUploadStatus(statusId, 'Removed ✓');
+    renderProgDayGrid();
+  } catch(e) { toast('Error: '+e.message, true); }
+}
+
+/* ── Render meditations panel ── */
+function renderProgMeditations() {
+  const el = $('prog-med-editor');
+  if (!el) return;
+  el.innerHTML = PROG_MED_NAMES.map((m, i) => {
+    const data = progData[`programme-med-${i}`] || {};
+    const key  = `programme-med-${i}`;
+    return `
+    <div class="card" style="margin-bottom:.8rem">
+      <div class="card-lbl">${m.icon} ${m.title}</div>
+      <div style="font-size:.78rem;color:var(--taupe);margin-bottom:.8rem">${m.intent}</div>
+
+      <!-- Audio -->
+      <div class="upload-block" style="margin-bottom:.6rem">
+        <div class="upload-block-head"><span class="upload-block-label">Guided Audio</span></div>
+        <div class="upload-guidance"><strong>Recommended:</strong> MP3, 128 kbps · Max <strong>50 MB</strong></div>
+        <div class="upload-row">
+          <input type="file" id="mf-aud-${i}" accept="audio/mpeg,audio/mp4,audio/wav,audio/aac"
+            onchange="uploadMedAudio(this,'${key}',${i})" />
+          <button class="btn-sec" onclick="document.getElementById('mf-aud-${i}').click()">Choose Audio</button>
+          <button class="btn-sec" onclick="clearProgMedia('${key}','audioUrl','md-aud-prev-${i}','md-aud-status-${i}',null)">Remove</button>
+        </div>
+        <div class="prog-wrap" id="md-aud-prog-${i}"><div class="prog-track"><div class="prog-fill" id="md-aud-prog-${i}-fill"></div></div><div class="prog-label" id="md-aud-prog-${i}-pct">0%</div></div>
+        <div class="upload-status" id="md-aud-status-${i}"></div>
+        <div class="upload-preview" id="md-aud-prev-${i}">${data.audioUrl ? `<div class="audio-preview"><audio src="${data.audioUrl}" controls></audio></div><div class="upload-current"><a href="${data.audioUrl}" target="_blank">Download ↗</a></div>` : ''}</div>
+      </div>
+
+      <!-- Cover image -->
+      <div class="upload-block" style="margin-bottom:.6rem">
+        <div class="upload-block-head"><span class="upload-block-label">Cover Image</span></div>
+        <div class="upload-guidance"><strong>Recommended:</strong> 800 × 800 px (square) · JPG or WebP · Max <strong>1 MB</strong></div>
+        <div class="upload-row">
+          <input type="file" id="mf-img-${i}" accept="image/jpeg,image/webp,image/png"
+            onchange="uploadMedia(this,'${key}','imageUrl','md-img-prev-${i}','md-img-prog-${i}','md-img-status-${i}')" />
+          <button class="btn-sec" onclick="document.getElementById('mf-img-${i}').click()">Choose Image</button>
+          <button class="btn-sec" onclick="clearProgMedia('${key}','imageUrl','md-img-prev-${i}','md-img-status-${i}',null)">Remove</button>
+        </div>
+        <div class="prog-wrap" id="md-img-prog-${i}"><div class="prog-track"><div class="prog-fill" id="md-img-prog-${i}-fill"></div></div><div class="prog-label" id="md-img-prog-${i}-pct">0%</div></div>
+        <div class="upload-status" id="md-img-status-${i}"></div>
+        <div class="upload-preview" id="md-img-prev-${i}">${data.imageUrl ? `<img src="${data.imageUrl}" alt="Preview" style="max-width:100%;max-height:160px;border-radius:4px;border:1px solid var(--border);display:block">` : ''}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── Upload meditation audio ── */
+async function uploadMedAudio(input, key, idx) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 50 * 1024 * 1024) {
+    setUploadStatus(`md-aud-status-${idx}`, 'File too large (max 50 MB)', true);
+    input.value = ''; return;
+  }
+  const ext  = file.name.split('.').pop().toLowerCase();
+  const path = `programme/${key}/audio-${Date.now()}.${ext}`;
+  const ref  = storage.ref(path);
+  const task = ref.put(file);
+  const progWrap = $(`md-aud-prog-${idx}`);
+  if (progWrap) progWrap.style.display = '';
+  setUploadStatus(`md-aud-status-${idx}`, 'Uploading…');
+  task.on('state_changed',
+    snap => {
+      const pct = Math.round(snap.bytesTransferred / snap.totalBytes * 100);
+      const fill = $(`md-aud-prog-${idx}-fill`);
+      const pctEl = $(`md-aud-prog-${idx}-pct`);
+      if (fill) fill.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+    },
+    err => {
+      if (progWrap) progWrap.style.display = 'none';
+      setUploadStatus(`md-aud-status-${idx}`, 'Upload failed: '+err.message, true);
+      input.value = '';
+    },
+    async () => {
+      if (progWrap) progWrap.style.display = 'none';
+      const url = await task.snapshot.ref.getDownloadURL();
+      try {
+        await db.doc('appContent/'+key).set({ audioUrl: url }, { merge: true });
+        if (!progData[key]) progData[key] = {};
+        progData[key].audioUrl = url;
+        showMediaPreview(`md-aud-prev-${idx}`, url, 'audio', `md-aud-status-${idx}`);
+        setUploadStatus(`md-aud-status-${idx}`, 'Uploaded ✓');
+      } catch(e) { setUploadStatus(`md-aud-status-${idx}`, 'Storage OK but Firestore failed: '+e.message, true); }
+      input.value = '';
+    }
+  );
+}
+
+/* ── Wire programme sidebar nav ── */
+document.querySelectorAll('#prog-nav [data-p]').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelectorAll('#prog-nav [data-p]').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(x => x.classList.remove('on'));
+    a.classList.add('on');
+    const panel = $('panel-'+a.dataset.p);
+    if (panel) panel.classList.add('on');
+    if (a.dataset.p === 'prog-meditations') renderProgMeditations();
+  });
+});
+</script>
+</body>
+</html>

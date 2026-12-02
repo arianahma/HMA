@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMA — Your 28-Day Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F0E6;--panel:#FEFCF7;--ink:#1E2D24;--ink-soft:#5C6B5F;
+  --accent:#3B6349;--accent-light:#4E7E5F;--gold:#B49A65;--gold-light:#D4BA85;
+  --muted:#7A8C7D;--line:#D8D0BF;--hero-bg:#0F1E16;
+}
+body.night{
+  --bg:#0D1A13;--panel:#142019;--ink:#E6EFE2;--ink-soft:#8FA88E;
+  --accent:#6BA382;--accent-light:#7EBE96;--gold:#C4A86A;--gold-light:#D6BE85;
+  --muted:#637A68;--line:#2A3D2E;--hero-bg:#07110A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;transition:background .4s,color .4s}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+
+/* Loading */
+#loading{position:fixed;inset:0;background:#0F1E16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:999}
+#loading .logo{font-family:'Cormorant Garamond',serif;font-size:2.4rem;letter-spacing:.18em;color:#D4BA85}
+#loading .sub{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:#6BA382}
+#loading .spinner{width:28px;height:28px;border:2px solid rgba(180,154,101,.25);border-top-color:#B49A65;border-radius:50%;animation:spin .7s linear infinite;margin-top:.5rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:12px}
+.hdr-brand{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.3rem;letter-spacing:.18em;color:var(--gold)}
+.hdr-brand small{display:block;font-family:'Inter',sans-serif;font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.hdr-name{font-size:.8rem;color:var(--ink-soft)}
+.hdr-btn{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:6px;border:1px solid var(--line);color:var(--ink-soft);transition:all .2s}
+.hdr-btn:hover{background:var(--bg)}
+.night-toggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--ink-soft);transition:all .2s}
+.night-toggle:hover{background:var(--bg)}
+
+/* Hero */
+.hero{background:var(--hero-bg);color:#E8F0E4;padding:36px 28px;position:relative;overflow:hidden;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35;transition:opacity .6s}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,14,.9) 0%,rgba(10,22,14,.4) 60%,rgba(10,22,14,.15) 100%)}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-phase{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.5rem}
+.hero-greeting{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:400;line-height:1.15;margin-bottom:.4rem}
+.hero-line{font-size:.85rem;color:rgba(232,240,228,.7);font-weight:300}
+.day-controls{position:relative;z-index:1;margin-top:1.2rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.day-select{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#E8F0E4;border-radius:8px;padding:6px 10px;font-size:.8rem;cursor:pointer}
+.day-select option{background:#1E2D24;color:#E8F0E4}
+.phase-pill{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:rgba(107,163,130,.2);color:var(--accent-light);border:1px solid rgba(107,163,130,.3)}
+
+/* Layout */
+.shell{max-width:1200px;margin:0 auto;padding:20px 18px 80px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px;margin-top:18px}
+
+/* Sidebar */
+.sidebar{background:var(--panel);border-radius:14px;padding:12px;border:1px solid var(--line);height:fit-content;position:sticky;top:76px}
+.nav-btn{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:11px 12px;border-radius:9px;font-size:.82rem;color:var(--ink-soft);transition:all .2s}
+.nav-btn .icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0}
+.nav-btn:hover{background:var(--bg);color:var(--ink)}
+.nav-btn.active{background:var(--bg);color:var(--ink);font-weight:500}
+
+/* Panel */
+.panel{background:var(--panel);border-radius:14px;padding:28px;border:1px solid var(--line);min-height:420px}
+.panel-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:400;color:var(--ink);margin-bottom:.35rem}
+.panel-sub{font-size:.82rem;color:var(--ink-soft);margin-bottom:1.4rem;line-height:1.6}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--bg);padding:18px;border-radius:12px;border:1px solid var(--line)}
+.card-title{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.card p{font-size:.85rem;color:var(--ink-soft);line-height:1.6}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:9px;font-size:.8rem;font-weight:500;letter-spacing:.06em;cursor:pointer;transition:all .2s;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-light)}
+.btn-ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* Forms */
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.45rem}
+textarea,input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:.88rem;line-height:1.6;resize:vertical;transition:border-color .2s;outline:none}
+textarea{min-height:100px}
+textarea:focus,input[type=text]:focus{border-color:var(--accent)}
+.field-note{font-size:.72rem;color:var(--muted);margin-top:.4rem}
+
+/* Progress bar */
+.progress-bar{height:6px;background:var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:10px;transition:width .4s}
+
+/* Day grid */
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:16px 0}
+.day-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.75rem;font-weight:500;border:none;background:var(--bg);color:var(--ink-soft);cursor:pointer;transition:all .2s}
+.day-cell:hover{background:var(--line)}
+.day-cell.done{background:rgba(59,99,73,.2);color:var(--accent)}
+.day-cell.today{background:var(--accent);color:#fff;font-weight:600}
+.day-cell.today.done{background:var(--gold)}
+
+/* Note */
+.note{border-left:3px solid var(--gold);padding:10px 14px;margin:16px 0;font-size:.82rem;color:var(--ink-soft);line-height:1.6;background:rgba(180,154,101,.07);border-radius:0 8px 8px 0}
+
+/* Wisdom card */
+.wisdom-card{background:linear-gradient(135deg,var(--accent) 0%,rgba(59,99,73,.7) 100%);color:#fff;padding:28px;border-radius:14px;margin:16px 0}
+.wisdom-quote{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;line-height:1.5;margin-bottom:.8rem}
+.wisdom-source{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+
+/* Meditation cards */
+.med-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s}
+.med-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.med-card .med-icon{font-size:1.5rem;margin-bottom:.5rem}
+.med-card .med-title{font-size:.85rem;font-weight:500;margin-bottom:.3rem}
+.med-card .med-dur{font-size:.72rem;color:var(--muted)}
+
+/* Metrics */
+.metric-row{display:flex;align-items:center;gap:12px;margin-bottom:.9rem}
+.metric-label{width:120px;font-size:.8rem;color:var(--ink-soft);flex-shrink:0}
+input[type=range]{flex:1;accent-color:var(--accent)}
+.metric-val{width:36px;text-align:right;font-size:.8rem;font-weight:500;color:var(--gold)}
+
+/* Stat cards */
+.stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);font-weight:400}
+.stat-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.2rem}
+
+/* Checklist */
+.check-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.check-row:last-child{border-bottom:none}
+.check-box{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;background:var(--bg)}
+.check-box.checked{background:var(--accent);border-color:var(--accent);color:#fff}
+.check-row span{font-size:.85rem;color:var(--ink-soft)}
+.check-row span.done-text{text-decoration:line-through;color:var(--muted)}
+
+/* Phase header */
+.phase-header{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:1.4rem 0 .7rem}
+
+/* Responsive */
+@media(max-width:760px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;border-radius:14px;padding:8px;display:flex;overflow-x:auto;gap:4px;white-space:nowrap}
+  .nav-btn{flex-direction:column;gap:3px;padding:8px 10px;font-size:.7rem;min-width:70px;text-align:center}
+  .nav-btn .icon{font-size:1.1rem}
+  .stat-cards{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:1fr}
+  header{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="logo">HMA</div>
+  <div class="sub">The Human Mastery Architecture</div>
+  <div class="spinner"></div>
+</div>
+
+<div id="app" style="display:none">
+
+<header>
+  <div class="hdr-brand">
+    HMA
+    <small>Your Architecture</small>
+  </div>
+  <div class="hdr-right">
+    <span class="hdr-name" id="hdr-name"></span>
+    <button class="night-toggle" id="night-btn" title="Toggle day/night">🌙</button>
+    <button class="hdr-btn" id="signout-btn">Sign out</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content shell" style="padding-top:0;padding-bottom:0;max-width:1200px">
+    <div class="hero-phase" id="hero-phase">DAY 1 · A — AWARENESS</div>
+    <div class="hero-greeting" id="hero-greeting">Good morning, Architect.</div>
+    <div class="hero-line" id="hero-line">One meaningful shift each day. More attention returned to your life.</div>
+    <div class="day-controls">
+      <select class="day-select" id="day-select"></select>
+      <span class="phase-pill" id="phase-pill">Awareness</span>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main class="panel" id="content"></main>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyBoHcMQgNVr36tlVOufsR7_EoXEfrvM1ig",
+  authDomain:"hmasystem-47c7b.firebaseapp.com",
+  projectId:"hmasystem-47c7b"
+});
+const auth = firebase.auth();
+const db   = firebase.firestore();
+
+// ── State ──────────────────────────────────────────────────────────────────
+let currentUser = null;
+let participantData = {};
+let dayData = {};         // cache: { [dayNum]: {...} }
+let clientName = 'Architect';
+let currentDay = 1;
+let currentSection = 'Home';
+let isNight = false;
+
+// ── Content data ───────────────────────────────────────────────────────────
+const PHASES = ['A — AWARENESS','R — REALIGN','C — CAPACITY','H — HABITS'];
+const PHASE_THEMES = ['See yourself clearly.','Remove what creates friction.','Build the human behind the results.','Bring mastery into everyday life.'];
+const PHASE_NAMES_SHORT = ['Awareness','Realign','Capacity','Habits'];
+
+const DAY_TITLES = [
+  'Reality & Life Audit','Values & Life Vision','Energy & Wellbeing','Relationships & Connection',
+  'Leadership & Work','Patterns & Beliefs','Personal Architecture™','Conscious Priorities',
+  'Stress & Emotional Regulation','Sleep, Nutrition & Movement','Environment & Daily Influences',
+  'Boundaries & Relationships','Identity & Values Alignment','Personal Realignment Review',
+  'Focus & Cognitive Capacity','Conscious Decision-Making','Resilience','Presence & Awareness',
+  'Responding Under Pressure','Leadership Capacity','Capacity Integration','Morning Architecture',
+  'Evening Architecture','Intentional Habit Systems','Accountability & Consistency',
+  'Personal Metrics','Sustainable Life Integration','90-Day Architecture'
+];
+
+const DAY_PROMPTS = [
+  'What is true about your life today, without judgment?',
+  'Which three values deserve more space in your daily decisions?',
+  'What reliably restores your energy, and what drains it?',
+  'Where do you feel most connected, and where would you like to reconnect?',
+  'What does meaningful leadership look like in your current life?',
+  'Which recurring thought or response would you like to understand?',
+  'What would a life designed around your values look like?',
+  'What matters most in this season of your life?',
+  'What signals tell you that pressure is rising?',
+  'Which small choice would support your sleep, nourishment or movement?',
+  'How does your environment influence your state of mind?',
+  'Where would a clear, kind boundary create space?',
+  'Which daily choice better reflects who you intend to be?',
+  'What has become easier or clearer in these two weeks?',
+  'What most often interrupts your focus?',
+  'What is one decision you can approach with greater clarity?',
+  'When have you already shown resilience in the last year?',
+  'How quickly do you notice when your attention drifts?',
+  'What response would you choose the next time pressure rises?',
+  'What quality do you want people to experience in your leadership?',
+  'Which new capacity are you ready to bring into daily life?',
+  'What would make the first five minutes of your morning intentional?',
+  'What would help you end each day with ease and gratitude?',
+  'Which small habit can you repeat without strain or willpower?',
+  'What kind of accountability genuinely supports your progress?',
+  'Which personal signals best reflect your wellbeing this week?',
+  'How can your progress become part of ordinary, everyday life?',
+  'What three priorities will guide your next 90 days?'
+];
+
+const DAY_ACTIONS = [
+  'Write three honest observations about your life right now — no editing, no judgment.',
+  'Name your top three values and find one place each one is already present in your day.',
+  'Do one thing today that genuinely restores your energy.',
+  'Reach out to one person who matters and be fully present in that exchange.',
+  'Make one decision today as the leader you aspire to be.',
+  'Notice one recurring thought today without acting on it — just observe.',
+  'Write down one thing you would design differently if you were truly living your values.',
+  'Identify one priority and protect one hour around it today.',
+  'When you feel pressure rising, pause for three breaths before responding.',
+  'Choose one small action that supports your sleep, nourishment or movement tonight.',
+  'Make one change to your environment that supports how you want to feel.',
+  'Identify one boundary that would create more space in your life — and honour it.',
+  'Make one choice today that better reflects who you intend to be.',
+  'Write three things that have become clearer or easier for you this week.',
+  'Block one distraction-free period of focus work today — even 25 minutes.',
+  'Approach one decision today with more time, more stillness, less speed.',
+  'Write a short note about a moment when you have already shown resilience.',
+  'Set a gentle reminder to return to the present three times today.',
+  'The next time pressure rises — pause, breathe, and choose your response.',
+  'Write down one leadership quality you will bring into your next conversation.',
+  'Identify one capacity from this phase and practise it in real life today.',
+  'Design your morning routine — and try it tomorrow.',
+  'Create a simple evening ritual for tonight that takes under 10 minutes.',
+  'Choose one tiny habit and repeat it today, tomorrow and the day after.',
+  'Tell one person what you are working on and ask them to check in with you.',
+  'Track three personal signals today — energy, focus, and sleep quality.',
+  'Identify one sustainable practice you will continue after Day 28.',
+  'Write your 90-day direction — three priorities and one commitment for each.'
+];
+
+const WISDOM = {
+  Bible:[
+    {quote:'Be still, and know that I am God.',source:'Psalm 46:10',reflection:'What would stillness ask of you today?'},
+    {quote:'For I know the plans I have for you — plans for peace and not for harm, to give you a future and a hope.',source:'Jeremiah 29:11',reflection:'What hope are you choosing to trust today?'},
+    {quote:'Whatever is true, whatever is noble — think about such things.',source:'Philippians 4:8',reflection:'What is one noble truth you can hold your attention on today?'}
+  ],
+  Islam:[
+    {quote:'Indeed, with hardship comes ease.',source:'Qur\'an 94:6',reflection:'Where are you being invited to trust in ease on the other side of difficulty?'},
+    {quote:'God does not burden a soul beyond that it can bear.',source:'Qur\'an 2:286',reflection:'What strength do you already carry that you may have forgotten?'},
+    {quote:'The best of people are those who are most beneficial to others.',source:'Hadith, Al-Mujam al-Awsat',reflection:'How might you bring benefit to one person today?'}
+  ],
+  Stoic:[
+    {quote:'You have power over your mind — not outside events. Realise this, and you will find strength.',source:'Attributed to Marcus Aurelius',reflection:'What is within your power to shape today?'},
+    {quote:'We suffer more in imagination than in reality.',source:'Paraphrase of Seneca, Letters, 13',reflection:'Which imagined difficulty can you release its hold on today?'},
+    {quote:'Waste no more time arguing about what a good person should be. Be one.',source:'Marcus Aurelius, Meditations',reflection:'What one quality will you embody today?'}
+  ],
+  Buddhist:[
+    {quote:'The mind is everything. What you think, you become.',source:'Dhammapada (traditional attribution)',reflection:'What thought pattern are you ready to observe without following?'},
+    {quote:'In the end, only three things matter: how much you loved, how gently you lived, and how gracefully you let go.',source:'Commonly attributed to Buddhist teaching',reflection:'What would it look like to live a little more gently today?'},
+    {quote:'You yourself, as much as anybody in the entire universe, deserve your love and affection.',source:'Attributed to Buddhist teaching',reflection:'What would loving kindness toward yourself look like in a practical way today?'}
+  ],
+  Taoist:[
+    {quote:'Nature does not hurry, yet everything is accomplished.',source:'Attributed to Lao Tzu',reflection:'Where might less urgency allow more clarity?'},
+    {quote:'Knowing others is wisdom. Knowing yourself is enlightenment.',source:'Tao Te Ching, Chapter 33',reflection:'What is one thing you are coming to know about yourself this week?'},
+    {quote:'Return to the root is called stillness.',source:'Tao Te Ching, Chapter 16',reflection:'What would it mean to return to your centre today?'}
+  ]
+};
+
+const MEDITATIONS = [
+  {icon:'☀️',title:'Presence & Joy',intent:'Return to what is already here',dur:'8 min'},
+  {icon:'💫',title:'Confidence & Performance',intent:'Step into your strength',dur:'10 min'},
+  {icon:'🌿',title:'Abundance & Vision',intent:'Open to possibility',dur:'12 min'},
+  {icon:'💛',title:'Love & Connection',intent:'Soften and open the heart',dur:'8 min'},
+  {icon:'🌊',title:'Fear & Grounding',intent:'Meet fear with steadiness',dur:'10 min'},
+  {icon:'✨',title:'Spiritual Connection',intent:'Reach toward meaning and peace',dur:'15 min'},
+  {icon:'🌙',title:'Sleep & Recovery',intent:'Release the day with ease',dur:'12 min'},
+  {icon:'🌬️',title:'Body Awareness',intent:'Come fully into the body',dur:'8 min'},
+  {icon:'🌸',title:'Emotional Balance',intent:'Hold all feelings with care',dur:'10 min'}
+];
+
+const NAV_ITEMS = [
+  {key:'Home',      icon:'🏛'},
+  {key:'Today',     icon:'📖'},
+  {key:'Morning',   icon:'☀️'},
+  {key:'Afternoon', icon:'⛅'},
+  {key:'Evening',   icon:'🌙'},
+  {key:'Journal',   icon:'📝'},
+  {key:'Meditations',icon:'🧘'},
+  {key:'Wisdom',    icon:'✨'},
+  {key:'Progress',  icon:'📊'},
+  {key:'Vision',    icon:'🌿'}
+];
+
+const NAV_LABELS = {
+  Home:'Home', Today:"Today's Architecture",
+  Morning:'Morning Arrival', Afternoon:'Afternoon Reset', Evening:'Evening Return',
+  Journal:'My Journal', Meditations:'Meditations', Wisdom:'Wisdom Cards',
+  Progress:'My Progress', Vision:'Life Vision'
+};
+
+const HERO_IMAGES = {
+  day:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=85',
+  night:'https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?w=1600&q=85'
+};
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const phase = d => Math.floor((d-1)/7);
+const phaseOf = d => PHASES[phase(d)];
+const $  = id => document.getElementById(id);
+
+function greet(){
+  const h = new Date().getHours();
+  if(h < 5)  return 'Good night';
+  if(h < 12) return 'Good morning';
+  if(h < 17) return 'Good afternoon';
+  if(h < 21) return 'Good evening';
+  return 'Good night';
+}
+
+function detectNight(){
+  const h = new Date().getHours();
+  return h < 6 || h >= 20;
+}
+
+// ── Firestore helpers ──────────────────────────────────────────────────────
+async function loadParticipant(){
+  try{
+    const snap = await db.collection('participants').doc(currentUser.uid).get();
+    participantData = snap.exists ? snap.data() : {};
+    clientName = participantData.name || currentUser.displayName || 'Architect';
+  } catch(e){ clientName = currentUser.displayName || 'Architect'; }
+}
+
+async function loadDay(d){
+  if(dayData[d]) return dayData[d];
+  try{
+    const snap = await db.collection('participants').doc(currentUser.uid)
+      .collection('days').doc(String(d)).get();
+    dayData[d] = snap.exists ? snap.data() : {};
+  } catch(e){ dayData[d] = {}; }
+  return dayData[d];
+}
+
+async function saveField(day, field, value){
+  try{
+    await db.collection('participants').doc(currentUser.uid)
+      .collection('days').doc(String(day)).set({[field]:value},{merge:true});
+    if(!dayData[day]) dayData[day]={};
+    dayData[day][field] = value;
+  } catch(e){ console.error('Save failed',e); }
+}
+
+async function markComplete(day, done){
+  await saveField(day,'completed',done);
+  renderHero();
+}
+
+// ── UI helpers ─────────────────────────────────────────────────────────────
+function setupTextarea(el, day, field){
+  if(!el) return;
+  el.value = dayData[day]?.[field] ?? '';
+  let timer;
+  el.addEventListener('input',()=>{
+    clearTimeout(timer);
+    timer = setTimeout(()=> saveField(day, field, el.value), 800);
+  });
+}
+
+function makeField(id, label, day, field, placeholder, multiline=true){
+  const val = esc(dayData[day]?.[field] ?? '');
+  if(multiline){
+    return `<div class="field"><label>${label}</label>
+      <textarea id="${id}" placeholder="${esc(placeholder)}">${val}</textarea></div>`;
+  }
+  return `<div class="field"><label>${label}</label>
+    <input type="text" id="${id}" placeholder="${esc(placeholder)}" value="${val}"></div>`;
+}
+
+function bindFields(pairs){
+  pairs.forEach(([id, day, field]) => {
+    const el = $(id);
+    if(el) setupTextarea(el, day, field);
+  });
+}
+
+// ── Render hero ────────────────────────────────────────────────────────────
+function renderHero(){
+  const ph = phase(currentDay);
+  $('hero-phase').textContent = `DAY ${currentDay} · ${PHASES[ph]}`;
+  $('hero-greeting').textContent = `${greet()}, ${clientName}.`;
+  $('hero-line').textContent = PHASE_THEMES[ph];
+  $('phase-pill').textContent = PHASE_NAMES_SHORT[ph];
+  $('hero-bg').style.backgroundImage = `url("${isNight ? HERO_IMAGES.night : HERO_IMAGES.day}")`;
+  $('hdr-name').textContent = clientName;
+}
+
+// ── Render sidebar ─────────────────────────────────────────────────────────
+function renderNav(){
+  $('sidebar').innerHTML = NAV_ITEMS.map(({key,icon}) =>
+    `<button class="nav-btn${currentSection===key?' active':''}" data-nav="${key}">
+      <span class="icon">${icon}</span>
+      <span>${NAV_LABELS[key]}</span>
+    </button>`
+  ).join('');
+  document.querySelectorAll('[data-nav]').forEach(b =>
+    b.addEventListener('click', async () => {
+      currentSection = b.dataset.nav;
+      if(currentSection === 'Today') await loadDay(currentDay);
+      await render();
+    })
+  );
+}
+
+// ── Section renderers ──────────────────────────────────────────────────────
+async function renderHome(){
+  const doneCount = Object.values(dayData).filter(d=>d.completed).length;
+  // Count from Firestore summary (approximate if cache incomplete)
+  const pct = Math.round(doneCount/28*100);
+
+  const dayCells = DAY_TITLES.map((_,i) => {
+    const d = i+1;
+    const done = dayData[d]?.completed;
+    const cls = `day-cell${d===currentDay?' today':''}${done?' done':''}`;
+    return `<button class="${cls}" data-day="${d}" title="Day ${d}: ${DAY_TITLES[i]}">${d}</button>`;
+  }).join('');
+
+  return `
+    <p class="panel-title">${greet()}, ${esc(clientName)}.</p>
+    <p class="panel-sub">Your 28-day Architecture is in motion. One meaningful shift each day.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Today's Architecture</div>
+        <p><strong>Day ${currentDay}:</strong> ${esc(DAY_TITLES[currentDay-1])}</p>
+        <p style="margin-top:.6rem">${esc(PHASE_THEMES[phase(currentDay)])}</p>
+        <button class="btn btn-primary" data-nav="Today" style="margin-top:1rem">Begin today →</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Morning Arrival</div>
+        <p>Begin with breath, an intention and chosen wisdom.</p>
+        <button class="btn btn-ghost" data-nav="Morning" style="margin-top:1rem">Begin</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Evening Return</div>
+        <p>Reflect, release and prepare for tomorrow.</p>
+        <button class="btn btn-ghost" data-nav="Evening" style="margin-top:1rem">Return</button>
+      </div>
+    </div>
+    <div class="phase-header">Your ARCH™ Journey</div>
+    <div class="progress-bar"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:1rem">${doneCount} of 28 meaningful actions completed</p>
+    <div class="day-grid">${dayCells}</div>
+    <div class="note">Your architecture is built one intentional choice at a time. There is no pressure to rush.</div>`;
+}
+
+async function renderToday(){
+  const d = currentDay;
+  const ph = phase(d);
+  const data = await loadDay(d);
+  const done = data.completed ?? false;
+
+  return `
+    <span style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">${PHASES[ph]} · DAY ${d} OF 28</span>
+    <p class="panel-title" style="margin-top:.4rem">${esc(DAY_TITLES[d-1])}</p>
+    <p class="panel-sub">${esc(PHASE_THEMES[ph])}</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">1 · Discover</div>
+        <p>10–15 minute lesson from Ariana — video or audio for this day.</p>
+        <div style="margin-top:1rem;padding:1.5rem;background:rgba(180,154,101,.1);border-radius:9px;text-align:center;border:1px dashed var(--gold-light)">
+          <p style="font-size:1.5rem;margin-bottom:.3rem">🎬</p>
+          <p style="font-size:.8rem;color:var(--muted)">Ariana's Day ${d} lesson will appear here</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">2 · Reflect</div>
+        <p>${esc(DAY_PROMPTS[d-1])}</p>
+      </div>
+      <div class="card">
+        <div class="card-title">3 · Act</div>
+        <p>${esc(DAY_ACTIONS[d-1])}</p>
+      </div>
+      <div class="card">
+        <div class="card-title">4 · Observe</div>
+        <p>Check in without pressure. Progress is information, not a judgement.</p>
+        <button class="btn btn-ghost" data-nav="Progress" style="margin-top:.8rem;font-size:.75rem">Open check-in</button>
+      </div>
+    </div>
+    ${makeField('reflect-'+d,'Your Reflection',d,'reflection',DAY_PROMPTS[d-1])}
+    ${makeField('action-'+d,'My One Meaningful Action',d,'action','What will you do in real life today?')}
+    <div class="check-row" id="complete-row" style="margin-top:.4rem">
+      <div class="check-box${done?' checked':''}" id="complete-check">
+        ${done?'✓':''}
+      </div>
+      <span class="${done?'done-text':''}">I completed my meaningful action today.</span>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:1.4rem;flex-wrap:wrap">
+      <button class="btn btn-primary" id="next-day-btn">Continue to Day ${Math.min(28,d+1)} →</button>
+      ${d>1?`<button class="btn btn-ghost" id="prev-day-btn">← Day ${d-1}</button>`:''}
+    </div>
+    <div class="note" style="margin-top:1.4rem">Optional: a guided meditation and wellbeing check-in are available from the sidebar to deepen today's experience.</div>`;
+}
+
+async function renderMorning(){
+  const d = currentDay;
+  await loadDay(d);
+  const wisdomKey = Object.keys(WISDOM)[0];
+  const w = WISDOM[wisdomKey][0];
+  return `
+    <p class="panel-title">☀️ Morning Arrival</p>
+    <p class="panel-sub">Arrive before the day begins. Choose your direction and open to wisdom.</p>
+    <div class="card" style="margin-bottom:1.2rem">
+      <div class="card-title">One Minute of Presence</div>
+      <p>Breathe gently and naturally. Feel your feet on the ground. Notice one thing you appreciate about this day.</p>
+    </div>
+    ${makeField('morning-'+d,'Today I Choose to Bring…',d,'morning','Name one quality or intention for today')}
+    <div class="phase-header">Today's Wisdom</div>
+    <div class="wisdom-card">
+      <div class="wisdom-quote">"${esc(w.quote)}"</div>
+      <div class="wisdom-source">${esc(w.source)}</div>
+    </div>
+    ${makeField('morning-wisdom-'+d,'What Does This Invite Me to Practise?',d,'morningWisdom',w.reflection)}
+    <button class="btn btn-ghost" data-nav="Wisdom" style="margin-top:.5rem">Choose your tradition →</button>`;
+}
+
+async function renderAfternoon(){
+  const d = currentDay;
+  await loadDay(d);
+  return `
+    <p class="panel-title">⛅ Afternoon Reset</p>
+    <p class="panel-sub">A gentle invitation to nourish, move and return to the present moment.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Nourish</div>
+        <p>Step away from the screen and eat calmly. Taste your food.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Move</div>
+        <p>Five minutes of gentle movement — a walk, a stretch, fresh air.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Return</div>
+        <p>Three slow breaths. Notice where you are right now.</p>
+      </div>
+    </div>
+    ${makeField('afternoon-'+d,'What Matters Most for the Rest of Today?',d,'afternoon','A few honest words…')}
+    <div class="note">This afternoon reset asks nothing of you except your willingness to pause.</div>`;
+}
+
+async function renderEvening(){
+  const d = currentDay;
+  await loadDay(d);
+  return `
+    <p class="panel-title">🌙 Evening Return</p>
+    <p class="panel-sub">Allow the day to settle. Appreciate what was meaningful. Release what no longer needs your attention.</p>
+    ${makeField('evening-'+d,'What Did I Notice, Learn or Appreciate Today?',d,'evening','Write freely and without pressure…')}
+    ${makeField('evening-release-'+d,'What Am I Ready to Release from Today?',d,'eveningRelease','Something that no longer needs to be carried…')}
+    ${makeField('evening-tomorrow-'+d,'One Intention for Tomorrow',d,'eveningTomorrow','I will begin tomorrow by…')}
+    <div class="note">Sound sleep is an act of mastery. You have done enough for today.</div>`;
+}
+
+async function renderJournal(){
+  const d = currentDay;
+  await loadDay(d);
+  return `
+    <p class="panel-title">📝 My Journal</p>
+    <p class="panel-sub">Explore your life with curiosity and care. You may skip anything that feels uncomfortable. All entries are private.</p>
+    ${makeField('journal-theme-'+d,'The Theme I Wish to Explore',d,'journalTheme','A relationship, a decision, a time in my life…')}
+    ${makeField('journal-first-'+d,'My First or Most Memorable Encounter with This Theme',d,'journalFirst','Write freely — no editing needed…')}
+    ${makeField('journal-then-'+d,'What I Felt Then',d,'journalThen','Emotions, sensations, thoughts at the time…')}
+    ${makeField('journal-now-'+d,'How I Understand It Today',d,'journalNow','What meaning do I choose now…')}
+    <div class="note">Your journal is private. It is not visible to Ariana unless you choose to share it. It exists only for you.</div>`;
+}
+
+function renderMeditations(){
+  const cards = MEDITATIONS.map((m,i) => `
+    <div class="med-card">
+      <div class="med-icon">${m.icon}</div>
+      <div class="med-title">${esc(m.title)}</div>
+      <div style="font-size:.78rem;color:var(--ink-soft);margin:.3rem 0">${esc(m.intent)}</div>
+      <div class="med-dur">🕐 ${m.dur} · Audio coming soon</div>
+    </div>`).join('');
+  return `
+    <p class="panel-title">🧘 Meditation Sanctuary</p>
+    <p class="panel-sub">Choose what supports you today. Guided sessions are recorded by Ariana and will appear here when available.</p>
+    <div class="cards">${cards}</div>
+    <div class="note">These practices support personal wellbeing and do not replace medical or mental-health care.</div>`;
+}
+
+let wisdomTradition = 'Bible';
+let wisdomIndex = 0;
+
+function renderWisdom(){
+  const w = WISDOM[wisdomTradition]?.[wisdomIndex] ?? WISDOM.Bible[0];
+  const tabs = Object.keys(WISDOM).map(k =>
+    `<button class="btn${k===wisdomTradition?' btn-primary':' btn-ghost'}" data-trad="${k}" style="font-size:.72rem;padding:7px 12px">${k}</button>`
+  ).join('');
+  return `
+    <p class="panel-title">✨ Wisdom Cards</p>
+    <p class="panel-sub">Strength for heart, mind and spirit — from the tradition you choose.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.2rem">${tabs}</div>
+    <div class="wisdom-card">
+      <div class="wisdom-quote">"${esc(w.quote)}"</div>
+      <div class="wisdom-source">${esc(w.source)}</div>
+    </div>
+    <p style="font-size:.82rem;color:var(--ink-soft);margin:1rem 0 .5rem;font-style:italic">${esc(w.reflection)}</p>
+    <div class="field"><label>What Does This Invite Me to Practise?</label>
+      <textarea id="wisdom-reflect" placeholder="A few honest words…">${esc(dayData[currentDay]?.wisdomReflection??'')}</textarea>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:.5rem">
+      <button class="btn btn-ghost" id="prev-wisdom">← Previous</button>
+      <button class="btn btn-ghost" id="next-wisdom">Next →</button>
+    </div>
+    <div class="note">All quotations are attributed and contextualised carefully. HMA never presents paraphrases as direct scripture.</div>`;
+}
+
+async function renderProgress(){
+  // Count completed days
+  const doneCount = Object.values(dayData).filter(d=>d.completed).length;
+  const pct = Math.round(doneCount/28*100);
+  const ph = phase(currentDay);
+
+  const metricFields = ['Energy','Focus','Sleep quality','Calmness','Connection'].map(m => {
+    const key = 'metric-'+m.replace(' ','-');
+    const val = dayData[currentDay]?.[key] ?? 5;
+    return `<div class="metric-row">
+      <span class="metric-label">${m}</span>
+      <input type="range" min="1" max="10" value="${val}" data-metric="${key}" id="range-${key}">
+      <span class="metric-val" id="val-${key}">${val}/10</span>
+    </div>`;
+  }).join('');
+
+  return `
+    <p class="panel-title">📊 My Architecture & Progress</p>
+    <p class="panel-sub">Personal observations, not measurements of worth. Your progress belongs only to you.</p>
+    <div class="stat-cards">
+      <div class="stat">
+        <div class="stat-num">${doneCount}</div>
+        <div class="stat-label">Days Complete</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">${pct}%</div>
+        <div class="stat-label">Journey</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">${PHASE_NAMES_SHORT[ph]}</div>
+        <div class="stat-label">Current Phase</div>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    <div class="phase-header">Optional Wellbeing Check-In · Day ${currentDay}</div>
+    ${metricFields}
+    <p style="font-size:.72rem;color:var(--muted);margin-top:.5rem">These are self-reported observations. Wearable integration is a future feature.</p>`;
+}
+
+async function renderVision(){
+  await loadDay(currentDay);
+  return `
+    <p class="panel-title">🌿 My Life Vision</p>
+    <p class="panel-sub">Imagine the life you wish to feel, create, contribute to and love. Return here whenever you need to remember what you are building toward.</p>
+    ${makeField('vision-life','The Life I Am Choosing to Create',currentDay,'visionLife','Describe it as if it already exists. How does it feel, look and sound?')}
+    ${makeField('vision-legacy','The Legacy I Wish to Leave',currentDay,'visionLegacy','Beyond professional achievement — what do you want your presence to have meant?')}
+    ${makeField('vision-next','My Next 90-Day Direction',currentDay,'vision90days','Three priorities. Three commitments.')}
+    <div class="card" style="margin-top:1rem">
+      <div class="card-title">Personal Vision Film</div>
+      <p>Your personalised vision film — a cinematic reminder of the life you are creating — will be available here when recorded.</p>
+    </div>
+    <div class="note">Your vision is allowed to evolve. Return here and update it whenever life shifts your understanding of what matters most.</div>`;
+}
+
+// ── Main render ────────────────────────────────────────────────────────────
+async function render(){
+  const content = $('content');
+  content.style.opacity = '0.4';
+  renderHero();
+  renderNav();
+
+  let html = '';
+  try{
+    switch(currentSection){
+      case 'Home':        html = await renderHome(); break;
+      case 'Today':       html = await renderToday(); break;
+      case 'Morning':     html = await renderMorning(); break;
+      case 'Afternoon':   html = await renderAfternoon(); break;
+      case 'Evening':     html = await renderEvening(); break;
+      case 'Journal':     html = await renderJournal(); break;
+      case 'Meditations': html = renderMeditations(); break;
+      case 'Wisdom':      html = renderWisdom(); break;
+      case 'Progress':    html = await renderProgress(); break;
+      case 'Vision':      html = await renderVision(); break;
+    }
+  } catch(e){ html = `<p style="color:red">Error: ${esc(e.message)}</p>`; }
+
+  content.innerHTML = html;
+  content.style.opacity = '1';
+
+  // Wire up nav clicks inside content (data-nav)
+  content.querySelectorAll('[data-nav]').forEach(b =>
+    b.addEventListener('click', async () => {
+      currentSection = b.dataset.nav;
+      await render();
+    })
+  );
+
+  // Day grid clicks
+  content.querySelectorAll('[data-day]').forEach(b =>
+    b.addEventListener('click', async () => {
+      currentDay = Number(b.dataset.day);
+      $('day-select').value = currentDay;
+      await render();
+    })
+  );
+
+  // Today section specifics
+  if(currentSection === 'Today'){
+    const fields = [
+      [`reflect-${currentDay}`, currentDay, 'reflection'],
+      [`action-${currentDay}`, currentDay, 'action']
+    ];
+    bindFields(fields);
+
+    const checkEl = $('complete-check');
+    if(checkEl){
+      checkEl.addEventListener('click', async () => {
+        const done = !(dayData[currentDay]?.completed ?? false);
+        await markComplete(currentDay, done);
+        await render();
+      });
+    }
+    const nextBtn = $('next-day-btn');
+    if(nextBtn) nextBtn.addEventListener('click', async () => {
+      currentDay = Math.min(28, currentDay + 1);
+      $('day-select').value = currentDay;
+      await loadDay(currentDay);
+      await render();
+    });
+    const prevBtn = $('prev-day-btn');
+    if(prevBtn) prevBtn.addEventListener('click', async () => {
+      currentDay = Math.max(1, currentDay - 1);
+      $('day-select').value = currentDay;
+      await loadDay(currentDay);
+      await render();
+    });
+  }
+
+  // Morning
+  if(currentSection === 'Morning'){
+    bindFields([
+      [`morning-${currentDay}`, currentDay, 'morning'],
+      [`morning-wisdom-${currentDay}`, currentDay, 'morningWisdom']
+    ]);
+  }
+
+  // Afternoon
+  if(currentSection === 'Afternoon'){
+    bindFields([[`afternoon-${currentDay}`, currentDay, 'afternoon']]);
+  }
+
+  // Evening
+  if(currentSection === 'Evening'){
+    bindFields([
+      [`evening-${currentDay}`, currentDay, 'evening'],
+      [`evening-release-${currentDay}`, currentDay, 'eveningRelease'],
+      [`evening-tomorrow-${currentDay}`, currentDay, 'eveningTomorrow']
+    ]);
+  }
+
+  // Journal
+  if(currentSection === 'Journal'){
+    bindFields([
+      [`journal-theme-${currentDay}`, currentDay, 'journalTheme'],
+      [`journal-first-${currentDay}`, currentDay, 'journalFirst'],
+      [`journal-then-${currentDay}`, currentDay, 'journalThen'],
+      [`journal-now-${currentDay}`, currentDay, 'journalNow']
+    ]);
+  }
+
+  // Wisdom
+  if(currentSection === 'Wisdom'){
+    document.querySelectorAll('[data-trad]').forEach(b =>
+      b.addEventListener('click', () => { wisdomTradition = b.dataset.trad; wisdomIndex=0; render(); })
+    );
+    const wr = $('wisdom-reflect');
+    if(wr){
+      wr.value = dayData[currentDay]?.wisdomReflection ?? '';
+      let timer;
+      wr.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => saveField(currentDay,'wisdomReflection',wr.value), 800);
+      });
+    }
+    const pw = $('prev-wisdom');
+    const nw = $('next-wisdom');
+    const maxIdx = (WISDOM[wisdomTradition]?.length??1)-1;
+    if(pw) pw.addEventListener('click',()=>{wisdomIndex=Math.max(0,wisdomIndex-1);render();});
+    if(nw) nw.addEventListener('click',()=>{wisdomIndex=Math.min(maxIdx,wisdomIndex+1);render();});
+  }
+
+  // Progress metrics
+  if(currentSection === 'Progress'){
+    document.querySelectorAll('[data-metric]').forEach(el => {
+      const valEl = $('val-'+el.dataset.metric);
+      el.addEventListener('input', () => {
+        if(valEl) valEl.textContent = el.value+'/10';
+        saveField(currentDay, el.dataset.metric, el.value);
+      });
+    });
+  }
+
+  // Vision
+  if(currentSection === 'Vision'){
+    bindFields([
+      [`vision-life`, currentDay, 'visionLife'],
+      [`vision-legacy`, currentDay, 'visionLegacy'],
+      [`vision-next`, currentDay, 'vision90days']
+    ]);
+  }
+}
+
+// ── Boot ───────────────────────────────────────────────────────────────────
+async function init(){
+  // Load day data quietly in background
+  const loadingDays = [];
+  for(let i=1;i<=28;i++){
+    loadingDays.push(
+      db.collection('participants').doc(currentUser.uid)
+        .collection('days').doc(String(i)).get()
+        .then(snap => { dayData[i] = snap.exists ? snap.data() : {}; })
+        .catch(()=>{ dayData[i]={}; })
+    );
+  }
+
+  await Promise.all([loadParticipant(), ...loadingDays]);
+
+  // Determine current day from progress
+  for(let d=1;d<=28;d++){
+    if(!dayData[d]?.completed){ currentDay=d; break; }
+    if(d===28) currentDay=28;
+  }
+
+  // Build day selector
+  const sel = $('day-select');
+  DAY_TITLES.forEach((t,i) => {
+    const o = document.createElement('option');
+    o.value = i+1;
+    o.textContent = `Day ${i+1} · ${t}`;
+    if(i+1===currentDay) o.selected=true;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', async () => {
+    currentDay = Number(sel.value);
+    await loadDay(currentDay);
+    await render();
+  });
+
+  // Night toggle
+  isNight = detectNight();
+  if(isNight) document.body.classList.add('night');
+  $('night-btn').textContent = isNight ? '☀️' : '🌙';
+  $('night-btn').addEventListener('click', () => {
+    isNight = !isNight;
+    document.body.classList.toggle('night', isNight);
+    $('night-btn').textContent = isNight ? '☀️' : '🌙';
+    renderHero();
+  });
+
+  // Sign out
+  $('signout-btn').addEventListener('click', () => auth.signOut());
+
+  $('loading').style.display = 'none';
+  $('app').style.display = 'block';
+  await render();
+}
+
+auth.onAuthStateChanged(user => {
+  if(user){
+    currentUser = user;
+    init();
+  } else {
+    window.location.href = '/ariana/app';
+  }
+});
+</script>
+</body>
+</html>

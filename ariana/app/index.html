@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>HMA — Your Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ── Environment tokens ─────────────────────────────────────────── */
+:root {
+  --env-bg: #120D08;
+  --env-bg-2: #2E1A08;
+  --env-glow: rgba(220,140,40,0.18);
+  --env-surface: rgba(255,220,150,0.07);
+  --env-border: rgba(220,170,80,0.15);
+  --env-text: #F5E8C8;
+  --env-text-soft: rgba(240,220,170,0.55);
+  --env-accent: #E8A040;
+  --env-accent-soft: rgba(232,160,64,0.15);
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+}
+.env-day {
+  --env-bg: #F4F0E6; --env-bg-2: #EDE7D8; --env-glow: rgba(180,150,80,0.08);
+  --env-surface: rgba(255,253,248,0.90); --env-border: rgba(180,155,100,0.18);
+  --env-text: #1C2820; --env-text-soft: rgba(60,50,35,0.50);
+  --env-accent: #9A7B43; --env-accent-soft: rgba(154,123,67,0.12);
+}
+.env-dusk {
+  --env-bg: #1A0E08; --env-bg-2: #3A1808; --env-glow: rgba(200,110,40,0.20);
+  --env-surface: rgba(220,140,60,0.07); --env-border: rgba(200,130,60,0.18);
+  --env-text: #F0DCC0; --env-text-soft: rgba(230,200,150,0.55);
+  --env-accent: #C87838; --env-accent-soft: rgba(200,120,56,0.15);
+}
+.env-night {
+  --env-bg: #080F0C; --env-bg-2: #101C14; --env-glow: rgba(100,160,130,0.12);
+  --env-surface: rgba(100,160,130,0.07); --env-border: rgba(120,170,145,0.14);
+  --env-text: #E0EDE5; --env-text-soft: rgba(200,230,210,0.50);
+  --env-accent: #88B8A0; --env-accent-soft: rgba(136,184,160,0.14);
+}
+
+/* ── Reset & base ───────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(170deg, var(--env-bg) 0%, var(--env-bg-2) 100%);
+  color: var(--env-text);
+  transition: background 2s linear, color 2s linear;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+a { color: inherit; }
+
+/* ── Progress bar ───────────────────────────────────────────────── */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px; z-index: 100;
+  background: var(--env-accent);
+  transition: width .4s ease, background 2s linear;
+}
+
+/* ── App shell ──────────────────────────────────────────────────── */
+#app {
+  height: 100%; overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* ── Steps ──────────────────────────────────────────────────────── */
+.step {
+  display: none;
+  min-height: 100vh;
+  padding: env(safe-area-inset-top, 0px) var(--space-lg) calc(env(safe-area-inset-bottom, 0px) + var(--space-xl)) var(--space-lg);
+  flex-direction: column;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.step.active { display: flex; }
+
+/* ── Typography helpers ─────────────────────────────────────────── */
+.hma-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400; font-size: 1.1rem;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--env-accent); opacity: .9;
+}
+.heading-display {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400; font-size: 2.1rem; line-height: 1.18;
+  letter-spacing: -.01em;
+}
+.heading-display.italic { font-style: italic; }
+.heading-section {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500; font-size: 1.5rem; line-height: 1.25;
+}
+.label-upper {
+  font-size: .68rem; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--env-text-soft); font-weight: 500;
+}
+.body-text { font-size: .92rem; line-height: 1.65; color: var(--env-text-soft); }
+.caption { font-size: .75rem; color: var(--env-text-soft); }
+
+/* ── Glass card ─────────────────────────────────────────────────── */
+.card {
+  background: var(--env-surface);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid var(--env-border);
+  border-radius: 20px; padding: var(--space-lg);
+  transition: background 2s linear, border-color 2s linear;
+}
+.card.compact { border-radius: 16px; padding: var(--space-md); }
+
+/* ── Buttons ────────────────────────────────────────────────────── */
+.btn-primary {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 56px; border: none; border-radius: 16px;
+  background: var(--env-accent); color: #fff;
+  font-family: 'Inter', sans-serif; font-weight: 500; font-size: .82rem;
+  letter-spacing: .07em; text-transform: uppercase;
+  cursor: pointer; transition: opacity .15s;
+}
+.env-day .btn-primary { color: #1C2820; }
+.btn-primary:hover { opacity: .88; }
+.btn-primary:disabled { opacity: .32; cursor: default; }
+.btn-ghost {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 48px; border: 1.5px solid var(--env-border);
+  border-radius: 16px; background: transparent; color: var(--env-text);
+  font-family: 'Inter', sans-serif; font-weight: 400; font-size: .85rem;
+  cursor: pointer; gap: 8px; transition: border-color .2s;
+}
+.btn-ghost:hover { border-color: var(--env-accent); }
+.btn-sign-in {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 52px; border-radius: 14px; gap: 10px;
+  font-family: 'Inter', sans-serif; font-size: .88rem; font-weight: 400;
+  cursor: pointer; transition: opacity .15s; border: 1.5px solid var(--env-border);
+  background: var(--env-surface); color: var(--env-text);
+  backdrop-filter: blur(16px);
+}
+.btn-sign-in:hover { opacity: .8; }
+.btn-sign-in svg { flex-shrink: 0; }
+
+/* ── Rating grid ────────────────────────────────────────────────── */
+.rating-row {
+  margin-bottom: var(--space-lg);
+}
+.rating-row .pillar-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; font-weight: 500;
+  margin-bottom: 4px;
+}
+.rating-row .pillar-desc {
+  font-size: .73rem; color: var(--env-text-soft); margin-bottom: 10px;
+}
+.number-grid {
+  display: flex; gap: 5px;
+}
+.num-btn {
+  flex: 1; height: 38px; border-radius: 10px;
+  border: 1px solid var(--env-border);
+  background: var(--env-surface); color: var(--env-text-soft);
+  font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 400;
+  cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.num-btn.selected {
+  background: var(--env-accent-soft);
+  border-color: var(--env-accent);
+  color: var(--env-accent);
+  font-weight: 500;
+}
+
+/* ── Textarea ───────────────────────────────────────────────────── */
+.q-block { margin-bottom: var(--space-lg); }
+.q-block label {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; font-weight: 400; font-style: italic;
+  line-height: 1.4; margin-bottom: 10px;
+}
+.q-block .optional-tag {
+  font-family: 'Inter', sans-serif; font-style: normal;
+  font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--env-text-soft); margin-left: 6px; vertical-align: middle;
+}
+textarea {
+  width: 100%; border-radius: 14px; padding: 14px 16px;
+  background: var(--env-surface); border: 1px solid var(--env-border);
+  color: var(--env-text); font-family: 'Inter', sans-serif;
+  font-size: .88rem; line-height: 1.6; resize: none;
+  min-height: 90px; outline: none;
+  transition: border-color .2s;
+}
+textarea::placeholder { color: var(--env-text-soft); opacity: .7; }
+textarea:focus { border-color: var(--env-accent); }
+
+/* ── Calendly embed ─────────────────────────────────────────────── */
+.calendly-inline-widget {
+  width: 100%; min-height: 650px; border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--env-border);
+}
+
+/* ── Spinner ────────────────────────────────────────────────────── */
+.spinner {
+  display: inline-block; width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,.3); border-top-color: currentColor;
+  border-radius: 50%; animation: spin .6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Glow behind content ────────────────────────────────────────── */
+.glow-bg {
+  position: fixed; top: -20vh; left: 50%; transform: translateX(-50%);
+  width: 70vw; height: 70vw; max-width: 400px; max-height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--env-glow) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.step > * { position: relative; z-index: 1; }
+
+/* ── Spacers ────────────────────────────────────────────────────── */
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+.mt-2xl { margin-top: var(--space-2xl); }
+.spacer { flex: 1; }
+
+/* ── Error banner ───────────────────────────────────────────────── */
+.error-banner {
+  display: none; padding: 12px 16px; border-radius: 12px;
+  background: rgba(192,57,43,.12); border: 1px solid rgba(192,57,43,.25);
+  color: #E8A480; font-size: .82rem; line-height: 1.5;
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+
+<body>
+<div class="glow-bg" aria-hidden="true"></div>
+<div id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width:0%"></div>
+
+<div id="app">
+
+<!-- ═══════════════════════════ STEP 1 — AUTH ════════════════════════════ -->
+<section class="step active" id="step-auth" aria-label="Sign in">
+  <div class="mt-2xl"></div>
+  <span class="hma-mark">HMA</span>
+  <div class="mt-xl"></div>
+  <p class="heading-display italic">Good to meet you.</p>
+  <div class="mt-sm"></div>
+  <p class="body-text">Begin your personal architecture assessment.<br>Your responses are private and belong only to you.</p>
+  <div class="spacer" style="min-height: 48px;"></div>
+
+  <div id="auth-error" class="error-banner mt-md"></div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <button class="btn-sign-in" id="btn-google" onclick="signInGoogle()" aria-label="Continue with Google">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        <path fill="none" d="M0 0h48v48H0z"/>
+      </svg>
+      Continue with Google
+    </button>
+
+    <button class="btn-sign-in" id="btn-apple" onclick="signInApple()" aria-label="Continue with Apple">
+      <svg width="20" height="20" viewBox="0 0 814 1000" aria-hidden="true" fill="currentColor">
+        <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-37.3-150.3-93.8c-50.4-56.3-84.3-131.7-84.3-203.4 0-192.5 151.6-293.4 300.9-293.4 77.8 0 141.6 51.5 190.5 51.5 46.1 0 118.4-54.5 203.8-54.5zm-128.3-280.9c43.6-47.5 73.9-109.9 73.9-172.3 0-9.9-.6-19.1-1.9-27.3-73.3 3.2-156.5 48.6-203.8 102.1-37.3 41.9-73.3 103.7-73.3 165.5 0 10.5 1.9 20.1 2.6 24.4 4.5 1.3 11.5 1.9 18.5 1.9 65.4 0 143.1-43.6 183.9-94.3z"/>
+      </svg>
+      Continue with Apple
+    </button>
+  </div>
+
+  <div class="mt-xl"></div>
+  <p class="caption" style="text-align:center;line-height:1.6;">
+    By continuing, you agree to Ariana's<br>
+    <a href="https://arianaciuca.com/privacy" style="color:var(--env-accent);text-decoration:none;">Privacy Policy</a>
+    &nbsp;·&nbsp;
+    <a href="https://arianaciuca.com/terms" style="color:var(--env-accent);text-decoration:none;">Terms</a>
+  </p>
+  <div class="mt-xl"></div>
+</section>
+
+<!-- ═══════════════════════════ STEP 2 — NAME ════════════════════════════ -->
+<section class="step" id="step-name" aria-label="Your name">
+  <div class="mt-2xl"></div>
+  <span class="label-upper">Welcome</span>
+  <div class="mt-sm"></div>
+  <p class="heading-display italic">What shall Ariana call you?</p>
+  <div class="mt-sm"></div>
+  <p class="body-text">Your first name is enough.</p>
+  <div class="mt-xl"></div>
+  <input id="name-input" type="text" autocomplete="given-name" autocorrect="off"
+    placeholder="Your first name"
+    style="width:100%;padding:16px 18px;font-size:1.1rem;font-family:'Cormorant Garamond',serif;
+           background:var(--env-surface);border:1px solid var(--env-border);
+           border-radius:16px;color:var(--env-text);outline:none;
+           transition:border-color .2s;letter-spacing:.01em;"
+    oninput="document.getElementById('btn-name-next').disabled=this.value.trim().length<2"
+    onkeydown="if(event.key==='Enter')nextFromName()"
+    aria-label="Enter your first name"
+  />
+  <div class="mt-xl"></div>
+  <button class="btn-primary" id="btn-name-next" onclick="nextFromName()" disabled>Continue</button>
+  <div class="mt-xl"></div>
+</section>
+
+<!-- ═══════════════════════════ STEP 3 — INNER RATINGS ═══════════════════ -->
+<section class="step" id="step-inner-rates" aria-label="Inner Architecture assessment">
+  <div class="mt-xl"></div>
+  <span class="label-upper">Inner Architecture™</span>
+  <div class="mt-sm"></div>
+  <p class="heading-section">Mastering Yourself</p>
+  <div class="mt-sm"></div>
+  <p class="body-text">Rate each area honestly, right now. 1 = very low · 10 = very high.</p>
+  <div class="mt-lg"></div>
+
+  <div class="card">
+    <div id="inner-ratings-container">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <div class="mt-xl"></div>
+  <button class="btn-primary" id="btn-inner-rates-next" onclick="nextFromInnerRates()" disabled>Continue</button>
+  <div class="mt-xl"></div>
+</section>
+
+<!-- ═══════════════════════════ STEP 4 — INNER QUESTIONS ═════════════════ -->
+<section class="step" id="step-inner-q" aria-label="Inner Architecture reflection">
+  <div class="mt-xl"></div>
+  <span class="label-upper">Inner Architecture™</span>
+  <div class="mt-sm"></div>
+  <p class="heading-section">Reflect</p>
+  <div class="mt-sm"></div>
+  <p class="body-text">Take a moment to answer honestly. There are no right answers.</p>
+  <div class="mt-lg"></div>
+
+  <div class="card">
+    <div class="q-block">
+      <label for="iq1">What is currently creating the greatest internal friction?</label>
+      <textarea id="iq1" rows="3" placeholder="Take your time…" aria-required="true"></textarea>
+    </div>
+    <div class="q-block">
+      <label for="iq2">What recurring thought, belief or response would you like to change?</label>
+      <textarea id="iq2" rows="3" placeholder="Be specific if you can…" aria-required="true"></textarea>
+    </div>
+    <div class="q-block">
+      <label for="iq3">How would you like to feel and function 28 days from today?</label>
+      <textarea id="iq3" rows="3" placeholder="Paint the picture…" aria-required="true"></textarea>
+    </div>
+    <div class="q-block" style="margin-bottom:0">
+      <label for="iq4">What role would you like faith, spiritual connection or personal meaning to play in that change?
+        <span class="optional-tag">Optional</span>
+      </label>
+      <textarea id="iq4" rows="3" placeholder="Only if this feels relevant to you…"></textarea>
+    </div>
+  </div>
+
+  <div class="mt-xl"></div>
+  <button class="btn-primary" id="btn-inner-q-next" onclick="nextFromInnerQ()" disabled>Continue</button>
+  <div class="mt-xl"></div>
+</section>
+
+<!-- ═══════════════════════════ STEP 5 — OUTER RATINGS ═══════════════════ -->
+<section class="step" id="step-outer-rates" aria-label="Outer Architecture assessment">
+  <div class="mt-xl"></div>
+  <span class="label-upper">Outer Architecture™</span>
+  <div class="mt-sm"></div>
+  <p class="heading-section">Architecting Your Life</p>
+  <div class="mt-sm"></div>
+  <p class="body-text">Now your external world. Rate each area honestly, right now.</p>
+  <div class="mt-lg"></div>
+
+  <div class="card">
+    <div id="outer-ratings-container">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <div class="mt-xl"></div>
+  <button class="btn-primary" id="btn-outer-rates-next" onclick="nextFromOuterRates()" disabled>Continue</button>
+  <div class="mt-xl"></div>
+</section>
+
+<!-- ═══════════════════════════ STEP 6 — OUTER QUESTIONS ═════════════════ -->
+<section class="step" id="step-outer-q" aria-label="Outer Architecture reflection">
+  <div class="mt-xl"></div>
+  <span class="label-upper">Outer Architecture™</span>
+  <div class="mt-sm"></div>
+  <p class="heading-section">Reflect</p>
+  <div class="mt-sm"></div>
+  <p class="body-text">Your life, your direction. Answer as honestly as you can.</p>
+  <div class="mt-lg"></div>
+
+  <div class="card">
+    <div class="q-block">
+      <label for="oq1">Which area of your life most needs your attention?</label>
+      <textarea id="oq1" rows="3" placeholder="Relationships, career, wealth, lifestyle…" aria-required="true"></textarea>
+    </div>
+    <div class="q-block">
+      <label for="oq2">What specific result would make the greatest difference in 28 days?</label>
+      <textarea id="oq2" rows="3" placeholder="Be as concrete as possible…" aria-required="true"></textarea>
+    </div>
+    <div class="q-block" style="margin-bottom:0">
+      <label for="oq3">What would your ideal life in this area look like 12 months from now?</label>
+      <textarea id="oq3" rows="3" placeholder="Describe it as if it's already true…" aria-required="true"></textarea>
+    </div>
+  </div>
+
+  <div class="mt-xl"></div>
+  <button class="btn-primary" id="btn-outer-q-next" onclick="saveAndBook()" disabled>
+    <span id="btn-save-label">Save & Book Your Review Call</span>
+    <span id="btn-save-spinner" class="spinner" style="display:none;margin-left:8px;"></span>
+  </button>
+  <div class="mt-xl"></div>
+</section>
+
+<!-- ═══════════════════════════ STEP 7 — BOOKING ═════════════════════════ -->
+<section class="step" id="step-book" aria-label="Book your review call">
+  <div class="mt-xl"></div>
+  <span class="label-upper">One Final Step</span>
+  <div class="mt-sm"></div>
+  <p class="heading-display italic">Book your Architecture Review.</p>
+  <div class="mt-sm"></div>
+  <p class="body-text">Choose a time for Ariana to review your personal blueprint with you. This is where your 28 days begin.</p>
+  <div class="mt-lg"></div>
+
+  <!--
+    CALENDLY WEBHOOK: To auto-update booking status when a client books,
+    set up a Calendly webhook pointing to a Cloud Function that updates
+    participants/{uid}/booking.status = 'booked' and booking.bookedAt = timestamp.
+    For now, Ariana can manually update status from the admin dashboard.
+    Replace ARIANA_PLACEHOLDER with Ariana's real Calendly event link.
+  -->
+  <div id="calendly-widget"
+       data-url="https://calendly.com/ARIANA_PLACEHOLDER/hma-review"
+       aria-label="Calendly booking widget"
+       style="min-height:200px;">
+  </div>
+
+  <div class="mt-lg"></div>
+  <button class="btn-ghost" onclick="goToStep('step-dashboard');loadDashboard()">View my scores →</button>
+  <div class="mt-sm"></div>
+  <button class="btn-ghost" onclick="signOut()" style="opacity:.5;">Sign out</button>
+  <div class="mt-xl"></div>
+</section>
+
+<!-- ═══════════════════════════ STEP 8 — DASHBOARD ══════════════════════ -->
+<section class="step" id="step-dashboard" aria-label="Your Architecture dashboard">
+  <div class="mt-xl"></div>
+  <span class="hma-mark">HMA</span>
+  <div class="mt-lg"></div>
+  <p class="heading-display italic" id="dash-greeting">Your Architecture is mapped.</p>
+  <div class="mt-sm"></div>
+  <p class="body-text" id="dash-subtext">Your review call with Ariana is being arranged.</p>
+  <div class="mt-lg"></div>
+
+  <!-- Booking status pill -->
+  <div id="dash-status-pill" style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;
+       border-radius:999px;border:1px solid var(--env-border);font-size:.78rem;
+       background:var(--env-surface);margin-bottom:var(--space-lg);">
+    <span id="dash-status-dot" style="width:8px;height:8px;border-radius:50%;background:var(--env-accent);display:inline-block;"></span>
+    <span id="dash-status-text">Awaiting your call booking</span>
+  </div>
+
+  <!-- Score summary cards -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:var(--space-lg);">
+    <div class="card compact" style="text-align:center;">
+      <div class="label-upper" style="margin-bottom:6px;">Inner</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;" id="dash-inner-avg">—</div>
+      <div class="caption" style="margin-top:2px;">out of 10</div>
+    </div>
+    <div class="card compact" style="text-align:center;">
+      <div class="label-upper" style="margin-bottom:6px;">Outer</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;" id="dash-outer-avg">—</div>
+      <div class="caption" style="margin-top:2px;">out of 10</div>
+    </div>
+  </div>
+
+  <!-- 12-bar score chart -->
+  <div class="card" id="dash-bars">
+    <div class="label-upper" style="margin-bottom:16px;">Your Architecture at a Glance</div>
+  </div>
+
+  <!-- Session progress -->
+  <div class="card compact mt-lg" id="dash-sessions">
+    <div class="label-upper" style="margin-bottom:10px;">Advisory Sessions</div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="display:flex;gap:5px;" id="dash-session-dots"></div>
+      <span class="caption" id="dash-session-label">0 of 8</span>
+    </div>
+  </div>
+
+  <div class="mt-xl"></div>
+  <a href="/ariana/programme/" style="display:block;width:100%;text-decoration:none">
+    <button class="btn-primary" style="width:100%">Begin Your 28-Day Architecture →</button>
+  </a>
+  <div class="mt-sm"></div>
+  <button class="btn-ghost" onclick="goToStep('step-book')" style="width:100%">← Book your review call</button>
+  <div class="mt-sm"></div>
+  <button class="btn-ghost" onclick="signOut()" style="opacity:.5;">Sign out</button>
+  <div class="mt-xl"></div>
+</section>
+
+</div><!-- /app -->
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+
+<script>
+/* ── Firebase init ─────────────────────────────────────────────── */
+firebase.initializeApp({
+  apiKey: "AIzaSyBoHcMQgNVr36tlVOufsR7_EoXEfrvM1ig",
+  authDomain: "hmasystem-47c7b.firebaseapp.com",
+  projectId: "hmasystem-47c7b",
+  storageBucket: "hmasystem-47c7b.appspot.com"
+});
+const auth = firebase.auth();
+const db   = firebase.firestore();
+
+/* ── Environment detection ─────────────────────────────────────── */
+function getEnv() {
+  const h = new Date().getHours();
+  if (h >= 4  && h < 8)  return 'dawn';
+  if (h >= 8  && h < 17) return 'day';
+  if (h >= 17 && h < 20) return 'dusk';
+  return 'night';
+}
+function applyEnv() {
+  const env = getEnv();
+  document.body.className = env === 'dawn' ? '' :
+    env === 'day' ? 'env-day' : env === 'dusk' ? 'env-dusk' : 'env-night';
+}
+applyEnv();
+// Re-check every 10 min in case user crosses a time boundary mid-session
+setInterval(applyEnv, 10 * 60 * 1000);
+
+/* ── Progress ──────────────────────────────────────────────────── */
+const STEPS = ['step-auth','step-name','step-inner-rates','step-inner-q','step-outer-rates','step-outer-q','step-book','step-dashboard'];
+let currentStep = 0;
+
+function setProgress(idx) {
+  currentStep = idx;
+  const pct = Math.round((idx / (STEPS.length - 1)) * 100);
+  const bar = document.getElementById('progress-bar');
+  bar.style.width = pct + '%';
+  bar.setAttribute('aria-valuenow', pct);
+}
+function goToStep(id) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('app').scrollTop = 0;
+  const idx = STEPS.indexOf(id);
+  if (idx >= 0) setProgress(idx);
+}
+
+/* ── State ─────────────────────────────────────────────────────── */
+let currentUser  = null;
+let innerRatings = new Array(6).fill(0);  // 0 = unset
+let outerRatings = new Array(6).fill(0);
+
+/* ── Auth state ────────────────────────────────────────────────── */
+auth.onAuthStateChanged(async user => {
+  if (!user) {
+    goToStep('step-auth');
+    return;
+  }
+  currentUser = user;
+  // Check if already completed onboarding
+  try {
+    const doc = await db.collection('participants').doc(user.uid).get();
+    if (doc.exists && doc.data().onboardingComplete) {
+      // Return user — show their dashboard
+      loadCalendly(user);
+      await loadDashboard(doc.data());
+      goToStep('step-dashboard');
+      return;
+    }
+  } catch (_) {}
+  goToStep('step-name');
+});
+
+/* ── Sign in ───────────────────────────────────────────────────── */
+async function signInGoogle() {
+  const btn = document.getElementById('btn-google');
+  btn.disabled = true;
+  document.getElementById('auth-error').style.display = 'none';
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    await auth.signInWithPopup(provider);
+  } catch (err) {
+    showAuthError(err);
+    btn.disabled = false;
+  }
+}
+async function signInApple() {
+  const btn = document.getElementById('btn-apple');
+  btn.disabled = true;
+  document.getElementById('auth-error').style.display = 'none';
+  try {
+    const provider = new firebase.auth.OAuthProvider('apple.com');
+    provider.addScope('name');
+    provider.addScope('email');
+    await auth.signInWithPopup(provider);
+  } catch (err) {
+    if (err.code === 'auth/operation-not-allowed') {
+      showAuthError({ message: 'Apple Sign-In isn\'t configured yet — please use Google for now.' });
+    } else {
+      showAuthError(err);
+    }
+    btn.disabled = false;
+  }
+}
+function showAuthError(err) {
+  const el = document.getElementById('auth-error');
+  el.textContent = err.message || 'Sign-in failed. Please try again.';
+  el.style.display = 'block';
+}
+async function signOut() {
+  await auth.signOut();
+  innerRatings = new Array(6).fill(0);
+  outerRatings = new Array(6).fill(0);
+  goToStep('step-auth');
+}
+
+/* ── Name step ─────────────────────────────────────────────────── */
+function nextFromName() {
+  const name = document.getElementById('name-input').value.trim();
+  if (name.length < 2) return;
+  buildRatingGrid('inner');
+  goToStep('step-inner-rates');
+}
+
+/* ── Rating grids ──────────────────────────────────────────────── */
+const INNER_PILLARS = [
+  { key: 'spirituality', label: 'Spirituality, Faith & Meaning',
+    desc: 'Connection to God, faith, or your chosen source of meaning' },
+  { key: 'mind',         label: 'Mind & Beliefs',
+    desc: 'Thought patterns, self-worth, mindset' },
+  { key: 'emotional',    label: 'Emotional Mastery',
+    desc: 'Fear, stress, responses under pressure' },
+  { key: 'physical',     label: 'Physical Vitality',
+    desc: 'Sleep, nourishment, movement, energy' },
+  { key: 'identity',     label: 'Identity & Values',
+    desc: 'Authenticity, purpose, personal standards' },
+  { key: 'cognitive',    label: 'Cognitive Capacity & Presence',
+    desc: 'Focus, resilience, decisions, present-moment awareness' },
+];
+const OUTER_PILLARS = [
+  { key: 'relationships', label: 'Relationships & Family',
+    desc: 'Love, communication, connection' },
+  { key: 'career',        label: 'Career & Leadership',
+    desc: 'Professional purpose, influence, performance' },
+  { key: 'wealth',        label: 'Wealth & Freedom',
+    desc: 'Financial direction, choices, resources' },
+  { key: 'lifestyle',     label: 'Lifestyle & Environment',
+    desc: 'Home, routines, surroundings' },
+  { key: 'experiences',   label: 'Experiences & Joy',
+    desc: 'Adventure, learning, enjoyment' },
+  { key: 'contribution',  label: 'Contribution & Legacy',
+    desc: 'Service, impact, long-term vision' },
+];
+const INNER_QUESTIONS = [
+  'How connected do you feel to God, your faith, or your own source of spiritual meaning and purpose?',
+  'How clear and focused is your mind throughout the day?',
+  'How effectively do you respond to pressure and difficult emotions?',
+  'How satisfied are you with your physical energy, sleep and wellbeing?',
+  'How closely do your daily choices reflect your personal values?',
+  'How confidently and presently do you make important decisions?',
+];
+const OUTER_QUESTIONS = [
+  'How fulfilled are you by your relationships and family life?',
+  'How aligned is your professional life with your ambitions?',
+  'How satisfied are you with your financial direction and freedom?',
+  'How well does your lifestyle support the person you wish to become?',
+  'How much joy and meaningful experience do you create in your life?',
+  'How clear is the impact and legacy you wish to build?',
+];
+
+function buildRatingGrid(which) {
+  const pillars   = which === 'inner' ? INNER_PILLARS : OUTER_PILLARS;
+  const questions = which === 'inner' ? INNER_QUESTIONS : OUTER_QUESTIONS;
+  const ratings   = which === 'inner' ? innerRatings : outerRatings;
+  const container = document.getElementById(which + '-ratings-container');
+  const nextBtn   = document.getElementById('btn-' + which + '-rates-next');
+
+  container.innerHTML = pillars.map((p, i) => `
+    <div class="rating-row">
+      <div class="pillar-label">${p.label}</div>
+      <div class="pillar-desc">${questions[i]}</div>
+      <div class="number-grid" role="group" aria-label="Rating for ${p.label}">
+        ${[1,2,3,4,5,6,7,8,9,10].map(n => `
+          <button class="num-btn${ratings[i]===n?' selected':''}"
+                  data-which="${which}" data-idx="${i}" data-val="${n}"
+                  onclick="selectRating(this,'${which}',${i},${n})"
+                  aria-label="${n}" aria-pressed="${ratings[i]===n}"
+          >${n}</button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  checkRatingsComplete(which);
+}
+
+function selectRating(btn, which, idx, val) {
+  const ratings = which === 'inner' ? innerRatings : outerRatings;
+  ratings[idx] = val;
+  // Update button states for this row
+  btn.closest('.number-grid').querySelectorAll('.num-btn').forEach(b => {
+    const isSelected = parseInt(b.dataset.val) === val;
+    b.classList.toggle('selected', isSelected);
+    b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+  });
+  checkRatingsComplete(which);
+}
+
+function checkRatingsComplete(which) {
+  const ratings = which === 'inner' ? innerRatings : outerRatings;
+  const nextBtn = document.getElementById('btn-' + which + '-rates-next');
+  nextBtn.disabled = ratings.some(r => r === 0);
+}
+
+/* ── Inner → outer flow ────────────────────────────────────────── */
+function nextFromInnerRates() {
+  if (innerRatings.some(r => r === 0)) return;
+  checkInnerQComplete();
+  goToStep('step-inner-q');
+}
+
+function checkInnerQComplete() {
+  const filled = ['iq1','iq2','iq3'].every(id => document.getElementById(id).value.trim().length > 2);
+  document.getElementById('btn-inner-q-next').disabled = !filled;
+}
+['iq1','iq2','iq3'].forEach(id => {
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById(id).addEventListener('input', checkInnerQComplete);
+  });
+});
+// Fallback: wire after potential DOM ready
+window.addEventListener('load', () => {
+  ['iq1','iq2','iq3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', checkInnerQComplete);
+  });
+  ['oq1','oq2','oq3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', checkOuterQComplete);
+  });
+  document.getElementById('name-input').style.borderColor = 'var(--env-border)';
+  document.getElementById('name-input').addEventListener('focus', function(){
+    this.style.borderColor = 'var(--env-accent)';
+  });
+  document.getElementById('name-input').addEventListener('blur', function(){
+    this.style.borderColor = 'var(--env-border)';
+  });
+});
+
+function nextFromInnerQ() {
+  buildRatingGrid('outer');
+  goToStep('step-outer-rates');
+}
+
+function nextFromOuterRates() {
+  if (outerRatings.some(r => r === 0)) return;
+  checkOuterQComplete();
+  goToStep('step-outer-q');
+}
+
+function checkOuterQComplete() {
+  const filled = ['oq1','oq2','oq3'].every(id => document.getElementById(id).value.trim().length > 2);
+  document.getElementById('btn-outer-q-next').disabled = !filled;
+}
+
+/* ── Save to Firestore + go to Calendly ────────────────────────── */
+async function saveAndBook() {
+  if (!currentUser) return;
+  const btn    = document.getElementById('btn-outer-q-next');
+  const label  = document.getElementById('btn-save-label');
+  const spinner = document.getElementById('btn-save-spinner');
+  btn.disabled = true;
+  label.textContent = 'Saving…';
+  spinner.style.display = 'inline-block';
+
+  const name = document.getElementById('name-input').value.trim();
+
+  const payload = {
+    uid: currentUser.uid,
+    name: name || currentUser.displayName || '',
+    email: currentUser.email || '',
+    photoURL: currentUser.photoURL || '',
+    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    onboardingComplete: true,
+    inner: {
+      spirituality: innerRatings[0],
+      mind:         innerRatings[1],
+      emotional:    innerRatings[2],
+      physical:     innerRatings[3],
+      identity:     innerRatings[4],
+      cognitive:    innerRatings[5],
+      q1: document.getElementById('iq1').value.trim(),
+      q2: document.getElementById('iq2').value.trim(),
+      q3: document.getElementById('iq3').value.trim(),
+      q4: document.getElementById('iq4').value.trim(),
+    },
+    outer: {
+      relationships: outerRatings[0],
+      career:        outerRatings[1],
+      wealth:        outerRatings[2],
+      lifestyle:     outerRatings[3],
+      experiences:   outerRatings[4],
+      contribution:  outerRatings[5],
+      q1: document.getElementById('oq1').value.trim(),
+      q2: document.getElementById('oq2').value.trim(),
+      q3: document.getElementById('oq3').value.trim(),
+    },
+    booking: {
+      status: 'pending',
+      bookedAt: null,
+      sessionDate: null,
+      notes: ''
+    },
+    progress: {
+      sessionsCompleted: 0,
+      programmeDay: 0,
+      programmeStartDate: null,
+      lastActiveAt: null
+    },
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  try {
+    await db.collection('participants').doc(currentUser.uid).set(payload, { merge: true });
+    loadCalendly(currentUser, name);
+    await loadDashboard(payload);
+    goToStep('step-book');
+  } catch (err) {
+    console.error('Save failed:', err);
+    btn.disabled = false;
+    label.textContent = 'Save & Book Your Review Call';
+    spinner.style.display = 'none';
+    const errDiv = document.getElementById('save-error') || (() => {
+      const d = document.createElement('p');
+      d.id = 'save-error';
+      d.style.cssText = 'color:#c0392b;font-size:.8rem;margin-top:.75rem;text-align:center;';
+      btn.parentNode.insertBefore(d, btn.nextSibling);
+      return d;
+    })();
+    errDiv.textContent = 'Save failed: ' + (err.message || err.code || 'unknown error');
+  }
+}
+
+/* ── Calendly ──────────────────────────────────────────────────── */
+function loadCalendly(user, name) {
+  const widget  = document.getElementById('calendly-widget');
+  const baseUrl = widget.dataset.url.split('?')[0];
+
+  if (baseUrl.includes('ARIANA_PLACEHOLDER')) {
+    widget.innerHTML = '<div style="padding:2rem;text-align:center;color:#8A7668;font-family:Inter,sans-serif;font-size:.9rem;line-height:1.6;">' +
+      '<p style="font-size:1.5rem;margin-bottom:.5rem;">📅</p>' +
+      '<p><strong>Booking link coming soon.</strong></p>' +
+      '<p style="margin-top:.5rem;opacity:.8;">Ariana will be in touch to schedule your review call.</p>' +
+      '</div>';
+    return;
+  }
+
+  if (!document.getElementById('calendly-script')) {
+    const s = document.createElement('script');
+    s.id = 'calendly-script';
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  const params  = new URLSearchParams({ name: name || user.displayName || '', email: user.email || '' });
+  const fullUrl = baseUrl + '?' + params.toString();
+  widget.dataset.url = fullUrl;
+  widget.className   = 'calendly-inline-widget';
+  if (window.Calendly) window.Calendly.initInlineWidget({ url: fullUrl, parentElement: widget });
+}
+
+/* ── Dashboard ─────────────────────────────────────────────────── */
+async function loadDashboard(data) {
+  if (!data) {
+    if (!currentUser) return;
+    try {
+      const doc = await db.collection('participants').doc(currentUser.uid).get();
+      if (doc.exists) data = doc.data();
+    } catch (_) { return; }
+  }
+  if (!data) return;
+
+  const name = data.name || (currentUser && currentUser.displayName) || '';
+  document.getElementById('dash-greeting').textContent =
+    (name ? name + ', your' : 'Your') + ' Architecture is mapped.';
+
+  // Booking status
+  const booked    = data.booking && data.booking.status === 'booked';
+  const dot       = document.getElementById('dash-status-dot');
+  const statusTxt = document.getElementById('dash-status-text');
+  const subtext   = document.getElementById('dash-subtext');
+  if (booked) {
+    dot.style.background    = '#6aad6a';
+    statusTxt.textContent   = 'Call confirmed';
+    subtext.textContent     = 'Your review call with Ariana is booked.';
+  } else {
+    dot.style.background    = 'var(--env-accent)';
+    statusTxt.textContent   = 'Awaiting your call booking';
+    subtext.textContent     = 'Book your review call with Ariana below.';
+  }
+
+  // Averages
+  const inner = data.inner || {};
+  const outer = data.outer || {};
+  const IK = ['spirituality','mind','emotional','physical','identity','cognitive'];
+  const OK = ['relationships','career','wealth','lifestyle','experiences','contribution'];
+  const IL = ['Spirituality','Mind','Emotional','Physical','Identity','Cognition'];
+  const OL = ['Relationships','Career','Wealth','Lifestyle','Experiences','Legacy'];
+  const iVals = IK.map(k => inner[k] || 0);
+  const oVals = OK.map(k => outer[k] || 0);
+  const iAvg  = iVals.reduce((a,b)=>a+b,0) / iVals.length;
+  const oAvg  = oVals.reduce((a,b)=>a+b,0) / oVals.length;
+  document.getElementById('dash-inner-avg').textContent = iAvg ? iAvg.toFixed(1) : '—';
+  document.getElementById('dash-outer-avg').textContent = oAvg ? oAvg.toFixed(1) : '—';
+
+  // Bar chart (clear first to prevent double-render on re-visit)
+  const barsEl  = document.getElementById('dash-bars');
+  const existing = barsEl.querySelector('div[data-bars]');
+  if (existing) existing.remove();
+  const makeBar = (label, val) =>
+    `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span style="font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--env-text-soft);">${label}</span>
+        <span style="font-size:.72rem;font-weight:500;color:var(--env-text);">${val || '—'}</span>
+      </div>
+      <div style="height:4px;border-radius:2px;background:var(--env-border);overflow:hidden;">
+        <div style="height:100%;border-radius:2px;width:${val?(val/10*100):0}%;background:var(--env-accent);transition:width .6s ease;"></div>
+      </div>
+    </div>`;
+  const chart = document.createElement('div');
+  chart.setAttribute('data-bars','1');
+  chart.innerHTML =
+    '<div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--env-text-soft);margin-bottom:8px;">Inner Architecture</div>' +
+    iVals.map((v,i) => makeBar(IL[i], v)).join('') +
+    '<div style="height:1px;background:var(--env-border);margin:12px 0;"></div>' +
+    '<div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--env-text-soft);margin-bottom:8px;">Outer Architecture</div>' +
+    oVals.map((v,i) => makeBar(OL[i], v)).join('');
+  barsEl.appendChild(chart);
+
+  // Session dots
+  const completed = (data.progress && data.progress.sessionsCompleted) || 0;
+  document.getElementById('dash-session-dots').innerHTML =
+    Array.from({length:8}, (_,i) =>
+      `<div style="width:10px;height:10px;border-radius:50%;background:${i<completed?'var(--env-accent)':'var(--env-border)'};"></div>`
+    ).join('');
+  document.getElementById('dash-session-label').textContent = completed + ' of 8';
+}
+</script>
+</body>
+</html>

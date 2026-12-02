@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Journal — The Human Mastery Architecture</title>
+<meta name="description" content="Insights on leadership, life architecture and intentional living." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Allura&display=swap" rel="stylesheet" />
+<style>
+  :root{--peach:#F3D6C6;--champagne:#EAD8C0;--ivory:#FAF7F2;--espresso:#3A302C;--gold:#C7A378;
+        --gold-deep:#A8824E;--taupe:#8A7668;--card:#FFFFFF;--hairline:rgba(58,48,44,.1);
+        --serif:"Cormorant Garamond",serif;--sans:"Inter",sans-serif}
+  *{margin:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory);color:var(--espresso);font-family:var(--sans);font-weight:300;
+       font-size:clamp(.95rem,1.1vw,1.05rem);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+  .eyebrow{font-family:var(--sans);font-weight:500;text-transform:uppercase;
+           font-size:clamp(.66rem,.9vw,.78rem);letter-spacing:.32em;color:var(--gold-deep)}
+  .h-section{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.7rem);
+             line-height:1.12;letter-spacing:.01em}
+  .btn{display:inline-block;white-space:nowrap;border-radius:999px;font-family:var(--sans);font-weight:500;
+       text-transform:uppercase;font-size:.72rem;letter-spacing:.16em;padding:.95rem 1.9rem;
+       transition:background .3s,color .3s,border-color .3s}
+  .btn--gold{background:var(--gold);color:#fff}
+  .btn--gold:hover{background:var(--gold-deep)}
+  .btn--line{border:1px solid var(--gold);color:var(--gold-deep)}
+  .btn--line:hover{background:var(--gold);color:#fff}
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.92);
+          -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline)}
+  .topbar__in{max-width:1320px;margin:0 auto;padding:.8rem clamp(1.2rem,3vw,2.4rem);display:flex;align-items:center;gap:2rem}
+  .brand{display:flex;flex-direction:column;line-height:1}
+  .brand__mark{font-family:var(--serif);font-weight:600;font-size:1.9rem;letter-spacing:.14em;color:var(--gold-deep)}
+  .brand__sub{font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe);margin-top:.28rem}
+  .nav{display:flex;gap:clamp(.9rem,2vw,1.7rem);margin-left:auto}
+  .nav a{font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#5c4f47;transition:color .3s;white-space:nowrap}
+  .nav a:hover,.nav a.active{color:var(--gold-deep)}
+  .topbar .btn{padding:.7rem 1.4rem}
+  @media(max-width:860px){.nav{display:none}}
+
+  /* Page */
+  .blog-hero{background:linear-gradient(180deg,var(--peach) 0%,var(--ivory) 100%);padding:clamp(3rem,7vw,5rem) 0;text-align:center}
+  .blog-hero h1{margin:.8rem 0 1rem}
+  .blog-hero .lede{color:#5c4f47;max-width:48ch;margin:0 auto}
+
+  .blog-section{padding:clamp(2.5rem,5vw,4rem) 0}
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  @media(max-width:860px){.blog-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.blog-grid{grid-template-columns:1fr}}
+
+  .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:6px;
+             overflow:hidden;display:block;transition:transform .3s,box-shadow .3s;color:inherit}
+  .post-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(58,48,44,.08)}
+  .post-card__body{padding:1.4rem}
+  .post-date{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);margin-bottom:.4rem}
+  .post-title{font-family:var(--serif);font-size:1.3rem;line-height:1.3;margin-bottom:.6rem}
+  .post-excerpt{font-size:.86rem;color:#6b5d54;line-height:1.6;margin-bottom:.8rem}
+  .post-read{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);font-weight:500}
+
+  .empty{text-align:center;padding:5rem 0;color:var(--taupe)}
+  .empty p{font-size:1rem;margin-bottom:1.5rem}
+  .loading{text-align:center;padding:3rem 0;color:var(--taupe);font-size:.9rem}
+
+  /* Footer */
+  .footer{border-top:1px solid var(--hairline);padding:clamp(2rem,4vw,3rem) 0 1.5rem}
+  .footer__fine{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+                font-size:.72rem;letter-spacing:.06em;color:var(--taupe)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">HMA</span>
+      <span class="brand__sub">The Human Mastery Architecture</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#advisory">The Advisory</a>
+      <a href="index.html#dimensions">The Architecture</a>
+      <a href="index.html#structure">The Experience</a>
+      <a href="index.html#about">About Ariana</a>
+      <a href="blog.html" class="active">Journal</a>
+    </nav>
+    <a class="btn btn--gold" href="index.html#apply">Book a Call</a>
+  </div>
+</header>
+
+<main>
+  <section class="blog-hero">
+    <div class="wrap">
+      <p class="eyebrow">Journal</p>
+      <h1 class="h-section">Insights &amp; Reflections</h1>
+      <p class="lede" style="margin-top:.8rem">On leadership, life architecture and intentional living.</p>
+    </div>
+  </section>
+
+  <section class="blog-section">
+    <div class="wrap">
+      <div id="blog-container">
+        <p class="loading">Loading…</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__fine">
+    <span>Private advisory for founders &amp; leaders · Europe · UK · USA · UAE</span>
+    <span>© <span id="year"></span> The Human Mastery Architecture. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script>
+  firebase.initializeApp({
+    apiKey: "AIzaSyBoHcMQgNVr36tlVOufsR7_EoXEfrvM1ig",
+    authDomain: "hmasystem-47c7b.firebaseapp.com",
+    projectId: "hmasystem-47c7b",
+    storageBucket: "hmasystem-47c7b.firebasestorage.app",
+    messagingSenderId: "54790202950",
+    appId: "1:54790202950:web:e6639b0420628ec2870c47"
+  });
+  const db = firebase.firestore();
+
+  function formatDate(str) {
+    if (!str) return '';
+    const d = new Date(str + 'T00:00:00');
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  async function loadPosts() {
+    const container = document.getElementById('blog-container');
+    try {
+      const snap = await db.collection('blog').orderBy('date', 'desc').get();
+      const posts = snap.docs
+        .filter(d => d.data().published)
+        .map(d => ({ id: d.id, ...d.data() }));
+
+      if (!posts.length) {
+        container.innerHTML = '<div class="empty"><p>No posts yet — check back soon.</p><a class="btn btn--line" href="index.html">← Return Home</a></div>';
+        return;
+      }
+
+      container.innerHTML = `<div class="blog-grid">${posts.map(p => `
+        <a href="blog-post.html?id=${p.id}" class="post-card">
+          <div class="post-card__body">
+            <div class="post-date">${formatDate(p.date)}</div>
+            <h2 class="post-title">${escHtml(p.title)}</h2>
+            <p class="post-excerpt">${escHtml(p.excerpt || '')}</p>
+            <span class="post-read">Read →</span>
+          </div>
+        </a>`).join('')}</div>`;
+    } catch (e) {
+      container.innerHTML = '<p class="empty">Could not load posts.</p>';
+    }
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  loadPosts();
+</script>
+</body>
+</html>

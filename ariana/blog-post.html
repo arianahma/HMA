@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Journal — The Human Mastery Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{--peach:#F3D6C6;--ivory:#FAF7F2;--espresso:#3A302C;--gold:#C7A378;
+        --gold-deep:#A8824E;--taupe:#8A7668;--hairline:rgba(58,48,44,.1);
+        --serif:"Cormorant Garamond",serif;--sans:"Inter",sans-serif}
+  *{margin:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory);color:var(--espresso);font-family:var(--sans);font-weight:300;
+       font-size:clamp(.95rem,1.1vw,1.05rem);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+  .eyebrow{font-family:var(--sans);font-weight:500;text-transform:uppercase;
+           font-size:clamp(.66rem,.9vw,.78rem);letter-spacing:.32em;color:var(--gold-deep)}
+  .btn{display:inline-block;white-space:nowrap;border-radius:999px;font-family:var(--sans);font-weight:500;
+       text-transform:uppercase;font-size:.72rem;letter-spacing:.16em;padding:.95rem 1.9rem;transition:background .3s,color .3s}
+  .btn--gold{background:var(--gold);color:#fff}.btn--gold:hover{background:var(--gold-deep)}
+  .btn--line{border:1px solid var(--gold);color:var(--gold-deep)}.btn--line:hover{background:var(--gold);color:#fff}
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.92);
+          -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline)}
+  .topbar__in{max-width:1320px;margin:0 auto;padding:.8rem clamp(1.2rem,3vw,2.4rem);display:flex;align-items:center;gap:2rem}
+  .brand{display:flex;flex-direction:column;line-height:1}
+  .brand__mark{font-family:var(--serif);font-weight:600;font-size:1.9rem;letter-spacing:.14em;color:var(--gold-deep)}
+  .brand__sub{font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe);margin-top:.28rem}
+  .nav{display:flex;gap:clamp(.9rem,2vw,1.7rem);margin-left:auto}
+  .nav a{font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#5c4f47;transition:color .3s;white-space:nowrap}
+  .nav a:hover{color:var(--gold-deep)}
+  .topbar .btn{padding:.7rem 1.4rem}
+  @media(max-width:860px){.nav{display:none}}
+
+  /* Article */
+  .article-hero{background:linear-gradient(180deg,var(--peach) 0%,var(--ivory) 100%);
+                padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem)}
+  .article-meta{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;flex-wrap:wrap}
+  .meta-back{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);
+             font-weight:500;display:inline-flex;align-items:center;gap:.35rem}
+  .meta-back:hover{color:var(--espresso)}
+  .meta-date{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe)}
+  .article-title{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.5vw,3.4rem);
+                 line-height:1.08;letter-spacing:.01em;max-width:16ch}
+  .article-excerpt{font-family:var(--serif);font-style:italic;font-size:1.2rem;
+                   color:#5c4f47;margin-top:1rem;max-width:52ch;line-height:1.5}
+
+  .article-body{max-width:680px;margin:0 auto;padding:clamp(2.5rem,5vw,4rem) clamp(1.2rem,4vw,3rem)}
+  .article-body h2{font-family:var(--serif);font-size:1.8rem;margin:2rem 0 .8rem}
+  .article-body h3{font-family:var(--serif);font-size:1.4rem;margin:1.6rem 0 .6rem}
+  .article-body p{margin-bottom:1.2rem;color:#4a3f39;line-height:1.75}
+  .article-body blockquote{border-left:3px solid var(--gold);margin:1.8rem 0;padding:.6rem 0 .6rem 1.4rem}
+  .article-body blockquote p{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--gold-deep);margin:0}
+  .article-body ul,
+  .article-body ol{margin:0 0 1.2rem 1.4rem;color:#4a3f39}
+  .article-body li{margin-bottom:.4rem}
+  .article-body a{color:var(--gold-deep);text-decoration:underline;text-underline-offset:2px}
+  .article-body hr{border:none;border-top:1px solid var(--hairline);margin:2rem 0}
+
+  .article-footer{text-align:center;padding:2rem 0 3rem;border-top:1px solid var(--hairline)}
+  .article-footer p{color:var(--taupe);font-size:.86rem;margin-bottom:1.2rem}
+
+  .footer{border-top:1px solid var(--hairline);padding:clamp(2rem,4vw,3rem) 0 1.5rem}
+  .footer__fine{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+                font-size:.72rem;letter-spacing:.06em;color:var(--taupe)}
+
+  .loading{text-align:center;padding:5rem 0;color:var(--taupe)}
+  .not-found{text-align:center;padding:5rem 0}
+  .not-found p{color:var(--taupe);margin-bottom:1.5rem}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">HMA</span>
+      <span class="brand__sub">The Human Mastery Architecture</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#advisory">The Advisory</a>
+      <a href="index.html#dimensions">The Architecture</a>
+      <a href="index.html#structure">The Experience</a>
+      <a href="index.html#about">About Ariana</a>
+      <a href="blog.html">Journal</a>
+    </nav>
+    <a class="btn btn--gold" href="index.html#apply">Book a Call</a>
+  </div>
+</header>
+
+<div id="page-loading" class="loading">Loading…</div>
+
+<div id="article-wrap" style="display:none">
+  <section class="article-hero">
+    <div class="wrap">
+      <div class="article-meta">
+        <a class="meta-back" href="blog.html">← Journal</a>
+        <span class="meta-date" id="art-date"></span>
+      </div>
+      <h1 class="article-title" id="art-title"></h1>
+      <p class="article-excerpt" id="art-excerpt"></p>
+    </div>
+  </section>
+
+  <article class="article-body" id="art-content"></article>
+
+  <div class="wrap article-footer">
+    <p>Enjoyed this piece? Share it with someone who might need it.</p>
+    <a href="blog.html" class="btn btn--line">← Back to Journal</a>
+  </div>
+</div>
+
+<div id="not-found" class="not-found" style="display:none">
+  <div class="wrap">
+    <p>This post could not be found.</p>
+    <a href="blog.html" class="btn btn--line">← Back to Journal</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer__fine">
+    <span>Private advisory for founders &amp; leaders · Europe · UK · USA · UAE</span>
+    <span>© <span id="year"></span> The Human Mastery Architecture. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script>
+  firebase.initializeApp({
+    apiKey: "AIzaSyBoHcMQgNVr36tlVOufsR7_EoXEfrvM1ig",
+    authDomain: "hmasystem-47c7b.firebaseapp.com",
+    projectId: "hmasystem-47c7b",
+    storageBucket: "hmasystem-47c7b.firebasestorage.app",
+    messagingSenderId: "54790202950",
+    appId: "1:54790202950:web:e6639b0420628ec2870c47"
+  });
+  const db = firebase.firestore();
+
+  function formatDate(str) {
+    if (!str) return '';
+    const d = new Date(str + 'T00:00:00');
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  async function loadPost() {
+    const id = new URLSearchParams(location.search).get('id');
+    const loading = document.getElementById('page-loading');
+    const wrap = document.getElementById('article-wrap');
+    const notFound = document.getElementById('not-found');
+
+    if (!id) { loading.style.display='none'; notFound.style.display='block'; return; }
+
+    try {
+      const doc = await db.collection('blog').doc(id).get();
+      if (!doc.exists || !doc.data().published) {
+        loading.style.display='none'; notFound.style.display='block'; return;
+      }
+      const p = doc.data();
+      document.title = p.title + ' — HMA Journal';
+      document.getElementById('art-date').textContent = formatDate(p.date);
+      document.getElementById('art-title').textContent = p.title;
+      document.getElementById('art-excerpt').textContent = p.excerpt || '';
+      document.getElementById('art-content').innerHTML = p.content || '';
+      loading.style.display='none'; wrap.style.display='block';
+    } catch (e) {
+      loading.style.display='none'; notFound.style.display='block';
+    }
+  }
+
+  loadPost();
+</script>
+</body>
+</html>

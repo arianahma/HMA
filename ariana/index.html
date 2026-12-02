@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The Human Mastery Architecture — Private Advisory (Ariana)</title>
+<title>The Human Mastery Architecture — Private Advisory</title>
 <meta name="description" content="A private, highly personalised 28-day advisory for founders, CEOs and high-performing leaders. Architect what matters most." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Allura&display=swap" rel="stylesheet" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QFL9580WSH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QFL9580WSH');
+</script>
 <style>
   :root{
     --peach:#F3D6C6; --champagne:#EAD8C0; --ivory:#FAF7F2; --espresso:#3A302C; --gold:#C7A378;
@@ -43,7 +50,7 @@
   .btn--line{border:1px solid var(--gold);color:var(--gold-deep)}
   .btn--line:hover{background:var(--gold);color:#fff}
 
-  /* reveal on scroll (subtle fade only) */
+  /* reveal on scroll */
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
   .reveal.on{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
@@ -115,7 +122,7 @@
   .about__body .btn{margin-top:.8rem}
   @media (max-width: 860px){.about{grid-template-columns:1fr}.about__media{min-height:300px}}
 
-  /* ░░ stats strip — deep espresso for weight ░░ */
+  /* ░░ stats strip ░░ */
   .stats{background:var(--espresso)}
   .stats__in{max-width:1180px;margin:0 auto;padding:clamp(1.8rem,4vw,2.6rem) clamp(1.2rem,4vw,3rem);
       display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:1rem}
@@ -139,7 +146,7 @@
   @media (max-width: 860px){.dims__grid{grid-template-columns:1fr 1fr}.dims__base{grid-template-columns:1fr}}
   @media (max-width: 560px){.dims__grid{grid-template-columns:1fr}}
 
-  /* ░░ philosophy cards (quote-style) ░░ */
+  /* ░░ philosophy cards ░░ */
   .phil{padding:clamp(3.2rem,6vw,5rem) 0;text-align:center;background:linear-gradient(180deg,var(--ivory),#F5EFE6 60%,var(--ivory))}
   .phil .h-section{margin:.7rem 0 2.4rem}
   .phil__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;text-align:left}
@@ -170,6 +177,22 @@
   .ariana__body p{color:#5c4f47;max-width:54ch;margin-bottom:1rem}
   .ariana__pull{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.4;color:var(--gold-deep)}
   @media (max-width: 860px){.ariana{grid-template-columns:1fr}.ariana__media{min-height:360px}}
+
+  /* ░░ blog preview ░░ */
+  .blog-prev{padding:clamp(3rem,6vw,4.5rem) 0;text-align:center;display:none}
+  .blog-prev.visible{display:block}
+  .blog-prev .h-section{margin:.7rem 0 2.4rem}
+  .blog-prev__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-bottom:2.2rem}
+  @media (max-width: 860px){.blog-prev__grid{grid-template-columns:1fr 1fr}}
+  @media (max-width: 560px){.blog-prev__grid{grid-template-columns:1fr}}
+  .post-card{background:var(--card);border:1px solid var(--hairline);border-radius:6px;
+             overflow:hidden;display:block;transition:transform .3s,box-shadow .3s;color:inherit;text-align:left}
+  .post-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(58,48,44,.08)}
+  .post-card__body{padding:1.4rem}
+  .post-date{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);margin-bottom:.4rem}
+  .post-title{font-family:var(--serif);font-size:1.3rem;line-height:1.3;margin-bottom:.6rem}
+  .post-excerpt{font-size:.86rem;color:#6b5d54;line-height:1.6;margin-bottom:.8rem}
+  .post-read{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);font-weight:500}
 
   /* ░░ cta band ░░ */
   .cta{background:linear-gradient(90deg,var(--peach), #F0CDBA);padding:clamp(2.8rem,6vw,4.2rem) 0}
@@ -210,8 +233,9 @@
         <a href="#dimensions">The Architecture</a>
         <a href="#structure">The Experience</a>
         <a href="#about">About Ariana</a>
+        <a href="blog.html">Journal</a>
       </nav>
-      <a class="btn btn--gold" href="#apply">Book a Call</a>
+      <a class="btn btn--gold" id="cms-hero-btn" href="#advisory">Understand the Advisory&nbsp;&nbsp;→</a>
     </div>
   </header>
 
@@ -220,18 +244,18 @@
     <section class="hero">
       <div class="hero__in">
         <div class="hero__copy">
-          <p class="eyebrow reveal">Private Advisory · 28 Days</p>
-          <h1 class="h-display reveal">Architect What<br />Matters Most</h1>
-          <p class="lede reveal">
+          <p class="eyebrow reveal" id="cms-hero-eyebrow">Private Advisory · 28 Days</p>
+          <h1 class="h-display reveal" id="cms-hero-h1">Architect What<br />Matters Most</h1>
+          <p class="lede reveal" id="cms-hero-lede">
             A private, highly personalised advisory for founders, CEOs, executives and
             high-performing leaders who choose to intentionally architect the areas of
             life and leadership that matter most.
           </p>
-          <div class="reveal"><a class="btn btn--gold" href="#advisory">Understand the Advisory&nbsp;&nbsp;→</a></div>
+          <div class="reveal"><a class="btn btn--gold" id="cms-hero-btn-link" href="#advisory">Understand the Advisory&nbsp;&nbsp;→</a></div>
         </div>
         <div class="hero__media">
           <img src="img/man.jpg" alt="A leader on a high terrace overlooking the city skyline in warm morning light" width="1200" height="1600" />
-          <p class="hero__script reveal">More Clarity<br />More Balance<br />A More Intentional Life</p>
+          <p class="hero__script reveal" id="cms-hero-script">More Clarity<br />More Balance<br />A More Intentional Life</p>
         </div>
       </div>
     </section>
@@ -239,9 +263,9 @@
     <!-- ░░ Pillars row ░░ -->
     <section class="pillars" id="advisory">
       <div class="wrap">
-        <p class="eyebrow reveal">A Private Space for the Work That Matters Most</p>
-        <h2 class="h-section reveal">Architect From the Inside Out</h2>
-        <div class="pillars__grid reveal">
+        <p class="eyebrow reveal" id="cms-pillars-eyebrow">A Private Space for the Work That Matters Most</p>
+        <h2 class="h-section reveal" id="cms-pillars-heading">Architect From the Inside Out</h2>
+        <div class="pillars__grid reveal" id="cms-pillars-grid">
           <div class="pillar">
             <div class="pillar__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 1 7 7c0 2.4-1.2 4-2.4 5.4-.8 1-1.1 1.8-1.1 2.6H8.5c0-.8-.3-1.6-1.1-2.6C6.2 14 5 12.4 5 10a7 7 0 0 1 7-7z"/><path d="M9.5 21h5"/><path d="M12 7v4"/><path d="M10.3 9h3.4"/></svg>
@@ -280,14 +304,14 @@
         <img src="img/hero.jpg" alt="A leader overlooking the city skyline in warm morning light" width="1600" height="1066" loading="lazy" />
       </div>
       <div class="about__body">
-        <p class="eyebrow reveal">For Whom</p>
-        <h2 class="h-section reveal">For the Leader Who Is<br />Already Intentional</h2>
-        <p class="reveal">
+        <p class="eyebrow reveal" id="cms-forwhom-eyebrow">For Whom</p>
+        <h2 class="h-section reveal" id="cms-forwhom-heading">For the Leader Who Is<br />Already Intentional</h2>
+        <p class="reveal" id="cms-forwhom-body">
           For the leader who is already intentional about how they lead, grow and shape
           their life — and wants a private space to continue that journey with greater
           clarity, perspective and purpose.
         </p>
-        <ul class="tags reveal">
+        <ul class="tags reveal" id="cms-forwhom-tags">
           <li>Founders</li>
           <li>CEOs</li>
           <li>Executives</li>
@@ -302,25 +326,25 @@
         <img src="img/desk.jpg" alt="A calm marble desk in warm sunlight" width="1200" height="900" loading="lazy" />
       </div>
       <div class="about__body">
-        <p class="eyebrow reveal">About HMA</p>
-        <h2 class="h-section reveal">Not Therapy. Not Coaching.<br />Not Consulting.</h2>
-        <p class="reveal">
+        <p class="eyebrow reveal" id="cms-abouthma-eyebrow">About HMA</p>
+        <h2 class="h-section reveal" id="cms-abouthma-heading">Not Therapy. Not Coaching.<br />Not Consulting.</h2>
+        <p class="reveal" id="cms-abouthma-body1">
           HMA is a private environment for meaningful conversations, thoughtful challenge,
           deeper understanding, stronger decisions and intentional action. The Architect
           already possesses experience, intelligence and capacity — and retains complete
           ownership of their decisions and direction.
         </p>
-        <p class="reveal">
+        <p class="reveal" id="cms-abouthma-body2">
           Over 28 days, we bring intention to the areas that shape life beyond professional
           success — your decisions, relationships, wellbeing, leadership and future direction.
         </p>
-        <div class="reveal"><a class="btn btn--line" href="#dimensions">The Architecture&nbsp;&nbsp;→</a></div>
+        <div class="reveal"><a class="btn btn--line" id="cms-abouthma-btn" href="#dimensions">The Architecture&nbsp;&nbsp;→</a></div>
       </div>
     </section>
 
     <!-- ░░ Stats strip ░░ -->
     <section class="stats">
-      <div class="stats__in reveal">
+      <div class="stats__in reveal" id="cms-stats-grid">
         <div class="stat"><div class="stat__n">13+</div><div class="stat__l">Years of study &amp; practice</div></div>
         <div class="stat"><div class="stat__n">15,000+</div><div class="stat__l">Hours of research &amp; application</div></div>
         <div class="stat"><div class="stat__n">2,000+</div><div class="stat__l">Pages of written research</div></div>
@@ -331,9 +355,9 @@
     <!-- ░░ Six dimensions ░░ -->
     <section class="dims" id="dimensions">
       <div class="wrap">
-        <p class="eyebrow reveal">The Architecture</p>
-        <h2 class="h-section reveal">Six Dimensions. One Centre.</h2>
-        <div class="dims__grid reveal">
+        <p class="eyebrow reveal" id="cms-dims-eyebrow">The Architecture</p>
+        <h2 class="h-section reveal" id="cms-dims-heading">Six Dimensions. One Centre.</h2>
+        <div class="dims__grid reveal" id="cms-dims-grid">
           <article class="dim"><div class="dim__n">01</div><h3>Mind</h3><p>Clarity · Focus · Resilience · Awareness · Expansion</p></article>
           <article class="dim"><div class="dim__n">02</div><h3>Body</h3><p>Energy · Health · Vitality · Longevity · Harmony</p></article>
           <article class="dim"><div class="dim__n">03</div><h3>Behaviour</h3><p>Discipline · Decisions · Execution · Adaptability · Sustainability</p></article>
@@ -341,31 +365,31 @@
           <article class="dim"><div class="dim__n">05</div><h3>Impact</h3><p>Freedom · Influence · Legacy · Service · Abundance</p></article>
           <article class="dim"><div class="dim__n">06</div><h3>Spirituality</h3><p>Presence · Inner Alignment · Faith · Guidance · Higher Expression</p></article>
         </div>
-        <div class="dims__base reveal">
+        <div class="dims__base reveal" id="cms-dims-base">
           <article class="dim dim--wide"><div class="dim__n">The Foundation</div><h3>Integration</h3><p>Every dimension in interaction — the living layers that enclose the whole.</p></article>
           <article class="dim dim--wide"><div class="dim__n">The Summit</div><h3>Purpose</h3><p>Light passes through the layers — the centre ignites. A life of purpose and meaning.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- ░░ Philosophy (quote-style cards) ░░ -->
+    <!-- ░░ Philosophy ░░ -->
     <section class="phil">
       <div class="wrap">
-        <p class="eyebrow reveal">Real Depth. Real Work.</p>
-        <h2 class="h-section reveal">The Work, In Its Own Words</h2>
-        <div class="phil__grid reveal">
+        <p class="eyebrow reveal" id="cms-phil-eyebrow">Real Depth. Real Work.</p>
+        <h2 class="h-section reveal" id="cms-phil-heading">The Work, In Its Own Words</h2>
+        <div class="phil__grid reveal" id="cms-phil-grid">
           <article class="quote">
-            <span class="quote__mark">“</span>
-            <p>There is nothing to “fix.” You already hold the experience, intelligence and capacity.</p>
+            <span class="quote__mark">"</span>
+            <p>There is nothing to "fix." You already hold the experience, intelligence and capacity.</p>
             <footer>The Philosophy</footer>
           </article>
           <article class="quote">
-            <span class="quote__mark">“</span>
+            <span class="quote__mark">"</span>
             <p>The Architect retains complete ownership of their decisions and direction.</p>
             <footer>The Principle</footer>
           </article>
           <article class="quote">
-            <span class="quote__mark">“</span>
+            <span class="quote__mark">"</span>
             <p>Private. Personal. Intelligent. Human. Premium.</p>
             <footer>The Experience</footer>
           </article>
@@ -376,14 +400,14 @@
     <!-- ░░ 28-day structure ░░ -->
     <section class="structure" id="structure">
       <div class="wrap">
-        <p class="eyebrow reveal">The Architect Experience</p>
-        <h2 class="h-section reveal">The 28-Day Advisory</h2>
-        <div class="structure__grid reveal">
+        <p class="eyebrow reveal" id="cms-structure-eyebrow">The Architect Experience</p>
+        <h2 class="h-section reveal" id="cms-structure-heading">The 28-Day Advisory</h2>
+        <div class="structure__grid reveal" id="cms-structure-grid">
           <div class="srow"><div class="srow__n">8</div><h3>Private advisory sessions</h3><p>90 minutes each, shaped entirely around the Architect.</p></div>
           <div class="srow"><div class="srow__n">2</div><h3>Conversations each week</h3><p>A deliberate rhythm of reflection, challenge and progress.</p></div>
           <div class="srow"><div class="srow__n">∞</div><h3>Direct access between sessions</h3><p>Via WhatsApp, text and email throughout the engagement.</p></div>
         </div>
-        <p class="structure__note reveal">
+        <p class="structure__note reveal" id="cms-structure-note">
           We focus on what has real consequence — the decisions ahead, the pressures
           you are carrying, where your time and energy are going, and what needs your
           attention now.
@@ -397,23 +421,33 @@
         <img src="img/ariana.jpg" alt="Ariana, the Architect behind The Human Mastery Architecture" width="896" height="1200" loading="lazy" />
       </div>
       <div class="ariana__body">
-        <p class="eyebrow reveal">About Ariana</p>
-        <h2 class="h-section reveal">The Architect Behind the Work</h2>
-        <p class="reveal">
+        <p class="eyebrow reveal" id="cms-ariana-eyebrow">About Ariana</p>
+        <h2 class="h-section reveal" id="cms-ariana-heading">The Architect Behind the Work</h2>
+        <p class="reveal" id="cms-ariana-body1">
           For more than 13 years, I have studied this work, written about it, tested it in
           real life and brought it into conversations with over 200 people — from founders
           and CEOs to senior leaders and individuals navigating important moments in their
           lives. Across different countries, cultures and levels of success, one thing has
           remained constant: the human being behind it all.
         </p>
-        <p class="ariana__pull reveal">
+        <p class="ariana__pull reveal" id="cms-ariana-pull">
           HMA is where years of study, research and real-world human experience come together —
           and are applied to the person sitting in front of me.
         </p>
-        <p class="reveal">
+        <p class="reveal" id="cms-ariana-body2">
           I look forward to exploring the world of new beginnings and opportunities that you
           are aiming to create for yourself and your dearest ones.
         </p>
+      </div>
+    </section>
+
+    <!-- ░░ Blog preview (shown when posts exist) ░░ -->
+    <section class="blog-prev" id="blog-preview-section">
+      <div class="wrap">
+        <p class="eyebrow">Journal</p>
+        <h2 class="h-section">From the Journal</h2>
+        <div class="blog-prev__grid" id="blog-preview-grid"></div>
+        <a class="btn btn--line" href="blog.html">Read All Posts →</a>
       </div>
     </section>
 
@@ -421,10 +455,10 @@
     <section class="cta" id="apply">
       <div class="cta__in">
         <div class="cta__copy">
-          <p class="eyebrow reveal">Your Next Chapter Starts Here</p>
-          <h2 class="reveal">Ready to Architect What Matters Most?</h2>
+          <p class="eyebrow reveal" id="cms-cta-eyebrow">Your Next Chapter Starts Here</p>
+          <h2 class="reveal" id="cms-cta-heading">Ready to Architect What Matters Most?</h2>
         </div>
-        <a class="btn btn--gold reveal" href="mailto:hello@humanmasteryarchitecture.com?subject=Private%20conversation%20—%20The%20Human%20Mastery%20Architecture">Begin a Private Conversation&nbsp;&nbsp;→</a>
+        <a class="btn btn--gold reveal" id="cms-cta-btn" href="mailto:hello@humanmasteryarchitecture.com?subject=Private%20conversation%20—%20The%20Human%20Mastery%20Architecture">Begin a Private Conversation&nbsp;&nbsp;→</a>
       </div>
     </section>
   </main>
@@ -437,7 +471,7 @@
           <span class="brand__mark">HMA</span>
           <span class="brand__sub">The Human Mastery Architecture</span>
         </div>
-        <p class="footer__tag">A private, highly personalised 28-day advisory for founders, CEOs and high-performing leaders.</p>
+        <p class="footer__tag" id="cms-footer-tagline">A private, highly personalised 28-day advisory for founders, CEOs and high-performing leaders.</p>
       </div>
       <div>
         <h4>Quick Links</h4>
@@ -446,23 +480,26 @@
           <li><a href="#dimensions">The Architecture</a></li>
           <li><a href="#structure">The Experience</a></li>
           <li><a href="#about">About Ariana</a></li>
+          <li><a href="blog.html">Journal</a></li>
           <li><a href="#apply">Begin</a></li>
         </ul>
       </div>
       <div class="footer__enq">
         <h4>Private Enquiry</h4>
-        <p>Share what is bringing you here. What feels most important for you to create right now? Begin from that place — I am right here. Conversations are private and confidential.</p>
-        <a class="btn btn--line" href="mailto:hello@humanmasteryarchitecture.com">Write to HMA</a>
+        <p id="cms-footer-enqtext">Share what is bringing you here. What feels most important for you to create right now? Begin from that place — I am right here. Conversations are private and confidential.</p>
+        <a class="btn btn--line" id="cms-footer-enqbtn" href="mailto:hello@humanmasteryarchitecture.com">Write to HMA</a>
       </div>
     </div>
     <div class="wrap footer__fine">
-      <span>Private advisory for founders &amp; leaders · Europe · UK · USA · UAE</span>
+      <span id="cms-footer-fine">Private advisory for founders &amp; leaders · Europe · UK · USA · UAE</span>
       <span>© <span id="year"></span> The Human Mastery Architecture. All rights reserved.</span>
     </div>
   </footer>
 
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <!-- ░░ Scroll reveal ░░ -->
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
     (function(){
       var els = [].slice.call(document.querySelectorAll('.reveal'));
       if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('on');}); return; }
@@ -471,6 +508,203 @@
       }, { threshold: .15 });
       els.forEach(function(e){ io.observe(e); });
     })();
+  </script>
+
+  <!-- ░░ Firebase CMS loader ░░ -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+  <script>
+  (function(){
+    firebase.initializeApp({
+      apiKey: "AIzaSyBoHcMQgNVr36tlVOufsR7_EoXEfrvM1ig",
+      authDomain: "hmasystem-47c7b.firebaseapp.com",
+      projectId: "hmasystem-47c7b",
+      storageBucket: "hmasystem-47c7b.firebasestorage.app",
+      messagingSenderId: "54790202950",
+      appId: "1:54790202950:web:e6639b0420628ec2870c47"
+    });
+    var db = firebase.firestore();
+
+    function $(id){ return document.getElementById(id); }
+    function txt(id, val){ var el=$(id); if(el && val) el.textContent = val; }
+    function html(id, val){ var el=$(id); if(el && val) el.innerHTML = val; }
+    function nlbr(s){ return s ? s.replace(/\n/g,'<br>') : s; }
+    function esc(s){ return s ? s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : ''; }
+
+    /* Apply theme */
+    function applyTheme(d){
+      if(!d || !d.colors) return;
+      var c = d.colors;
+      var r = document.documentElement.style;
+      if(c.peach)     r.setProperty('--peach',     c.peach);
+      if(c.champagne) r.setProperty('--champagne', c.champagne);
+      if(c.ivory)     r.setProperty('--ivory',     c.ivory);
+      if(c.espresso)  r.setProperty('--espresso',  c.espresso);
+      if(c.gold)      r.setProperty('--gold',      c.gold);
+      if(c.goldDeep)  r.setProperty('--gold-deep', c.goldDeep);
+      if(c.taupe)     r.setProperty('--taupe',     c.taupe);
+      if(c.card)      r.setProperty('--card',      c.card);
+    }
+
+    /* Apply sections */
+    function applySection(key, d){
+      if(!d) return;
+
+      if(key==='hero'){
+        txt('cms-hero-eyebrow', d.eyebrow);
+        html('cms-hero-h1', nlbr(d.h1));
+        txt('cms-hero-lede', d.lede);
+        if(d.btnText && d.btnLink){ var b=$('cms-hero-btn-link'); if(b){b.textContent=d.btnText;b.href=d.btnLink;} }
+        html('cms-hero-script', nlbr(d.scriptText));
+      }
+
+      if(key==='pillars'){
+        txt('cms-pillars-eyebrow', d.eyebrow);
+        txt('cms-pillars-heading', d.heading);
+        if(d.items && d.items.length){
+          var icons = [
+            '<svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 1 7 7c0 2.4-1.2 4-2.4 5.4-.8 1-1.1 1.8-1.1 2.6H8.5c0-.8-.3-1.6-1.1-2.6C6.2 14 5 12.4 5 10a7 7 0 0 1 7-7z"/><path d="M9.5 21h5"/><path d="M12 7v4"/><path d="M10.3 9h3.4"/></svg>',
+            '<svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 19v-5"/><path d="M11 19v-9"/><path d="M16 19V7"/><path d="M14 9l2-2 2 2"/></svg>',
+            '<svg viewBox="0 0 24 24"><path d="M12 20c-4 0-6.5-2.6-6.5-5.6C5.5 10.7 9 7.3 12 4c3 3.3 6.5 6.7 6.5 10.4 0 3-2.5 5.6-6.5 5.6z"/><path d="M12 20v-7"/><path d="M12 13l-2.4-2.4"/><path d="M12 15l2.6-2.6"/></svg>',
+            '<svg viewBox="0 0 24 24"><path d="M7 4h10l4 5-9 11L3 9l4-5z"/><path d="M3 9h18"/><path d="M12 20L8.5 9l2-5"/><path d="M12 20L15.5 9l-2-5"/></svg>'
+          ];
+          var g=$('cms-pillars-grid');
+          if(g) g.innerHTML = d.items.map(function(it,i){
+            return '<div class="pillar"><div class="pillar__icon" aria-hidden="true">'+icons[i%4]+'</div>'+
+              '<h3 class="h-card">'+esc(it.title)+'</h3><p>'+esc(it.body)+'</p></div>';
+          }).join('');
+        }
+      }
+
+      if(key==='forWhom'){
+        txt('cms-forwhom-eyebrow', d.eyebrow);
+        html('cms-forwhom-heading', nlbr(d.heading));
+        txt('cms-forwhom-body', d.body);
+        if(d.tags && d.tags.length){
+          var tg=$('cms-forwhom-tags');
+          if(tg) tg.innerHTML = d.tags.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
+        }
+      }
+
+      if(key==='aboutHMA'){
+        txt('cms-abouthma-eyebrow', d.eyebrow);
+        html('cms-abouthma-heading', nlbr(d.heading));
+        txt('cms-abouthma-body1', d.body1);
+        txt('cms-abouthma-body2', d.body2);
+        if(d.btnText && d.btnLink){ var ab=$('cms-abouthma-btn'); if(ab){ab.textContent=d.btnText;ab.href=d.btnLink;} }
+      }
+
+      if(key==='stats' && d.items && d.items.length){
+        var sg=$('cms-stats-grid');
+        if(sg) sg.innerHTML = d.items.map(function(it){
+          return '<div class="stat"><div class="stat__n">'+esc(it.number)+'</div><div class="stat__l">'+esc(it.label)+'</div></div>';
+        }).join('');
+      }
+
+      if(key==='dimensions'){
+        txt('cms-dims-eyebrow', d.eyebrow);
+        txt('cms-dims-heading', d.heading);
+        if(d.items && d.items.length){
+          var dg=$('cms-dims-grid');
+          if(dg) dg.innerHTML = d.items.map(function(it){
+            return '<article class="dim"><div class="dim__n">'+esc(it.num)+'</div><h3>'+esc(it.title)+'</h3><p>'+esc(it.keywords)+'</p></article>';
+          }).join('');
+        }
+        if(d.base && d.base.length){
+          var db=$('cms-dims-base');
+          if(db) db.innerHTML = d.base.map(function(it){
+            return '<article class="dim dim--wide"><div class="dim__n">'+esc(it.label)+'</div><h3>'+esc(it.title)+'</h3><p>'+esc(it.body)+'</p></article>';
+          }).join('');
+        }
+      }
+
+      if(key==='philosophy'){
+        txt('cms-phil-eyebrow', d.eyebrow);
+        txt('cms-phil-heading', d.heading);
+        if(d.quotes && d.quotes.length){
+          var qg=$('cms-phil-grid');
+          if(qg) qg.innerHTML = d.quotes.map(function(q){
+            return '<article class="quote"><span class="quote__mark">&ldquo;</span><p>'+esc(q.text)+'</p><footer>'+esc(q.footer)+'</footer></article>';
+          }).join('');
+        }
+      }
+
+      if(key==='structure'){
+        txt('cms-structure-eyebrow', d.eyebrow);
+        txt('cms-structure-heading', d.heading);
+        txt('cms-structure-note', d.note);
+        if(d.items && d.items.length){
+          var stg=$('cms-structure-grid');
+          if(stg) stg.innerHTML = d.items.map(function(it){
+            return '<div class="srow"><div class="srow__n">'+esc(it.number)+'</div><h3>'+esc(it.title)+'</h3><p>'+esc(it.body)+'</p></div>';
+          }).join('');
+        }
+      }
+
+      if(key==='aboutAriana'){
+        txt('cms-ariana-eyebrow', d.eyebrow);
+        html('cms-ariana-heading', nlbr(d.heading));
+        txt('cms-ariana-body1', d.body1);
+        txt('cms-ariana-pull', d.pullQuote);
+        txt('cms-ariana-body2', d.body2);
+      }
+
+      if(key==='cta'){
+        txt('cms-cta-eyebrow', d.eyebrow);
+        txt('cms-cta-heading', d.heading);
+        if(d.btnText && d.btnLink){ var cb=$('cms-cta-btn'); if(cb){cb.textContent=d.btnText;cb.href=d.btnLink;} }
+      }
+
+      if(key==='footer'){
+        txt('cms-footer-tagline', d.tagline);
+        txt('cms-footer-enqtext', d.enquiryText);
+        if(d.enquiryBtnText && d.enquiryEmail){ var fb=$('cms-footer-enqbtn'); if(fb){fb.textContent=d.enquiryBtnText;fb.href='mailto:'+d.enquiryEmail;} }
+        txt('cms-footer-fine', d.fine);
+      }
+    }
+
+    /* Blog preview */
+    function formatDate(str){
+      if(!str) return '';
+      var d = new Date(str + 'T00:00:00');
+      return d.toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'});
+    }
+
+    function loadBlogPreview(){
+      db.collection('blog').orderBy('date','desc').limit(6).get().then(function(snap){
+        var posts = snap.docs.filter(function(d){ return d.data().published; }).slice(0,3);
+        if(!posts.length) return;
+        var grid = $('blog-preview-grid');
+        var sec = $('blog-preview-section');
+        if(grid) grid.innerHTML = posts.map(function(d){
+          var p = d.data();
+          return '<a href="blog-post.html?id='+d.id+'" class="post-card">'+
+            '<div class="post-card__body">'+
+            '<div class="post-date">'+formatDate(p.date)+'</div>'+
+            '<h2 class="post-title">'+esc(p.title||'')+'</h2>'+
+            '<p class="post-excerpt">'+esc(p.excerpt||'')+'</p>'+
+            '<span class="post-read">Read →</span>'+
+            '</div></a>';
+        }).join('');
+        if(sec) sec.classList.add('visible');
+      }).catch(function(){});
+    }
+
+    /* Load all */
+    var sections = ['hero','pillars','forWhom','aboutHMA','stats','dimensions','philosophy','structure','aboutAriana','cta','footer'];
+    var promises = sections.map(function(k){ return db.doc('sections/'+k).get(); });
+    promises.push(db.doc('settings/theme').get());
+
+    Promise.all(promises).then(function(results){
+      results.forEach(function(doc, i){
+        if(!doc.exists) return;
+        if(i < sections.length) applySection(sections[i], doc.data());
+        else applyTheme(doc.data());
+      });
+    }).catch(function(){});
+
+    loadBlogPreview();
+  })();
   </script>
 </body>
 </html>
