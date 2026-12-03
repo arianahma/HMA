@@ -170,7 +170,7 @@
     <span id="connStatus">Not signed in</span>
     <a id="previewLink" class="btn btn-ghost" target="_blank" hidden>View site ↗</a>
     <button id="signOutBtn" class="btn btn-ghost" hidden>Sign out</button>
-    <button id="saveBtn" class="btn btn-primary" disabled>Save to GitHub</button>
+    <button id="saveBtn" class="btn btn-primary" disabled title="Sign in and connect GitHub to publish">Save &amp; Publish</button>
   </div>
 </header>
 
@@ -423,7 +423,7 @@ async function initEditor(cfg) {
     hide('signinScreen'); hide('setupScreen');
     show('editorMain');
     buildEditor(content);
-    notify('Loaded. Edit any section, then Save to GitHub.', 'info');
+    notify('Loaded. Edit any section, then click Save & Publish in the top-right.', 'info');
   } catch (e) {
     showSigninError('GitHub error: ' + e.message + '. Check the token in Setup.');
     show('setupScreen'); hide('signinScreen');
@@ -990,7 +990,7 @@ document.getElementById('saveBtn').addEventListener('click', async () => {
   } catch(e) {
     notify('Save failed: ' + e.message, 'error');
   } finally {
-    btn.disabled = false; btn.textContent = 'Save to GitHub';
+    btn.disabled = false; btn.textContent = 'Save & Publish';
   }
 });
 
