@@ -87,8 +87,10 @@
     }
   }
 
+  var CONTENT_URL = 'https://firebasestorage.googleapis.com/v0/b/hmasystem-47c7b.firebasestorage.app/o/content%2Fcontent.json?alt=media';
+
   function run() {
-    fetch('./content.json?_=' + Date.now())
+    fetch(CONTENT_URL + '&_=' + Date.now())
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (c) {
         if (!c) return;

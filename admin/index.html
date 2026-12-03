@@ -328,6 +328,14 @@ async function ghSave(content) {
   });
   GH.sha = d.content.sha;
 }
+async function storageSave(content) {
+  const str  = JSON.stringify(content, null, 2);
+  const blob = new Blob([str], { type: 'application/json' });
+  await new Promise((resolve, reject) => {
+    const task = uploadBytesResumable(sRef(storage, 'content/content.json'), blob, { contentType: 'application/json' });
+    task.on('state_changed', null, reject, resolve);
+  });
+}
 
 /* ================================================================
    Auth flow
@@ -982,10 +990,10 @@ document.getElementById('saveBtn').addEventListener('click', async () => {
   btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving…';
   try {
     const content = readForm();
-    await ghSave(content);
+    await Promise.all([ghSave(content), storageSave(content)]);
     currentContent = content;
-    setStatus(currentUser.email + ' · Saved ✓', 'ok');
-    notify('Saved to GitHub. The site updates in ~30 seconds.', 'success');
+    setStatus(currentUser.email + ' · Published ✓', 'ok');
+    notify('Published! Changes are live on the site now.', 'success');
     setTimeout(() => setStatus(currentUser.email + ' · Connected', 'ok'), 3500);
   } catch(e) {
     notify('Save failed: ' + e.message, 'error');
